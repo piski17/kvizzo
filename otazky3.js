@@ -1,4 +1,4 @@
-// Kvizzo – témy z celého sveta (pridané 2026-12-23). Otázka: [sk, cs, en, správna, zlá, zlá, zlá]; odpoveď "sk|cs|en" alebo jeden text.
+// Quizzy – témy z celého sveta (pridané 2026-12-23). Otázka: [sk, cs, en, správna, zlá, zlá, zlá]; odpoveď "sk|cs|en" alebo jeden text.
 const K3=[];
 K3.push({n:['Pamiatky sveta','Památky světa','World landmarks'],q:[
 [['V ktorom meste stojí Eiffelova veža?','Ve kterém městě stojí Eiffelova věž?','Which city is the Eiffel Tower in?','Paríž|Paříž|Paris','Londýn|Londýn|London','Rím|Řím|Rome','Berlín|Berlín|Berlin'],

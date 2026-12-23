@@ -1,4 +1,4 @@
-// Kvizzo – ďalšie témy (pridané 2026-12-23). Otázka: [sk, cs, en, odpoveď]; odpoveď "sk|cs|en" alebo jeden text.
+// Quizzy – ďalšie témy (pridané 2026-12-23). Otázka: [sk, cs, en, odpoveď]; odpoveď "sk|cs|en" alebo jeden text.
 const KAT2=[{n:['Futbalové kluby','Fotbalové kluby','Football clubs'],q:[
 [['Z ktorého mesta je klub Real Madrid?','Z kterého města je klub Real Madrid?','Which city is Real Madrid from?','Madrid'],
  ['Ktorý klub hrá na štadióne Camp Nou?','Který klub hraje na stadionu Camp Nou?','Which club plays at Camp Nou?','FC Barcelona'],
