@@ -166,7 +166,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #sQ .qv{padding-top:6px}#sQ .timer{margin:0 0 4px;gap:8px}#sQ .timer span{width:32px;height:32px;font-size:16px}#sQ .tb{height:7px}
 #sQ .qcat{font-size:11px}#sQ .qval{font-size:22px;margin-top:0}#sQ .qtext{font-size:clamp(17px,5vw,21px);padding:6px 0;margin:4px 0}
 #sQ .opts{grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 6px}#sQ .op{min-height:52px;padding:8px 9px;gap:7px;font-size:14px;border-radius:12px}#sQ .op b{width:24px;height:24px;font-size:12px;border-radius:7px}
-#sQ .fb{font-size:15px;margin-bottom:4px}#sQ .res{gap:4px;margin:0 auto 4px}#sQ .rl{padding:5px 10px;font-size:13px;border-radius:10px}#sQ .wait{font-size:13px}
+#sQ .dd{font-size:22px}#sQ .fb{font-size:15px;margin-bottom:4px}#sQ .res{gap:4px;margin:0 auto 4px}#sQ .rl{padding:5px 10px;font-size:13px;border-radius:10px}#sQ .wait{font-size:13px}
 }
 </style>
 </head>
@@ -214,21 +214,21 @@ let pref={};try{pref=JSON.parse(localStorage.getItem('trivio1p'))||{}}catch(e){}
 let lang=LI[pref.lang]!==undefined?pref.lang:((navigator.language||'').startsWith('cs')?'cs':(navigator.language||'').startsWith('en')?'en':'sk');
 const li=()=>LI[lang],tx=s=>{const p=String(s).split('|');return p.length===3?p[li()]:s};
 const T={
-sk:{readT:'Čítajte',readQ:'Prečítajte si otázku. Možnosti sa ukážu o chvíľu.',tapFast:'Kto prvý ťukne na odpoveď, odpovedá. Správne = body, zle = mínus body.',others:'Odpovedať môžu ostatní.',youOut:'Odpovedal si zle. Teraz odpovedajú ostatní.',sent2:'Odoslané…',sub:'Online · každý na svojom mobile',lead:'Každý hrá na svojom telefóne alebo počítači. Jeden vytvorí hru, ostatní sa pripoja kódom.',yourName:'Tvoje meno',create:'Vytvoriť hru',or:'alebo',codeL:'Kód hry',join:'Pripojiť sa',oneDev:'← Hra na jednom zariadení',
+sk:{dd:'BONUSOVÁ OTÁZKA',betMe:'Trúfaš si? Koľko bodov staviaš? Odpovedáš iba ty.',betOther:'{n} práve stavia body na bonusovú otázku…',betGo:'Potvrdiť stávku',onlyWho:'Bonusová otázka: odpovedá iba {n}.',onlyYou:'Bonusová otázka: odpovedáš iba ty.',stake:'stávka',readT:'Čítajte',readQ:'Prečítajte si otázku. Možnosti sa ukážu o chvíľu.',tapFast:'Kto prvý ťukne na odpoveď, odpovedá. Správne = body, zle = mínus body.',others:'Odpovedať môžu ostatní.',youOut:'Odpovedal si zle. Teraz odpovedajú ostatní.',sent2:'Odoslané…',sub:'Online · každý na svojom mobile',lead:'Každý hrá na svojom telefóne alebo počítači. Jeden vytvorí hru, ostatní sa pripoja kódom.',yourName:'Tvoje meno',create:'Vytvoriť hru',or:'alebo',codeL:'Kód hry',join:'Pripojiť sa',oneDev:'← Hra na jednom zariadení',
  noName:'Napíš svoje meno.',noCode:'Napíš 4-miestny kód hry.',connecting:'Pripájam…',creating:'Vytváram hru…',notFound:'Hru s týmto kódom som nenašiel. Skontroluj kód.',netErr:'Nepodarilo sa pripojiť. Skontroluj internet a skús znova.',full:'Hra je plná.',
  codeT:'Kód hry',scan:'Ostatní naskenujú QR kód alebo otvoria Kvizzo online a zadajú kód.',players:'Hráči',startG:'Začať hru',need2:'Na začatie treba aspoň 2 hráčov.',waitHost:'Čakáme, kým hostiteľ spustí hru.',youIn:'Si v hre',host:'hostiteľ',
  round:'Kolo',code:'Kód',youPick:'Vyberáš ty, ťukni na otázku.',picks:'Vyberá',left:'ostáva',pts:'b.',
  sent:'Odpoveď odoslaná. Čakáme na ostatných',timeUp:'Čas vypršal.',fastest:'najrýchlejší',slower:'správne, ale pomalšie',wrong:'zle',noAns:'neodpovedal',nobody:'Nikto neodpovedal správne.',wonQ:'berie',nextSoon:'Pokračujeme o chvíľu…',
  wins:'vyhráva!',tie:'Remíza!',again:'Hrať znova',newRoom:'Nová hra',waitAgain:'Čakáme, či hostiteľ spustí ďalšiu hru.',
  lost:'Spojenie sa prerušilo, pripájam znova…',hostGone:'Hostiteľ ukončil hru.',home:'Späť',leave:'Naozaj odísť? Hra sa ukončí pre všetkých.',r2:'2. kolo: body rastú!'},
-cs:{readT:'Čtěte',readQ:'Přečtěte si otázku. Možnosti se ukážou za chvíli.',tapFast:'Kdo první ťukne na odpověď, odpovídá. Správně = body, špatně = minus body.',others:'Odpovídat mohou ostatní.',youOut:'Odpověděl jsi špatně. Teď odpovídají ostatní.',sent2:'Odesláno…',sub:'Online · každý na svém mobilu',lead:'Každý hraje na svém telefonu nebo počítači. Jeden vytvoří hru, ostatní se připojí kódem.',yourName:'Tvoje jméno',create:'Vytvořit hru',or:'nebo',codeL:'Kód hry',join:'Připojit se',oneDev:'← Hra na jednom zařízení',
+cs:{dd:'BONUSOVÁ OTÁZKA',betMe:'Troufneš si? Kolik bodů sázíš? Odpovídáš jen ty.',betOther:'{n} právě sází body na bonusovou otázku…',betGo:'Potvrdit sázku',onlyWho:'Bonusová otázka: odpovídá jen {n}.',onlyYou:'Bonusová otázka: odpovídáš jen ty.',stake:'sázka',readT:'Čtěte',readQ:'Přečtěte si otázku. Možnosti se ukážou za chvíli.',tapFast:'Kdo první ťukne na odpověď, odpovídá. Správně = body, špatně = minus body.',others:'Odpovídat mohou ostatní.',youOut:'Odpověděl jsi špatně. Teď odpovídají ostatní.',sent2:'Odesláno…',sub:'Online · každý na svém mobilu',lead:'Každý hraje na svém telefonu nebo počítači. Jeden vytvoří hru, ostatní se připojí kódem.',yourName:'Tvoje jméno',create:'Vytvořit hru',or:'nebo',codeL:'Kód hry',join:'Připojit se',oneDev:'← Hra na jednom zařízení',
  noName:'Napiš své jméno.',noCode:'Napiš 4místný kód hry.',connecting:'Připojuji…',creating:'Vytvářím hru…',notFound:'Hru s tímto kódem jsem nenašel. Zkontroluj kód.',netErr:'Nepodařilo se připojit. Zkontroluj internet a zkus znovu.',full:'Hra je plná.',
  codeT:'Kód hry',scan:'Ostatní naskenují QR kód nebo otevřou Kvizzo online a zadají kód.',players:'Hráči',startG:'Začít hru',need2:'Ke spuštění jsou potřeba aspoň 2 hráči.',waitHost:'Čekáme, až hostitel spustí hru.',youIn:'Jsi ve hře',host:'hostitel',
  round:'Kolo',code:'Kód',youPick:'Vybíráš ty, ťukni na otázku.',picks:'Vybírá',left:'zbývá',pts:'b.',
  sent:'Odpověď odeslána. Čekáme na ostatní',timeUp:'Čas vypršel.',fastest:'nejrychlejší',slower:'správně, ale pomaleji',wrong:'špatně',noAns:'neodpověděl',nobody:'Nikdo neodpověděl správně.',wonQ:'bere',nextSoon:'Pokračujeme za chvíli…',
  wins:'vyhrává!',tie:'Remíza!',again:'Hrát znovu',newRoom:'Nová hra',waitAgain:'Čekáme, jestli hostitel spustí další hru.',
  lost:'Spojení se přerušilo, připojuji znovu…',hostGone:'Hostitel ukončil hru.',home:'Zpět',leave:'Opravdu odejít? Hra skončí pro všechny.',r2:'2. kolo: body rostou!'},
-en:{readT:'Read',readQ:'Read the question. The options appear in a moment.',tapFast:'First to tap an answer answers. Right = points, wrong = minus points.',others:'The others can answer now.',youOut:'You answered wrong. The others answer now.',sent2:'Sent…',sub:'Online · everyone on their own phone',lead:'Everyone plays on their own phone or computer. One player creates the game, the others join with a code.',yourName:'Your name',create:'Create game',or:'or',codeL:'Game code',join:'Join',oneDev:'← Play on one device',
+en:{dd:'BONUS QUESTION',betMe:'Dare you? How many points do you bet? Only you answer.',betOther:'{n} is placing a bet on the bonus question…',betGo:'Confirm bet',onlyWho:'Bonus question: only {n} answers.',onlyYou:'Bonus question: only you answer.',stake:'bet',readT:'Read',readQ:'Read the question. The options appear in a moment.',tapFast:'First to tap an answer answers. Right = points, wrong = minus points.',others:'The others can answer now.',youOut:'You answered wrong. The others answer now.',sent2:'Sent…',sub:'Online · everyone on their own phone',lead:'Everyone plays on their own phone or computer. One player creates the game, the others join with a code.',yourName:'Your name',create:'Create game',or:'or',codeL:'Game code',join:'Join',oneDev:'← Play on one device',
  noName:'Type your name.',noCode:'Type the 4-digit game code.',connecting:'Connecting…',creating:'Creating game…',notFound:'No game with this code. Check the code.',netErr:'Could not connect. Check your internet and try again.',full:'The game is full.',
  codeT:'Game code',scan:'Others scan the QR code or open Kvizzo online and type the code.',players:'Players',startG:'Start game',need2:'You need at least 2 players to start.',waitHost:'Waiting for the host to start.',youIn:'You are in game',host:'host',
  round:'Round',code:'Code',youPick:'Your pick, tap a question.',picks:'Picking:',left:'left',pts:'pts',
@@ -244,9 +244,13 @@ let AC=null;const beep=(f,d,t='sine',v=.08)=>{try{AC=AC||new(window.AudioContext
 
 /* otázky: 5 tém na kolo, z každej úrovne jedna otázka, vždy 4 možnosti */
 const GRP={Sport:'s','Football clubs':'s',Footballers:'s','Ice hockey':'s',Olympics:'s',Movies:'f',Actors:'f','Movie characters':'f',Music:'m','Singers and bands':'m'},grp=k=>GRP[k.n[2]]||'';
+const sk=a=>String(a).split('|')[0],isNum=a=>/^[\d\s.,–-]+(%|\s*\w{0,6})?$/.test(sk(a).trim()),wc=a=>sk(a).trim().split(/\s+/).length;
 function makeQ(k,lv){
  const it=shuf(k.q[lv])[0],ok=it[1][0];let wr=it[1].slice(1);
- if(wr.length<3){const pool=shuf([...new Set(k.q.flat().map(x=>x[1][0]))].filter(a=>a!==ok&&!wr.includes(a)));wr=wr.concat(pool).slice(0,3)}
+ if(wr.length<3){ // zlé možnosti z odpovedí podobného typu (číslo k číslu, meno k menu)
+  const g=grp(k),src=[k,...KAT.filter(x=>x!==k&&g&&grp(x)===g)],seen=new Set([sk(ok)]);
+  const pool=[];src.forEach((c,ci)=>c.q.flat().forEach(x=>{const a=x[1][0];if(!seen.has(sk(a))){seen.add(sk(a));pool.push({a,sc:(isNum(a)===isNum(ok)?0:100)+Math.abs(wc(a)-wc(ok))*4+Math.abs(sk(a).length-sk(ok).length)/3+(ci?3:0)+Math.random()*4})}}));
+  wr=wr.concat(pool.sort((x,y)=>x.sc-y.sc).map(x=>x.a)).slice(0,3)}
  const o=shuf([ok,...wr.slice(0,3)]);return{t:it[0],o,k:o.indexOf(ok)};
 }
 function makeBoards(){
@@ -311,26 +315,30 @@ function pub(){ // pošle stav všetkým a prekreslí u hostiteľa
  lastSt=Date.now();send('s',{t:'st',S,ts:lastSt},true);recv(JSON.parse(JSON.stringify(S)));
 }
 const onl=()=>S.pl.filter(p=>p.on);
-function startGame(){H.boards=makeBoards();S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);fixTurn();S.q=S.rev=null;S.ph='board';pub()}
+function startGame(){H.boards=makeBoards();const ddc=n=>{const a=[];for(let c=0;c<5;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);fixTurn();S.q=S.rev=null;S.ph='board';pub()}
 function fixTurn(){if(S.pl[S.turn]&&S.pl[S.turn].on)return;for(let i=1;i<=S.pl.length;i++){const j=(S.turn+i)%S.pl.length;if(S.pl[j].on){S.turn=j;return}}}
 function handle(pid,d){
  if(d.t==='pick'&&S.ph==='board'&&S.pl[S.turn]&&S.pl[S.turn].id===pid){const c=d.c|0,r=d.r|0,id=c*5+r;if(c<0||c>4||r<0||r>4||S.used.includes(id))return;
-  const q=H.boards[S.round][c].q[r];H.cur=q;H.race=null;const rd=Math.min(8000,2200+q.t[0].length*45);
-  H.deadline=Date.now()+rd;S.q={c,r,pts:VALS[S.round][r],t:q.t,o:null,qid:Date.now(),att:0,out:[],bad:[],last:null,hist:[],dur:rd};S.rev=null;S.ph='read';
-  clearTimeout(H.t);H.t=setTimeout(openOpts,rd);pub()} // najprv sa otázka číta, možnosti prídu potom
- else if(d.t==='ans'&&S.ph==='q'&&d.att===S.q.att&&!S.q.out.includes(pid)){const i=d.i|0;if(i<0||i>3||S.q.bad.includes(i))return;
+  const me=S.pl[S.turn],dd=H.dd[S.round].includes(id);H.cur=H.boards[S.round][c].q[r];H.race=null;
+  S.q={c,r,dd,who:dd?pid:null,max:Math.max(VALS[S.round][4],me.s),pts:VALS[S.round][r],t:null,o:null,qid:Date.now(),att:0,out:[],bad:[],last:null,hist:[],dur:0};S.rev=null;
+  if(dd){S.ph='bet';S.q.dur=30000;H.deadline=Date.now()+30000;clearTimeout(H.t);H.t=setTimeout(()=>startRead(VALS[S.round][0]),30500);beep(880,.15);return pub()} // bonus: najprv stávka
+  startRead(S.q.pts)}
+ else if(d.t==='bet'&&S.ph==='bet'&&pid===S.q.who){const st=VALS[S.round][0];let v=Math.round((+d.v||st)/st)*st;v=Math.max(st,Math.min(S.q.max,v));startRead(v)}
+ else if(d.t==='ans'&&S.ph==='q'&&d.att===S.q.att&&!S.q.out.includes(pid)&&(!S.q.dd||pid===S.q.who)){const i=d.i|0;if(i<0||i>3||S.q.bad.includes(i))return;
   if(!H.race){H.race=[];setTimeout(judgeRace,350)} // krátke okno, aby rozhodol čas ťuknutia, nie rýchlosť internetu
   if(!H.race.some(x=>x.pid===pid))H.race.push({pid,i,ms:Math.max(0,+d.ms||0)})}
  else if(pid===myId&&d.t==='start'&&(S.ph==='lobby'||S.ph==='end')&&S.pl.length>=2)startGame();
 }
+function startRead(pts){const q=H.cur;S.q.pts=pts;S.q.t=q.t;const rd=Math.min(8000,2200+q.t[0].length*45);S.q.dur=rd;H.deadline=Date.now()+rd;S.ph='read';clearTimeout(H.t);H.t=setTimeout(openOpts,rd);pub()} // najprv sa otázka číta, možnosti prídu potom
 function openOpts(){if(S.ph!=='read')return;S.q.o=H.cur.o;S.ph='q';newAtt()}
-function newAtt(){S.q.att++;H.race=null;H.deadline=Date.now()+QT*1000;S.q.dur=QT*1000;clearTimeout(H.t);H.t=setTimeout(()=>reveal(null),QT*1000+700);pub()}
+function newAtt(){S.q.att++;H.race=null;H.deadline=Date.now()+QT*1000;S.q.dur=QT*1000;clearTimeout(H.t);H.t=setTimeout(timeUp,QT*1000+700);pub()}
+function timeUp(){const q=S.q;if(q&&q.dd&&!q.hist.length){const p=S.pl.find(x=>x.id===q.who);if(p){p.s-=q.pts;q.hist.push({pid:p.id,i:-1,d:-q.pts})}}reveal(null)} // pri bonuse bez odpovede prepadne stávka
 function judgeRace(){if(S.ph!=='q'||!H.race||!H.race.length)return;const w=H.race.sort((a,b)=>a.ms-b.ms)[0];H.race=null;
  const p=S.pl.find(x=>x.id===w.pid),q=S.q;if(!p)return;
  if(w.i===H.cur.k){p.s+=q.pts;S.turn=S.pl.indexOf(p);q.hist.push({pid:p.id,i:w.i,d:q.pts});reveal(p.id)} // iba najrýchlejší dostane body
- else{p.s-=q.pts;q.out.push(p.id);q.bad.push(w.i);q.hist.push({pid:p.id,i:w.i,d:-q.pts});q.last={pid:p.id,i:w.i};if(checkLeft())newAtt()}} // zle: odpočíta sa mu, odpovedajú ostatní
-function checkLeft(){if(S.ph!=='q')return false;if(!onl().some(p=>!S.q.out.includes(p.id))||S.q.bad.length>=3){reveal(null);return false}return true}
-function reveal(win){if(S.ph!=='q'&&S.ph!=='read')return;clearTimeout(H.t);H.race=null;
+ else{p.s-=q.pts;q.out.push(p.id);q.bad.push(w.i);q.hist.push({pid:p.id,i:w.i,d:-q.pts});q.last={pid:p.id,i:w.i};if(q.dd)reveal(null);else if(checkLeft())newAtt()}} // zle: odpočíta sa mu, odpovedajú ostatní
+function checkLeft(){if(S.ph!=='q')return false;const wp=S.q.dd&&S.pl.find(p=>p.id===S.q.who);if(S.q.dd?!(wp&&wp.on):(!onl().some(p=>!S.q.out.includes(p.id))||S.q.bad.length>=3)){reveal(null);return false}return true}
+function reveal(win){if(S.ph!=='q'&&S.ph!=='read'&&S.ph!=='bet')return;S.q.t=H.cur.t;S.q.pts=S.q.pts||0;clearTimeout(H.t);H.race=null;
  S.q.o=H.cur.o;S.used.push(S.q.c*5+S.q.r);S.ph='rev';S.rev={k:H.cur.k,win};pub();H.t=setTimeout(afterRev,REV)}
 function afterRev(){S.q=null;S.rev=null;
  if(S.used.length>=25){if(S.round===0){S.round=1;S.used=[];S.ph='board'}else{S.ph='end';window.onbeforeunload=null}}else S.ph='board';
@@ -379,13 +387,21 @@ function render(){const l=L();clearInterval(tmr);
   const bd=$('board');bd.innerHTML=h;bd.classList.toggle('intro',intro);if(intro)setTimeout(()=>bd.classList.remove('intro'),3200);
   bd.onclick=e=>{const b=e.target.closest('.cell');if(!b||b.disabled)return;bd.querySelectorAll('.cell').forEach(x=>x.disabled=true);act({t:'pick',c:+b.dataset.c,r:+b.dataset.r})};
   return show('sBoard')}
+ if(S.ph==='bet'){scores('scores2');const q=S.q,mine=q.who===myId,w=S.pl.find(p=>p.id===q.who),st=VALS[S.round][0];
+  let h=`<div class="timer rd"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em></em></div><div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div><div class="dd" style="margin:10px 0">🎯 ${l.dd}</div>`;
+  if(mine){if(betV===null||betV>q.max)betV=Math.min(q.max,VALS[S.round][q.r]);h+=`<p class="who">${l.betMe}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" value="${betV}" readonly><button type="button" id="wP">+</button></div><p class="small">${st}–${q.max} ${l.pts}</p><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.betGo}</button></div>`}
+  else h+=`<p class="who">${fm(l.betOther,w?esc(w.n):'?')}</p>`;
+  $('qv').innerHTML=h;
+  if(mine){const upd=d=>{betV=Math.max(st,Math.min(q.max,betV+d));$('wV').value=betV};$('wM').onclick=()=>upd(-st);$('wP').onclick=()=>upd(st);$('wGo').onclick=()=>{$('wGo').disabled=true;act({t:'bet',v:betV});betV=null}}
+  const tot=q.dur/1000,tk=()=>{const left=Math.max(0,(deadline-Date.now())/1000),el=$('tN'),bar=$('tB');if(!el)return;el.textContent=Math.ceil(left);bar.style.transform=`scaleX(${left/tot})`;if(left<=0)clearInterval(tmr)};tk();tmr=setInterval(tk,200);
+  return show('sQ')}
  if(S.ph==='read'||S.ph==='q'||S.ph==='rev'){
-  scores('scores2');const q=S.q,rv=S.rev,out=q.out.includes(myId),nm=id=>{const p=S.pl.find(x=>x.id===id);return p?`<b style="color:${p.c}">${esc(p.n)}</b>`:'?'};
-  let h=(S.ph!=='rev'?`<div class="timer${S.ph==='read'?' rd':''}"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em>${S.ph==='read'?l.readT:''}</em></div>`:'')+`<div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div><div class="qval">${q.pts} ${l.pts}</div><p class="qtext">${esc(q.t[li()])}</p>`;
+  scores('scores2');const q=S.q,rv=S.rev,out=q.out.includes(myId)||(q.dd&&q.who!==myId),nm=id=>{const p=S.pl.find(x=>x.id===id);return p?`<b style="color:${p.c}">${esc(p.n)}</b>`:'?'};
+  let h=(S.ph!=='rev'?`<div class="timer${S.ph==='read'?' rd':''}"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em>${S.ph==='read'?l.readT:''}</em></div>`:'')+`<div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div>${q.dd?`<div class="dd" style="margin:4px 0 0">🎯 ${l.dd}</div>`:''}<div class="qval">${q.dd?l.stake+' ':''}${q.pts} ${l.pts}</div><p class="qtext">${esc(q.t[li()])}</p>`;
   if(S.ph==='read')h+=`<p class="wait">${l.readQ}</p>`;
   else{
    h+=`<div class="opts">${q.o.map((o,i)=>{const bad=q.bad.includes(i);let c='';if(rv){if(i===rv.k)c='g';else if(bad)c='r'}else if(bad)c='r';else if(i===myAns)c='sel';return`<button class="op ${c}" type="button" data-i="${i}" ${rv||out||myAns!==null||bad?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(tx(o))}</span></button>`}).join('')}</div>`;
-   if(!rv){if(q.last)h+=`<p class="fb r">✗ ${nm(q.last.pid)} −${q.pts} ${l.pts} · ${l.others}</p>`;h+=`<p class="wait">${out?l.youOut:myAns!==null?l.sent2:l.tapFast}</p>`}
+   if(!rv){if(q.last)h+=`<p class="fb r">✗ ${nm(q.last.pid)} −${q.pts} ${l.pts} · ${l.others}</p>`;h+=`<p class="wait">${q.dd?(q.who===myId?l.onlyYou:fm(l.onlyWho,nm(q.who))):out?l.youOut:myAns!==null?l.sent2:l.tapFast}</p>`}
    else{h+=rv.win?`<p class="fb g">🏆 ${nm(rv.win)} ${l.wonQ} +${q.pts} ${l.pts}</p>`:`<p class="fb r">${l.nobody}</p>`;
     if(q.hist.length)h+=`<div class="res">${q.hist.map(x=>`<div class="rl">${nm(x.pid)}<span class="v ${x.d>0?'g':'r'}">${x.d>0?'✓ +'+x.d:'✗ '+x.d} ${l.pts}</span></div>`).join('')}</div>`;
     h+=`<p class="wait">${l.nextSoon}</p>`}}
@@ -401,11 +417,11 @@ function render(){const l=L();clearInterval(tmr);
   if(!prevEnd){prevEnd=true;confetti()}
   return show('sEnd')}
 }
-let prevEnd=false;
+let prevEnd=false,betV=null;const fm=(t,n)=>t.replace('{n}',n);
 function confetti(){const c=$('conf');if(!c)return;c.innerHTML='';const cols=['#ff7a1a','#ffb347','#58e08a','#4fc3f7','#ff6fb1'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s`;c.appendChild(e)}setTimeout(()=>c.innerHTML='',4500)}
 const _r=render;render=function(){if(S&&S.ph!=='end')prevEnd=false;_r()};
 i18n();show('sHome');
-window.__on={get S(){return S},get k(){return H&&H.cur?H.cur.k:-1}};
+window.__on={get S(){return S},get k(){return H&&H.cur?H.cur.k:-1},setDD(a){H.dd=[a,a]},mb(){return makeBoards()}};
 }
 </script>
 </body>
