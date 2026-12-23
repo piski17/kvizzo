@@ -194,7 +194,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 </div>
 <div class="net" id="net" hidden></div>
 <div class="conf" id="conf"></div>
-<script src="otazky.js"></script><script src="otazky2.js"></script><script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script>
+<script src="otazky.js"></script><script src="otazky2.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -230,8 +230,7 @@ en:{sub:'Online · everyone on their own phone',lead:'Everyone plays on their ow
  lost:'Connection lost, reconnecting…',hostGone:'The host ended the game.',home:'Back',leave:'Leave? The game ends for everyone.',r2:'Round 2: more points!'}};
 const L=()=>T[lang];
 const myId=localStorage.getItem('kvizzoOid')||(()=>{const x=Math.random().toString(36).slice(2,10);localStorage.setItem('kvizzoOid',x);return x})();
-const qs=new URLSearchParams(location.search),REV=qs.get('ps')?900:6000;
-const peerOpts=()=>{const o={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]}};const ps=qs.get('ps');if(ps){const[h,p]=ps.split(':');Object.assign(o,{host:h,port:+p,path:'/',secure:false,config:{iceServers:[]}})}return o};
+const qs=new URLSearchParams(location.search),REV=qs.get('mq')?900:6000;
 
 /* zvuky */
 let AC=null;const beep=(f,d,t='sine',v=.08)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
@@ -250,7 +249,7 @@ function makeBoards(){
 }
 
 /* stav */
-let S=null,amHost=false,H=null,conn=null,peer=null,code='',curQid=0,qStart=0,deadline=0,myAns=null,lastRound=-1,tmr=null,retry=0,ended=false;
+let S=null,amHost=false,H=null,code='',curQid=0,qStart=0,deadline=0,myAns=null,lastRound=-1,tmr=null,retry=0,ended=false;
 const me=()=>S&&S.pl.find(p=>p.id===myId);
 const show=id=>{['sHome','sLobby','sBoard','sQ','sEnd'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)};
 function i18n(){const l=L();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=l[e.dataset.t]);document.documentElement.lang=lang;
@@ -262,32 +261,47 @@ const err=t=>{$('err').textContent=t||''};
 const net=t=>{$('net').hidden=!t;$('net').textContent=t||''};
 function myName(){const n=$('nm').value.trim().slice(0,14);if(!n){err(L().noName);$('nm').focus();return null}localStorage.setItem('kvizzoName',n);return n}
 
-/* ===== HOSTITEĽ ===== */
-$('bCreate').onclick=()=>{const n=myName();if(!n)return;err(L().creating);$('bCreate').disabled=$('bJoin').disabled=true;hostStart(n,0)};
-function hostStart(n,tries){
- code=String(Math.floor(1000+Math.random()*9000));
- peer=new Peer(PFX+code,peerOpts());
- peer.on('open',()=>{amHost=true;H={conns:new Set(),boards:null,ans:{},deadline:0,t:null};
-  S={ph:'lobby',code,pl:[{id:myId,n,c:COL[0],s:0,on:true}],round:0,cats:null,used:[],turn:0,q:null,rev:null};
-  err('');history.replaceState(null,'','?');window.onbeforeunload=e=>{if(S&&S.ph!=='lobby'){e.preventDefault();e.returnValue=''}};pub()});
- peer.on('connection',c=>{
-  c.on('data',d=>{if(!d||typeof d!=='object')return;
-   if(d.t==='join'){let p=S.pl.find(x=>x.id===d.id);
-    if(!p){if(S.pl.length>=MAXP){c.send({t:'full'});return}p={id:String(d.id).slice(0,20),n:String(d.n||'?').slice(0,14),c:COL[S.pl.length%COL.length],s:0,on:true};S.pl.push(p)}
-    else{p.on=true;if(d.n)p.n=String(d.n).slice(0,14)}
-    c.pid=p.id;H.conns.add(c);pub()}
-   else if(c.pid)handle(c.pid,d)});
-  c.on('close',()=>{H.conns.delete(c);const p=S.pl.find(x=>x.id===c.pid);
-   if(p&&![...H.conns].some(x=>x.pid===p.id)){if(S.ph==='lobby')S.pl=S.pl.filter(x=>x!==p);else p.on=false}
-   if(S.ph==='q')checkAll();pub()});
- });
- peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
- peer.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){peer.destroy();return hostStart(n,tries+1)}
-  if(!amHost){err(L().netErr);$('bCreate').disabled=$('bJoin').disabled=false}});
+/* ===== SPOJENIE cez MQTT server (funguje na mobilných dátach aj Wi-Fi) ===== */
+const BROKER=qs.get('mq')||'wss://broker.hivemq.com:8884/mqtt',TP='tvorio/kvizzo/v1/',STALE=3*3600e3;
+let mq=null,lastSt=0,joinAt=0,myN='';
+const topic=k=>TP+code+'/'+k;
+function mqConnect(onUp){mq=mqtt.connect(BROKER,{clientId:'kvz_'+myId+'_'+Math.random().toString(36).slice(2,6),keepalive:30,reconnectPeriod:2000,connectTimeout:10000,clean:true});
+ let first=true;
+ mq.on('connect',()=>{net('');if(first){first=false;onUp()}else if(!amHost){mq.subscribe(topic('s'),{qos:1});sendJoin(true)}else{mq.subscribe(topic('h'),{qos:1});pub()}});
+ mq.on('reconnect',()=>{if(S)net(L().lost)});
+ mq.on('error',()=>{if(!S){err(L().netErr);$('bCreate').disabled=$('bJoin').disabled=false}});
 }
+const send=(k,m,retain)=>{try{mq.publish(topic(k),JSON.stringify(m),{qos:1,retain:!!retain})}catch(e){}};
+
+/* ===== HOSTITEĽ ===== */
+$('bCreate').onclick=()=>{const n=myName();if(!n)return;err(L().creating);$('bCreate').disabled=$('bJoin').disabled=true;myN=n;
+ code=String(Math.floor(1000+Math.random()*9000));
+ const fail=setTimeout(()=>{if(!S){err(L().netErr);$('bCreate').disabled=$('bJoin').disabled=false;try{mq.end(true)}catch(e){}}},15000);
+ mqConnect(()=>tryCode(n,0,fail))};
+function tryCode(n,tries,fail){ // skontroluje, či kód nepoužíva iná hra
+ let busy=false;const t=topic('s');
+ const h=(tp,b)=>{if(tp!==t)return;try{const m=JSON.parse(b.toString());if(m&&m.S&&Date.now()-m.ts<STALE&&m.S.ph!=='end')busy=true}catch(e){}};
+ mq.on('message',h);mq.subscribe(t,{qos:1});
+ setTimeout(()=>{mq.removeListener('message',h);mq.unsubscribe(t);
+  if(busy&&tries<6){code=String(Math.floor(1000+Math.random()*9000));return tryCode(n,tries+1,fail)}
+  clearTimeout(fail);hostReady(n)},1300);
+}
+function hostReady(n){amHost=true;H={seen:{},boards:null,ans:{},deadline:0,t:null};
+ S={ph:'lobby',code,pl:[{id:myId,n,c:COL[0],s:0,on:true}],round:0,cats:null,used:[],turn:0,q:null,rev:null};
+ err('');history.replaceState(null,'','?');window.onbeforeunload=e=>{if(S&&S.ph!=='lobby'&&S.ph!=='end'){e.preventDefault();e.returnValue=''}};
+ mq.on('message',(tp,b)=>{if(tp!==topic('h'))return;let d;try{d=JSON.parse(b.toString())}catch(e){return}if(!d||typeof d!=='object'||!d.id||d.id===myId)return;
+  const id=String(d.id).slice(0,20);H.seen[id]=Date.now();let p=S.pl.find(x=>x.id===id);
+  if(d.t==='join'){if(!p){if(S.pl.length>=MAXP)return;p={id,n:String(d.n||'?').slice(0,14),c:COL[S.pl.length%COL.length],s:0,on:true};S.pl.push(p);beep(700,.08)}else{p.on=true;if(d.n)p.n=String(d.n).slice(0,14)}return pub()}
+  if(!p)return;if(!p.on){p.on=true;pub()}
+  if(d.t!=='ping')handle(id,d)});
+ mq.subscribe(topic('h'),{qos:1});
+ setInterval(()=>{let ch=false;const now=Date.now();S.pl.forEach(p=>{if(p.id===myId)return;const off=now-(H.seen[p.id]||0)>13000;if(off&&p.on){p.on=false;ch=true}});
+  if(ch){if(S.ph==='lobby')S.pl=S.pl.filter(p=>p.on);if(S.ph==='q')checkAll();if(S.ph==='board')fixTurn()}
+  if(ch||now-lastSt>8000)pub()},3000);
+ pub()}
 function pub(){ // pošle stav všetkým a prekreslí u hostiteľa
  if(S.q)S.q.left=Math.max(0,H.deadline-Date.now());
- const m={t:'st',S};H.conns.forEach(c=>{try{c.send(m)}catch(e){}});recv(JSON.parse(JSON.stringify(S)));
+ lastSt=Date.now();send('s',{t:'st',S,ts:lastSt},true);recv(JSON.parse(JSON.stringify(S)));
 }
 const onl=()=>S.pl.filter(p=>p.on);
 function startGame(){H.boards=makeBoards();S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);fixTurn();S.q=S.rev=null;S.ph='board';pub()}
@@ -314,18 +328,20 @@ function afterRev(){S.q=null;S.rev=null;
 
 /* ===== HRÁČ ===== */
 $('bJoin').onclick=()=>{const n=myName();if(!n)return;const k=$('code').value.replace(/\D/g,'');if(k.length!==4){err(L().noCode);return}
- code=k;err(L().connecting);$('bCreate').disabled=$('bJoin').disabled=true;peer=new Peer(peerOpts());
- peer.on('open',()=>connect(n));
- peer.on('error',e=>{if(e.type==='peer-unavailable'){if(S){retryLater(n);return}err(L().notFound)}else if(!S)err(L().netErr);if(!S)$('bCreate').disabled=$('bJoin').disabled=false});
- peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+ code=k;myN=n;err(L().connecting);$('bCreate').disabled=$('bJoin').disabled=true;
+ let got=false;const nf=setTimeout(()=>{if(!got){err(mq&&mq.connected?L().notFound:L().netErr);$('bCreate').disabled=$('bJoin').disabled=false;try{mq.end(true)}catch(e){}}},12000);
+ mqConnect(()=>{
+  mq.on('message',(tp,b)=>{if(tp!==topic('s'))return;let m;try{m=JSON.parse(b.toString())}catch(e){return}if(!m||!m.S)return;
+   if(Date.now()-m.ts>STALE&&!got)return; // stará hra s týmto kódom
+   lastSt=Date.now();
+   if(!got){if(!m.S.pl.some(p=>p.id===myId)&&m.S.pl.length>=MAXP){clearTimeout(nf);err(L().full);try{mq.end(true)}catch(e){}$('bCreate').disabled=$('bJoin').disabled=false;return}got=true;clearTimeout(nf);err('');
+    setInterval(()=>{send('h',{t:'ping',id:myId});if(S&&S.ph!=='end'&&Date.now()-lastSt>25000)net(L().lost);else if(mq.connected)net('')},4000)}
+   if(!m.S.pl.some(p=>p.id===myId))sendJoin();
+   recv(m.S)});
+  mq.subscribe(topic('s'),{qos:1});sendJoin(true)});
 };
-function connect(n){conn=peer.connect(PFX+code,{reliable:true,serialization:'json'});
- conn.on('open',()=>{retry=0;net('');conn.send({t:'join',id:myId,n})});
- conn.on('data',d=>{if(d&&d.t==='st')recv(d.S);else if(d&&d.t==='full'){err(L().full);$('bCreate').disabled=$('bJoin').disabled=false}});
- conn.on('close',()=>{if(ended)return;if(S&&S.ph!=='end')retryLater(n);else if(S)net(L().hostGone)});
-}
-function retryLater(n){net(L().lost);if(++retry>20){net(L().hostGone);return}setTimeout(()=>{try{if(peer.disconnected)peer.reconnect();connect(n)}catch(e){}},2500)}
-function act(m){if(amHost)handle(myId,m);else if(conn&&conn.open)conn.send(m)}
+function sendJoin(force){if(!force&&Date.now()-joinAt<2500)return;joinAt=Date.now();send('h',{t:'join',id:myId,n:myN})}
+function act(m){if(amHost)handle(myId,m);else send('h',Object.assign({id:myId},m))}
 
 /* ===== VYKRESLENIE ===== */
 function recv(ns){const prev=S;S=ns;
