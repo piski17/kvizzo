@@ -130,7 +130,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes hin{0%{opacity:0;transform:scale(1.8);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.board.intro .ch,.board.intro .cell{animation-duration:.01s}}
 @keyframes pulse{to{transform:scale(1.1)}}
-@media (max-width:520px){.opts{grid-template-columns:1fr}.qtext{padding:10px 0}}
+@media (max-width:520px){.opts{gap:8px;margin:4px 0 8px}.op{min-height:50px;padding:8px 10px;font-size:15px;gap:8px}.op b{width:26px;height:26px;font-size:13px}.qtext{padding:6px 0}#sQ .qval{font-size:30px}#sQ .bz{min-height:48px;padding:10px 8px}#sQ .fb{font-size:15px;margin:2px 0}#sQ .who{font-size:15px;margin:4px 0}}
 @media (min-width:900px){.qtext{font-size:48px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -343,7 +343,7 @@ function handle(pid,d){
   if(!H.race.some(x=>x.pid===pid))H.race.push({pid,i,ms:Math.max(0,+d.ms||0)})}
  else if(pid===myId&&d.t==='start'&&(S.ph==='lobby'||S.ph==='end')&&S.pl.length>=(S.solo?1:2))startGame();
 }
-function startRead(pts){const q=H.cur;S.q.pts=pts;S.q.t=q.t;const rd=qs.get('mq')?400:Math.min(10000,2600+q.t[0].length*55);S.q.dur=rd;H.deadline=Date.now()+rd;S.ph='read';clearTimeout(H.t);H.t=setTimeout(openOpts,rd);pub()} // najprv sa otázka číta, možnosti prídu potom
+function startRead(pts){const q=H.cur;S.q.pts=pts;S.q.t=q.t;const rd=qs.get('mq')?400:5000;S.q.dur=rd;H.deadline=Date.now()+rd;S.ph='read';clearTimeout(H.t);H.t=setTimeout(openOpts,rd);pub()} // najprv sa otázka číta, možnosti prídu potom
 function openOpts(){if(S.ph!=='read')return;S.q.o=H.cur.o;S.ph='q';newAtt()}
 function newAtt(){S.q.att++;H.race=null;H.deadline=Date.now()+QT*1000;S.q.dur=QT*1000;clearTimeout(H.t);H.t=setTimeout(timeUp,QT*1000+700);pub()}
 function timeUp(){const q=S.q;if(q&&q.dd&&!q.hist.length){const p=S.pl.find(x=>x.id===q.who);if(p){p.s-=q.pts;q.hist.push({pid:p.id,i:-1,d:-q.pts})}}reveal(null)} // pri bonuse bez odpovede prepadne stávka
