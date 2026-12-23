@@ -213,7 +213,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const COL=['#ff7a1a','#4fc3f7','#58e08a','#ff6fb1','#ffd23f','#b39dff','#ff9e80','#80deea'];
-const VALS=[[20,40,60,80,100],[50,100,150,200,250]],QT=15,MAXP=8,PFX='kvizzo-tvorio-';
+const VALS=[[20,40,60,80,100],[50,100,150,200,250]],QT=5,MAXP=8,PFX='kvizzo-tvorio-';
 const LI={sk:0,cs:1,en:2};
 let pref={};try{pref=JSON.parse(localStorage.getItem('trivio1p'))||{}}catch(e){}
 let lang=LI[pref.lang]!==undefined?pref.lang:((navigator.language||'').startsWith('cs')?'cs':(navigator.language||'').startsWith('en')?'en':'sk');
