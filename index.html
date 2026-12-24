@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quizzy · vedomostná hra by Tvorio</title>
 <meta name="description" content="Vedomostná hra s tabuľou otázok z celého sveta pre jedného hráča aj partiu. Slovensky, česky aj anglicky.">
-<meta name="theme-color" content="#0f0d10">
+<meta name="theme-color" content="#0b0f0f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0d10;--ink:#f7f0e1;--mut:#b9ae98;--or:#e3c27a;--or2:#f6dfa0;--cream:#f7f0e1;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.07);--ok:#3ec98a;--bad:#e8566a}
+:root{--bg:#0b0f0f;--ink:#f2f7f6;--mut:#9fb3b0;--or:#81d8d0;--or2:#bdeee9;--cream:#f2f7f6;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.07);--ok:#6ee08f;--bad:#e8566a}
 *{box-sizing:border-box;margin:0}
-html{background:#070608;height:100%}
-body{min-height:100%;background:radial-gradient(120% 80% at 50% -10%,#3a2c14 0%,#0f0d10 55%,#070608 100%) fixed;color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{background:#050707;height:100%}
+body{min-height:100%;background:radial-gradient(120% 80% at 50% -10%,#0f3532 0%,#0b0f0f 55%,#050707 100%) fixed;color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .app{max-width:1100px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 [hidden]{display:none!important}
 .logo{font:800 26px/1 "Playfair Display",Impact,sans-serif;letter-spacing:.01em}.logo b{color:var(--or);font-weight:400}
 .logo small{display:block;font:700 11px Manrope,sans-serif;letter-spacing:.12em;color:var(--mut);margin-top:6px;text-transform:uppercase}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ib{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;height:40px;padding:0 12px;font:700 14px Manrope,sans-serif;cursor:pointer}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 17px Manrope,sans-serif;cursor:pointer;background:linear-gradient(180deg,var(--or2),var(--or));color:#1c1508;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 17px Manrope,sans-serif;cursor:pointer;background:linear-gradient(180deg,var(--or2),var(--or));color:#062b28;text-align:center}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ok{background:var(--ok);color:#04301a}.btn.bad{background:var(--bad);color:#f7f0e1}
+.btn.ok{background:var(--ok);color:#04301a}.btn.bad{background:var(--bad);color:#f2f7f6}
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .scr{flex:1;display:flex;flex-direction:column}
 /* úvod */
@@ -33,25 +33,25 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .hero .logo{font-size:clamp(44px,12vw,76px)}
 .hero .logo small{font-size:12px;margin-top:10px}
 .stage{position:relative;height:150px;margin:18px auto 6px;width:min(320px,90%)}
-.tile{position:absolute;width:30%;aspect-ratio:1.25;border-radius:14px;background:linear-gradient(180deg,var(--or2),var(--or));display:grid;place-items:center;font:800 26px "Playfair Display",sans-serif;color:#1c1508;box-shadow:0 14px 24px rgba(0,0,0,.4)}
+.tile{position:absolute;width:30%;aspect-ratio:1.25;border-radius:14px;background:linear-gradient(180deg,var(--or2),var(--or));display:grid;place-items:center;font:800 26px "Playfair Display",sans-serif;color:#062b28;box-shadow:0 14px 24px rgba(0,0,0,.4)}
 .tile small{font-size:.6em;margin-left:.1em;opacity:.8}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:560px;width:100%;margin:14px auto 0}
 .box h2{font:800 18px Manrope,sans-serif;margin-bottom:12px}
 .cnt{display:flex;gap:8px;flex-wrap:wrap}
 .cnt button{flex:1;min-width:48px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 20px Manrope,sans-serif;cursor:pointer}
-.cnt button.on{background:var(--or);border-color:var(--or);color:#1c1508}
+.cnt button.on{background:var(--or);border-color:var(--or);color:#062b28}
 .mode{color:var(--mut);font-size:14px;margin-top:10px}
 .names{display:grid;gap:8px;margin-top:14px}
 .nm{display:flex;align-items:center;gap:10px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none}
 .nm input{flex:1;min-width:0;height:48px;border-radius:12px;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);padding:0 14px;font:600 16px Manrope,sans-serif}
 .go{max-width:560px;width:100%;margin:16px auto 0;display:grid;gap:10px}
-.foot{text-align:center;font-size:12px;color:#8f877a;margin-top:16px}.foot a{color:var(--mut)}
+.foot{text-align:center;font-size:12px;color:#7f9592;margin-top:16px}.foot a{color:var(--mut)}
 /* skóre */
 .scores{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
 .sc{flex:1 0 auto;min-width:92px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;position:relative}
 @media (max-width:560px){.scores{flex-wrap:wrap;overflow:visible}.sc{flex:1 1 calc(33% - 8px);min-width:0;padding:6px 10px}.sc .n{overflow:hidden;text-overflow:ellipsis}.sc .n span:last-child{overflow:hidden;text-overflow:ellipsis}.sc .p{font-size:18px}}
-.sc.turn{border-color:var(--or);background:rgba(227,194,122,.12)}
+.sc.turn{border-color:var(--or);background:rgba(129,216,208,.12)}
 .sc .n{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sc .p{font:800 22px/1.2 "Playfair Display",sans-serif}
 .sc .p.neg{color:var(--bad)}
@@ -60,8 +60,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .board{width:100%;max-width:max(320px,calc((100vh - 240px)*1.2));margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,10px);flex:1;align-content:start}
 .ch{min-height:54px;display:grid;place-items:center;text-align:center;font:800 clamp(11px,2.6vw,16px)/1.1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--or2);padding:4px 2px;border-bottom:2px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:560px){.ch{font-size:10px;letter-spacing:0}}
-.cell{aspect-ratio:1.35;border-radius:clamp(8px,1.5vw,14px);border:0;background:linear-gradient(180deg,var(--or2),var(--or));color:#1c1508;font:800 clamp(17px,4.6vw,40px) "Playfair Display",sans-serif;cursor:pointer;box-shadow:0 6px 0 #7a5d22;transition:transform .1s}
-.cell:active{transform:translateY(3px);box-shadow:0 3px 0 #7a5d22}
+.cell{aspect-ratio:1.35;border-radius:clamp(8px,1.5vw,14px);border:0;background:linear-gradient(180deg,var(--or2),var(--or));color:#062b28;font:800 clamp(17px,4.6vw,40px) "Playfair Display",sans-serif;cursor:pointer;box-shadow:0 6px 0 #1d6d66;transition:transform .1s}
+.cell:active{transform:translateY(3px);box-shadow:0 3px 0 #1d6d66}
 .tabw{overflow-x:auto;margin-bottom:12px}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:right;padding:6px 6px;white-space:nowrap}.tab td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.tab th:nth-child(2),.tab td.nm{text-align:left}.tab td.nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis}.tab tr.top td{color:var(--or2)}.tab td.neg{color:var(--bad)}.tab td:first-child,.tab th:first-child{text-align:center;width:28px}
 .cell small{font-size:.55em;margin-left:.12em;opacity:.8}
 .cell.used{background:rgba(255,255,255,.05);box-shadow:none;color:transparent;cursor:default}
@@ -72,11 +72,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .qtext{font:800 clamp(22px,4.6vw,40px)/1.22 Manrope,sans-serif;max-width:860px;margin:auto 0;padding:14px 0}
 .ans{font:800 clamp(22px,4.6vw,38px)/1.2 "Playfair Display",sans-serif;color:var(--or2);margin-bottom:10px}
 .who{color:var(--mut);margin-bottom:10px;font-weight:700}.who b{color:var(--ink)}
-.vmode{display:flex;gap:6px;flex-wrap:wrap}.vmode button{flex:1 1 0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 13px Manrope,sans-serif;cursor:pointer;padding:6px 8px}.vmode button.on{background:var(--or);border-color:var(--or);color:#1c1508}
+.vmode{display:flex;gap:6px;flex-wrap:wrap}.vmode button{flex:1 1 0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 13px Manrope,sans-serif;cursor:pointer;padding:6px 8px}.vmode button.on{background:var(--or);border-color:var(--or);color:#062b28}
 #vmWrap{margin-top:14px}#vmWrap .small{display:block;margin-bottom:6px}
 .acts{width:100%;max-width:640px;display:grid;gap:10px}
 .buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.bz{border:0;border-radius:16px;padding:16px 10px;font:800 17px Manrope,sans-serif;color:#0f0d10;cursor:pointer;min-height:60px}
+.bz{border:0;border-radius:16px;padding:16px 10px;font:800 17px Manrope,sans-serif;color:#0b0f0f;cursor:pointer;min-height:60px}
 .bz:disabled{opacity:.25;cursor:default;text-decoration:line-through}
 .row{display:flex;gap:10px}.row .btn{flex:1}
 .dd{font:800 clamp(30px,8vw,64px)/1 "Playfair Display",sans-serif;color:var(--or);margin:auto 0 8px;animation:pop .5s ease}
@@ -89,7 +89,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .mk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px}
 .mk span{flex:1;font-weight:800;text-align:left}.mk .dot,.mk .small{flex:none}
 .mk button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 18px Manrope,sans-serif;cursor:pointer}
-.mk button.on.y{background:var(--ok);color:#04301a;border-color:var(--ok)}.mk button.on.n{background:var(--bad);color:#f7f0e1;border-color:var(--bad)}
+.mk button.on.y{background:var(--ok);color:#04301a;border-color:var(--ok)}.mk button.on.n{background:var(--bad);color:#f2f7f6;border-color:var(--bad)}
 /* koniec */
 .win{text-align:center;padding-top:20px}
 .trophy{font-size:72px;line-height:1}
@@ -97,20 +97,20 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .rank{display:grid;gap:8px;max-width:520px;margin:20px auto}
 .rk{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;font-weight:800}
 .rk .p{margin-left:auto;font:800 22px "Playfair Display",sans-serif}
-.rk:first-child{background:rgba(227,194,122,.18);border:1.5px solid var(--or)}
+.rk:first-child{background:rgba(129,216,208,.18);border:1.5px solid var(--or)}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-.sh{background:#17151a;border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 20px);max-height:88vh;overflow:auto}
+.sh{background:#101716;border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 20px);max-height:88vh;overflow:auto}
 .sh h2{font:800 22px "Playfair Display",sans-serif;margin-bottom:10px}
-.sh ul{padding-left:20px;display:grid;gap:7px;margin-bottom:16px;color:#e9e2d2}
-.langs{display:flex;gap:6px;justify-content:center;margin-top:14px}.langs button{height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}.langs button.on{background:var(--ink);color:#0f0d10;border-color:var(--ink)}
+.sh ul{padding-left:20px;display:grid;gap:7px;margin-bottom:16px;color:#dfeceb}
+.langs{display:flex;gap:6px;justify-content:center;margin-top:14px}.langs button{height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}.langs button.on{background:var(--ink);color:#0b0f0f;border-color:var(--ink)}
 .rnd{font-weight:800;color:var(--or2);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .big{text-align:center;margin:auto 0}.big .dd{margin:0 0 10px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:760px;margin:6px 0 14px}
 .op{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;color:var(--ink);font:700 16px/1.25 Manrope,sans-serif;cursor:pointer;min-height:58px}
-.op b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--or);color:#1c1508;font:800 15px "Playfair Display",sans-serif}
+.op b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--or);color:#062b28;font:800 15px "Playfair Display",sans-serif}
 .op:not(:disabled):hover{border-color:var(--or2)}
 .op:disabled{cursor:default;opacity:.75}
 .op.g{background:rgba(88,224,138,.2);border-color:var(--ok);opacity:1}.op.g b{background:var(--ok)}
@@ -118,7 +118,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .fb{font-weight:800;font-size:18px;margin-bottom:8px}.fb.g{color:var(--ok)}.fb.r{color:var(--bad)}
 .okc{color:var(--ok)}.badc{color:var(--bad)}
 .timer{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:2px 0 10px}
-.timer span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1c1508;font:800 24px "Playfair Display",sans-serif}
+.timer span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#062b28;font:800 24px "Playfair Display",sans-serif}
 .timer.low span{background:var(--bad);color:#fff;animation:pulse .5s infinite alternate}
 .tb{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.tb div{height:100%;background:linear-gradient(90deg,var(--or2),var(--or));transform-origin:left;transition:transform .1s linear}
 .timer.low .tb div{background:var(--bad)}
@@ -134,21 +134,21 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @media (min-width:900px){.qtext{font-size:48px}}
 
 /* Štúdio */
-.cell,.tile{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%);color:#1c1508;box-shadow:0 5px 0 #6b511d,0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6)}
-.cell:active{box-shadow:0 2px 0 #6b511d}
+.cell,.tile{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);color:#062b28;box-shadow:0 5px 0 #1d6d66,0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.cell:active{box-shadow:0 2px 0 #1d6d66}
 .cell:not(.used):not(:disabled):hover{transform:translateY(-3px) scale(1.04)}
 .cell.used{background:rgba(255,255,255,.06);box-shadow:none}
-.ch{color:#e3c27a;border-bottom-color:rgba(227,194,122,.35);letter-spacing:.08em;font-family:Manrope,sans-serif}
-.logo b,.hero .logo b{color:#e3c27a}
+.ch{color:#81d8d0;border-bottom-color:rgba(129,216,208,.35);letter-spacing:.08em;font-family:Manrope,sans-serif}
+.logo b,.hero .logo b{color:#81d8d0}
 .logo{font-weight:800;letter-spacing:.02em}
-.btn{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%);box-shadow:0 4px 0 #6b511d,inset 0 1px 0 rgba(255,255,255,.6);transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f6c2a}
+.btn{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);box-shadow:0 4px 0 #1d6d66,inset 0 1px 0 rgba(255,255,255,.6);transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2c8a82}
 .btn.gh,.btn.ok,.btn.bad{box-shadow:none}
-.op b{color:#1c1508}
+.op b{color:#062b28}
 .op{transition:transform .15s,background .2s,border-color .2s}
 .op:not(:disabled):hover{transform:translateY(-2px)}
-.qval,.dd{color:#e3c27a}
-.ans{color:#f6dfa0}
-.bz{color:#1c1508}
+.qval,.dd{color:#81d8d0}
+.ans{color:#bdeee9}
+.bz{color:#062b28}
 .sc.turn{animation:turnb 1.3s ease-in-out infinite}
 @keyframes turnb{50%{transform:translateY(-3px)}}
 .sc .p{transition:color .3s}
@@ -163,7 +163,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1.03)}}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}100%{transform:none}}
 .fb.fxn{animation:pop .45s ease both}
-.fxp{position:fixed;z-index:60;left:50%;top:42%;transform:translate(-50%,0);font:800 clamp(44px,10vw,90px)/1 "Playfair Display",sans-serif;color:#e3c27a;text-shadow:0 4px 0 #1c1508,0 10px 30px rgba(0,0,0,.35);pointer-events:none;animation:fly 1.2s ease-out forwards}
+.fxp{position:fixed;z-index:60;left:50%;top:42%;transform:translate(-50%,0);font:800 clamp(44px,10vw,90px)/1 "Playfair Display",sans-serif;color:#81d8d0;text-shadow:0 4px 0 #062b28,0 10px 30px rgba(0,0,0,.35);pointer-events:none;animation:fly 1.2s ease-out forwards}
 .fxp.neg{color:#e8566a}
 @keyframes fly{0%{opacity:0;transform:translate(-50%,30px) scale(.4)}25%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
 .fxc{position:fixed;z-index:59;left:50%;top:45%;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fxc 1.1s ease-out forwards}
@@ -173,19 +173,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 /* Luxus */
 *{font-variant-numeric:lining-nums!important}
-body{background:radial-gradient(110% 70% at 50% -10%,#3a2c14 0%,#121014 50%,#070608 100%) fixed}
-.logo{font-weight:900;letter-spacing:.04em}.hero .logo b,.logo b{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.box,.sc,.op,.mk,.rk{border-color:rgba(227,194,122,.22)!important}
+body{background:radial-gradient(110% 70% at 50% -10%,#0f3532 0%,#0d1212 50%,#050707 100%) fixed}
+.logo{font-weight:900;letter-spacing:.04em}.hero .logo b,.logo b{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box,.sc,.op,.mk,.rk{border-color:rgba(129,216,208,.22)!important}
 .box{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
 .qcat,.rnd{letter-spacing:.14em}
 .qtext{font-family:"Playfair Display",serif;font-weight:700}
-.qval,.dd{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qval,.dd{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cell small,.tile small{opacity:.7}
-.op b{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%)}
-.timer span{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%)}
-.tb div{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%)}
-.cnt button.on,.vmode button.on{background:linear-gradient(160deg,#fbe7b0 0%,#e3c27a 45%,#b8913f 100%);border-color:#e3c27a}
-.btn.gh{background:transparent;border-color:rgba(227,194,122,.4);color:#f6dfa0}
+.op b{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%)}
+.timer span{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%)}
+.tb div{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%)}
+.cnt button.on,.vmode button.on{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);border-color:#81d8d0}
+.btn.gh{background:transparent;border-color:rgba(129,216,208,.4);color:#bdeee9}
 </style>
 </head>
 <body>
@@ -235,11 +235,11 @@ body{background:radial-gradient(110% 70% at 50% -10%,#3a2c14 0%,#121014 50%,#070
 <script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script>
 <script>
 {
-const KEY='trivio1',COL=['#f0a46c','#7fb7d9','#7ccfa0','#e59aa8','#e3c27a','#c9a0e8'];
+const KEY='trivio1',COL=['#f0a46c','#7fb7d9','#7ccfa0','#e59aa8','#81d8d0','#c9a0e8'];
 const VALS=[[20,40,60,80,100],[50,100,150,200,250]],DDN=[1,2];
 const LI={sk:0,cs:1,en:2};
 const T={
-sk:{readNow:'Čítajte otázku. Možnosti sa ukážu o 5 sekúnd.',tRead:'Čítanie',showOpts:'Ukázať možnosti',whoFirst:'Kto chce odpovedať? Ťuknite na svoje meno, prvý odpovedá.',pickNow:'vyber odpoveď!',pickSolo:'Vyber správnu odpoveď.',sub:'vedomostná hra by Tvorio',howMany:'Koľko vás hrá?',start:'Začať hru',onlineB:'📱 Hrať online · každý na svojom mobile',resume:'Pokračovať v rozohranej hre',rulesB:'Ako sa hrá',menu:'Menu',player:'Hráč',
+sk:{readNow:'Možnosti sa ukážu hneď po prečítaní otázky.',tRead:'Čítanie',showOpts:'Ukázať možnosti',whoFirst:'Kto chce odpovedať? Ťuknite na svoje meno, prvý odpovedá.',pickNow:'vyber odpoveď!',pickSolo:'Vyber správnu odpoveď.',sub:'vedomostná hra by Tvorio',howMany:'Koľko vás hrá?',start:'Začať hru',onlineB:'📱 Hrať online · každý na svojom mobile',resume:'Pokračovať v rozohranej hre',rulesB:'Ako sa hrá',menu:'Menu',player:'Hráč',
  soloM:'Hráš sám: vyber otázku, po prečítaní sa ukážu 4 možnosti a máš 5 sekúnd. Prekonaj svoj rekord.',partyM:'Hrajú 2 až 5 hráči. Po prečítaní otázky sa ukážu 4 možnosti a beží 5 sekúnd. Kto ťukne na svoje meno prvý, vyberá odpoveď. Správne pridá peniaze, zle ich uberie a odpovedať môžu ostatní.',
  round:'Kolo',pick:'Vyber si otázku',picks:'Vyberá',left:'ostáva',pts:'€',dd:'TRÚFAŠ SI?',answers:'Odpovedá',choose:'Vyber správnu odpoveď.',late:'Nikto nevedel. Nikto nič nezískal.',tBuzz:'Stlač, keď vieš',sayNow:'Povedz odpoveď nahlas!',sayNow2:'povedz odpoveď nahlas!',judgeSolo:'Odpovedal si správne?',noAns:'Nestihol odpovedať (0 €)',slow:'nestihol odpovedať. Bez peňazí.',tAns:'Na odpoveď',readSolo:'Prečítaj si otázku a stlač, keď vieš.',iKnow:'Viem!',again2:'Zle! Odpovedať môže ďalší hráč.',peek:'Podrž a pozri správnu odpoveď',sayAgain:'Prečítať znova',hFor:'za',eur:'eur',hGo:'Čas beží!',hOk:'Správne! {n} získava {p} eur.',hBad:'Zle. {n} stráca {p} eur.',hNext:'Odpovedať môže ďalší hráč.',hShare:'Ostatní hráči získavajú po {p} eur.',shareT:'Ostatní hráči +{p} € každý',hAns:'Správna odpoveď je',hTime:'Čas vypršal.',hNone:'Nikto nevedel.',hPick:'Vyberá',hFin:'Finále.',vm0:'Vypnutý',vm1:'Číta otázky',vm2:'Moderuje hru',voiceL:'Hlas',vselL:'Ktorý hlas',noVoice:'Žiadny slovenský hlas',voiceTest:'Ahoj, takto znie tento hlas.',ttsL:'Čítanie otázok nahlas',on:'zapnuté',off:'vypnuté',readTts:'Hra číta otázku. Keď dočíta, spustí sa 5 sekúnd na odpoveď.',readFirst:'Prečítaj otázku nahlas a stlač Spustiť. Potom beží 5 sekúnd na odpoveď.',startT:'Spustiť',tRead:'Čítanie',thinkSolo:'Povedz odpoveď nahlas a potom si ju over.',passTo:'Podaj zariadenie hráčovi:',imReady:'Som pripravený',pickSecret:'tajne vyber odpoveď.',sayAloud:'Odpovedz nahlas a potom odkry odpoveď.',show:'Ukázať odpoveď',who:'Kto odpovedal prvý? Ťuknite na jeho meno.',timeUp:'Čas vypršal!',ddWho:'Odpovedá len hráč na ťahu.',none:'Nikto nevie, ukázať odpoveď',idk:'Neviem',idkT:'Nevedel si. Nič nestrácaš.',
  answered:'Odpovedal(a)',wasOk:'Bola odpoveď správna?',ok:'Správne',bad:'Zle',back:'Späť na tabuľu',bet:'koľko eur staviaš?',onlyYou:'Odpovedať budeš len ty.',max:'Najviac',betGo:'Staviť a ukázať otázku',
@@ -247,7 +247,7 @@ sk:{readNow:'Čítajte otázku. Možnosti sa ukážu o 5 sekúnd.',tRead:'Číta
  finSay:'Každý si odpoveď napíše na papier alebo povie nahlas.',finSolo:'Odpovedz nahlas.',whoOk:'Kto odpovedal správne?',stake:'stávka',results:'Vyhlásiť výsledky',
  wins:'vyhráva!',tie:'Remíza!',points:'€',record:'Nový rekord!',yourRec:'Tvoj rekord:',tabB:'Tabuľka hráčov',tName:'Hráč',tBest:'Najlepšie',tWins:'Výhry',tTotal:'Spolu',tGames:'Hry',tEmpty:'Zatiaľ tu nikto nie je. Zahrajte si prvú hru.',tInfo:'Zapisuje sa po každej dohranej hre na tomto zariadení. Hráči sa spájajú podľa mena.',tClr:'Vymazať tabuľku',tClr2:'Naozaj vymazať? Ťukni znova',again:'Hrať znova s rovnakými hráčmi',change:'Zmeniť hráčov',newG:'Nová hra',skipR:'Preskočiť na ďalšie kolo',close:'Zavrieť',
  rulesT:'Ako sa hrá',rules:['Hrajú sa 2 kolá a finále. Každé kolo má tabuľu s 5 kategóriami z celého sveta a v každej 5 otázok.','1. kolo: 20, 40, 60, 80 a 100 €. 2. kolo: 50, 100, 150, 200 a 250 €. Čím vyššia suma, tým ťažšia otázka. Hrá sa o hracie peniaze, nie skutočné.','Hráč na ťahu vyberie tému a sumu. Ukáže sa otázka.','Hra najprv prečíta otázku. Potom sa ukážu 4 možnosti a beží <b>5 sekúnd</b>. Kto ťukne na svoje meno <b>najrýchlejšie</b>, vyberá odpoveď. Správna odpoveď mu sumu pripíše. Zlá mu ju odpíše a ostatní dostanú znova 5 sekúnd. Ak nikto neodpovie, ukáže sa správna odpoveď a nikto nič nezíska.','Skryté políčka <b>Trúfaš si?</b> (1 v prvom, 2 v druhom kole): odpovedá len hráč na ťahu a sám určí, koľko eur stavia.','Vo <b>finále</b> si každý tajne vsadí časť svojich peňazí a odpoveď si napíše na papier.']},
-cs:{readNow:'Čtěte otázku. Možnosti se ukážou za 5 sekund.',tRead:'Čtení',showOpts:'Ukázat možnosti',whoFirst:'Kdo chce odpovědět? Ťukněte na své jméno, první odpovídá.',pickNow:'vyber odpověď!',pickSolo:'Vyber správnou odpověď.',sub:'vědomostní hra by Tvorio',howMany:'Kolik vás hraje?',start:'Začít hru',onlineB:'📱 Hrát online · každý na svém mobilu',resume:'Pokračovat v rozehrané hře',rulesB:'Jak se hraje',menu:'Menu',player:'Hráč',
+cs:{readNow:'Možnosti se ukážou hned po přečtení otázky.',tRead:'Čtení',showOpts:'Ukázat možnosti',whoFirst:'Kdo chce odpovědět? Ťukněte na své jméno, první odpovídá.',pickNow:'vyber odpověď!',pickSolo:'Vyber správnou odpověď.',sub:'vědomostní hra by Tvorio',howMany:'Kolik vás hraje?',start:'Začít hru',onlineB:'📱 Hrát online · každý na svém mobilu',resume:'Pokračovat v rozehrané hře',rulesB:'Jak se hraje',menu:'Menu',player:'Hráč',
  soloM:'Hraješ sám: vyber otázku, po přečtení se ukážou 4 možnosti a máš 5 sekund. Překonej svůj rekord.',partyM:'Hrají 2 až 5 hráči. Po přečtení otázky se ukážou 4 možnosti a běží 5 sekund. Kdo ťukne na své jméno první, vybírá odpověď. Správně přidá peníze, špatně je ubere a odpovídat můžou ostatní.',
  round:'Kolo',pick:'Vyber si otázku',picks:'Vybírá',left:'zbývá',pts:'€',dd:'TROUFNEŠ SI?',answers:'Odpovídá',choose:'Vyber správnou odpověď.',late:'Nikdo nevěděl. Nikdo nic nezískal.',tBuzz:'Zmáčkni, když víš',sayNow:'Řekni odpověď nahlas!',sayNow2:'řekni odpověď nahlas!',judgeSolo:'Odpověděl jsi správně?',noAns:'Nestihl odpovědět (0 €)',slow:'nestihl odpovědět. Bez peněz.',tAns:'Na odpověď',readSolo:'Přečti si otázku a zmáčkni, když víš.',iKnow:'Vím!',again2:'Špatně! Odpovídat může další hráč.',peek:'Podrž a podívej se na správnou odpověď',sayAgain:'Přečíst znovu',hFor:'za',eur:'eur',hGo:'Čas běží!',hOk:'Správně! {n} získává {p} eur.',hBad:'Špatně. {n} ztrácí {p} eur.',hNext:'Odpovídat může další hráč.',hShare:'Ostatní hráči získávají po {p} eur.',shareT:'Ostatní hráči +{p} € každý',hAns:'Správná odpověď je',hTime:'Čas vypršel.',hNone:'Nikdo nevěděl.',hPick:'Vybírá',hFin:'Finále.',vm0:'Vypnutý',vm1:'Čte otázky',vm2:'Moderuje hru',voiceL:'Hlas',vselL:'Který hlas',noVoice:'Žádný český hlas',voiceTest:'Ahoj, takhle zní tento hlas.',ttsL:'Čtení otázek nahlas',on:'zapnuto',off:'vypnuto',readTts:'Hra čte otázku. Až dočte, spustí se 5 sekund na odpověď.',readFirst:'Přečti otázku nahlas a zmáčkni Spustit. Pak běží 5 sekund na odpověď.',startT:'Spustit',tRead:'Čtení',thinkSolo:'Řekni odpověď nahlas a pak si ji ověř.',passTo:'Podej zařízení hráči:',imReady:'Jsem připraven',pickSecret:'tajně vyber odpověď.',sayAloud:'Odpověz nahlas a pak odkryj odpověď.',show:'Ukázat odpověď',who:'Kdo odpověděl první? Ťukněte na jeho jméno.',timeUp:'Čas vypršel!',ddWho:'Odpovídá jen hráč na tahu.',none:'Nikdo neví, ukázat odpověď',idk:'Nevím',idkT:'Nevěděl jsi. Nic neztrácíš.',
  answered:'Odpověděl(a)',wasOk:'Byla odpověď správná?',ok:'Správně',bad:'Špatně',back:'Zpět na tabuli',bet:'kolik eur sázíš?',onlyYou:'Odpovídat budeš jen ty.',max:'Nejvíc',betGo:'Vsadit a ukázat otázku',
@@ -255,7 +255,7 @@ cs:{readNow:'Čtěte otázku. Možnosti se ukážou za 5 sekund.',tRead:'Čtení
  finSay:'Každý si odpověď napíše na papír nebo řekne nahlas.',finSolo:'Odpověz nahlas.',whoOk:'Kdo odpověděl správně?',stake:'sázka',results:'Vyhlásit výsledky',
  wins:'vyhrává!',tie:'Remíza!',points:'€',record:'Nový rekord!',yourRec:'Tvůj rekord:',tabB:'Tabulka hráčů',tName:'Hráč',tBest:'Nejlepší',tWins:'Výhry',tTotal:'Celkem',tGames:'Hry',tEmpty:'Zatím tu nikdo není. Zahrajte si první hru.',tInfo:'Zapisuje se po každé dohrané hře na tomto zařízení. Hráči se spojují podle jména.',tClr:'Smazat tabulku',tClr2:'Opravdu smazat? Ťukni znovu',again:'Hrát znovu se stejnými hráči',change:'Změnit hráče',newG:'Nová hra',skipR:'Přeskočit na další kolo',close:'Zavřít',
  rulesT:'Jak se hraje',rules:['Hrají se 2 kola a finále. Každé kolo má tabuli s 5 kategoriemi z celého světa a v každé 5 otázek.','1. kolo: 20, 40, 60, 80 a 100 €. 2. kolo: 50, 100, 150, 200 a 250 €. Čím vyšší částka, tím těžší otázka. Hraje se o herní peníze, ne skutečné.','Hráč na tahu vybere téma a částku. Ukáže se otázka.','Hra nejdřív přečte otázku. Pak se ukážou 4 možnosti a běží <b>5 sekund</b>. Kdo ťukne na své jméno <b>nejrychleji</b>, vybírá odpověď. Správná odpověď mu částku připíše. Špatná mu ji odepíše a ostatní dostanou znovu 5 sekund. Pokud nikdo neodpoví, ukáže se správná odpověď a nikdo nic nezíská.','Skrytá políčka <b>Troufneš si?</b> (1 v prvním, 2 ve druhém kole): odpovídá jen hráč na tahu a sám určí, kolik eur sází.','Ve <b>finále</b> si každý tajně vsadí část svých peněz a odpověď si napíše na papír.']},
-en:{readNow:'Read the question. The options appear in 5 seconds.',tRead:'Reading',showOpts:'Show options',whoFirst:'Who wants to answer? Tap your name, the first one answers.',pickNow:'pick an answer!',pickSolo:'Pick the right answer.',sub:'trivia game by Tvorio',howMany:'How many players?',start:'Start game',onlineB:'📱 Play online · everyone on their own phone',resume:'Continue saved game',rulesB:'How to play',menu:'Menu',player:'Player',
+en:{readNow:'The options appear as soon as the question is read.',tRead:'Reading',showOpts:'Show options',whoFirst:'Who wants to answer? Tap your name, the first one answers.',pickNow:'pick an answer!',pickSolo:'Pick the right answer.',sub:'trivia game by Tvorio',howMany:'How many players?',start:'Start game',onlineB:'📱 Play online · everyone on their own phone',resume:'Continue saved game',rulesB:'How to play',menu:'Menu',player:'Player',
  soloM:'Solo: pick a question, after reading 4 options appear and you have 5 seconds. Beat your record.',partyM:'2 to 5 players. After the question is read, 4 options appear and 5 seconds run. Whoever taps their name first picks the answer. Right adds money, wrong takes it away and the others can answer.',
  round:'Round',pick:'Pick a question',picks:'Picking:',left:'left',pts:'€',dd:'DARE YOU?',answers:'Answering:',choose:'Pick the correct answer.',late:'Nobody knew. Nobody wins anything.',tBuzz:'Buzz when you know',sayNow:'Say your answer out loud!',sayNow2:'say your answer out loud!',judgeSolo:'Did you get it right?',noAns:'Didn\'t answer in time (0 pts)',slow:'didn\'t answer in time. No money.',tAns:'To answer',readSolo:'Read the question and buzz when you know.',iKnow:'I know!',again2:'Wrong! The next player may answer.',peek:'Hold to see the correct answer',sayAgain:'Read again',hFor:'for',eur:'euros',hGo:'Time starts now!',hOk:'Correct! {n} wins {p} euros.',hBad:'Wrong. {n} loses {p} euros.',hNext:'The next player may answer.',hShare:'The other players get {p} euros each.',shareT:'Other players +€{p} each',hAns:'The correct answer is',hTime:'Time is up.',hNone:'Nobody knew.',hPick:'Picking now:',hFin:'Final.',vm0:'Off',vm1:'Reads questions',vm2:'Hosts the game',voiceL:'Voice',vselL:'Which voice',noVoice:'No English voice',voiceTest:'Hi, this is how this voice sounds.',ttsL:'Read questions aloud',on:'on',off:'off',readTts:'The game is reading the question. Then 5 seconds start.',readFirst:'Read the question out loud and press Start. Then 5 seconds run to answer.',startT:'Start',tRead:'Reading',thinkSolo:'Say your answer out loud, then check it.',passTo:'Pass the device to:',imReady:'I\'m ready',pickSecret:'secretly pick your answer.',sayAloud:'Answer out loud, then reveal the answer.',show:'Reveal answer',who:'Who answered first? Tap their name.',timeUp:'Time\'s up!',ddWho:'Only the player in turn answers.',none:'Nobody knows, reveal answer',idk:'I don\'t know',idkT:'You didn\'t know. You lose nothing.',
  answered:'Answered by',wasOk:'Was the answer correct?',ok:'Correct',bad:'Wrong',back:'Back to the board',bet:'how many euros do you bet?',onlyYou:'Only you will answer.',max:'Max',betGo:'Bet and show question',
@@ -404,7 +404,7 @@ function renderQ(){
  if(!q.shown&&(!q.phase||!['read','buzz','ans'].includes(q.phase))){phase('read');save()} // najprv sa prečíta otázka, potom 4 možnosti a 5 s
  scores('scores2',q.who!==null?q.who:(q.dd?G.turn:-1));
  let h=`<div class="qcat">${esc(cat.n[li()])}</div><div class="qval">${q.dd?l.dd+' · '+q.bet:V()[q.r]} ${l.pts}</div><p class="qtext">${esc(item[0][li()])}</p>`;
- if(!q.shown&&['read','buzz','ans'].includes(q.phase))h=tim()+h;
+ if(!q.shown&&['buzz','ans'].includes(q.phase))h=tim()+h; // pri čítaní bez odpočtu
  const goT=()=>{if(G.q===q&&q.phase==='read'){hush();host(l.hGo);phase('buzz');beep(660,.1);save();renderQ()}}; // spustí 5 s
  const qTxt=item[0][li()];
  if(!q.shown&&!q.spoken){q.spoken=true;save();if(TTS&&pref.tts){const full=(pref.tts===2?(q.dd?l.dd+' ':'')+cat.n[li()]+', '+l.hFor+' '+pts+' '+l.eur+'. ':'')+qTxt;setTimeout(()=>say(full,goT),250)}} // keď hlas dočíta, sám spustí čas (poistka podľa dĺžky)
