@@ -272,4 +272,110 @@ const KAT2=[{n:['Futbalové kluby','Fotbalové kluby','Football clubs'],q:[
  ['Ktorá česká gymnastka získala 7 olympijských zlatých (Věra …)?','Která česká gymnastka získala 7 olympijských zlatých (Věra …)?','Which Czech gymnast won seven Olympic golds (Věra …)?','Čáslavská'],
  ['Kto vyhral pre Slovensko prvé olympijské zlato v roku 1996 vo vodnom slalome (Michal …)?','Kdo vyhrál pro Slovensko první olympijské zlato v roce 1996 ve vodním slalomu (Michal …)?','Who won Slovakia\'s first Olympic gold in 1996, in canoe slalom (Michal …)?','Martikán']]]},
 ];
-KAT.push(...KAT2.map(c=>({n:c.n,q:c.q.map(lv=>lv.map(x=>[[x[0],x[1],x[2]],[x[3]]]))})));
+// zlé možnosti ku každej otázke (v poradí otázok), aby sedeli k typu odpovede
+const W2=[
+// Football clubs
+['Barcelona','Valencia','Sevilla'],['Real Madrid','Atlético Madrid','Valencia CF'],['Liverpool FC','Arsenal','Chelsea'],
+['AC Miláno|AC Milán|AC Milan','Inter Miláno|Inter Milán|Inter Milan','AS Rím|AS Řím|AS Roma'],['Borussia Dortmund','Bayer Leverkusen','RB Lipsko|RB Lipsko|RB Leipzig'],['Everton','Manchester United','Chelsea'],
+['Olympique Marseille','Olympique Lyon','AS Monaco'],['Spartak Trnava','MŠK Žilina','DAC Dunajská Streda'],['Sparta Praha|Sparta Praha|Sparta Prague','Bohemians Praha|Bohemians Praha|Bohemians Prague','Dukla Praha|Dukla Praha|Dukla Prague'],
+['Arsenal','Tottenham','West Ham United'],['PSV Eindhoven','Feyenoord','AZ Alkmaar'],['Juventus','AS Rím|AS Řím|AS Roma','Lazio'],
+['AC Miláno|AC Milán|AC Milan','Bayern Mníchov|Bayern Mnichov|Bayern Munich','Liverpool FC'],['Sporting Lisabon|Sporting Lisabon|Sporting Lisbon','FC Porto','Braga'],['Chelsea','Manchester United','Liverpool FC'],
+// Footballers
+['Luís Figo','Bruno Fernandes','Pepe'],['Ángel Di María','Sergio Agüero','Gonzalo Higuaín'],['Griezmann','Benzema','Giroud'],
+['Hamšík','Kucka','Weiss'],['Tomáš Rosický','Pavel Nedvěd','Patrik Schick'],['Ødegaard','Sørloth','Riise'],
+['Škrtel','Weiss','Lobotka'],['Ronaldo','Zico','Ronaldinho'],['Lionel Messi','Gabriel Batistuta','Mario Kempes'],
+['Tomáš Rosický','Karel Poborský','Jan Koller'],['Thierry Henry','Michel Platini','Patrick Vieira'],['Lampard','Gerrard','Rooney'],
+['Ronaldo','Gerd Müller','Just Fontaine'],['Marco van Basten','Ruud Gullit','Dennis Bergkamp'],['Ivan Rakitić','Davor Šuker','Mario Mandžukić'],
+// Actors
+['Brad Pitt','Matt Damon','Tom Cruise'],['Orlando Bloom','Brad Pitt','Keanu Reeves'],['Chris Evans','Chris Hemsworth','Mark Ruffalo'],
+['Rupert Grint','Tom Felton','Elijah Wood'],['Sylvester Stallone','Bruce Willis','Jean-Claude Van Damme'],['Tom Cruise','Robin Williams','Kevin Costner'],
+['Emma Stone','Keira Knightley','Kristen Stewart'],['Arnold Schwarzenegger','Bruce Willis','Mel Gibson'],['Brad Pitt','Matt Damon','Keanu Reeves'],
+['Joaquin Phoenix','Jared Leto','Jack Nicholson'],['Scarlett Johansson','Emma Stone','Natalie Portman'],['Tom Cruise','Will Smith','Hugh Jackman'],
+['Al Pacino','Robert De Niro','Jack Nicholson'],['Meryl Streep','Audrey Hepburn','Bette Davis'],['Jack Nicholson','Robert De Niro','Gary Oldman'],
+// Movie characters
+['Fiona','Oslík|Oslík|Donkey','Gru'],['Will Turner','Hector Barbossa','Davy Jones'],['Mufasa','Scar','Nala'],
+['Jason Bourne','Ethan Hunt','James Kirk'],['Obi-Wan Kenobi','Han Solo','Palpatine'],['Sam','Bilbo','Gandalf'],
+['Sven','Kristoff','Hans'],['Buzz Lightyear','Rex','Andy'],['Han Solo','Lara Croft','Allan Quatermain'],
+['Jarvis','Gordon','Lucius'],['Draco Malfoy','Grindelwald','Lucius Malfoy'],['Marlin','Dory','Gill'],
+['Kapitán Hook|Kapitán Hook|Captain Hook','Kapitán Ahab|Kapitán Ahab|Captain Ahab','Kapitán Flint|Kapitán Flint|Captain Flint'],['Mace Windu','Obi-Wan','Chewbacca'],['Skynet','Jarvis','Matrix'],
+// Singers and bands
+['The Rolling Stones','Queen','Oasis'],['Elvis Presley','Prince','Freddie Mercury'],['Chuck Berry','Johnny Cash','Little Richard'],
+['Katy Perry','Ariana Grande','Lady Gaga'],['The Beatles','Led Zeppelin','The Rolling Stones'],['Roxette','Europe','Ace of Base'],
+['Amy Winehouse','Dua Lipa','Ed Sheeran'],['Waldemar Matuška','Karel Zich','Michal David'],['Shawn Mendes','The Weeknd','Drake'],
+['The Cranberries','Coldplay','Oasis'],['Pearl Jam','Metallica','Green Day'],['Team','No Name','Desmod'],
+['Mick Jagger','Elton John','Freddie Mercury'],['Led Zeppelin','The Doors','Genesis'],['50 Cent','Snoop Dogg','Dr. Dre'],
+// Slovakia
+['Kriváň','Lomnický štít','Ďumbier'],['Prešov','Žilina','Nitra'],['Váh','Hron','Morava'],
+['Robin Hood','Matúš Čák Trenčiansky|Matúš Čák Trenčanský|Matthew Csák','Ľudovít Štúr'],['Slovenská koruna|Slovenská koruna|Slovak koruna','Dolár|Dolar|US dollar','Forint'],['Bojnický zámok|Bojnický zámek|Bojnice Castle','Trenčiansky hrad|Trenčanský hrad|Trenčín Castle','Bratislavský hrad|Bratislavský hrad|Bratislava Castle'],
+['Bojnický zámok|Bojnický zámek|Bojnice Castle','Trenčiansky hrad|Trenčanský hrad|Trenčín Castle','Devín'],['Rudolf Schuster','Ivan Gašparovič','Andrej Kiska'],['1989','1992','2004'],
+['Murgaš','Petzval','Kempelen'],['Zemplínska šírava|Zemplínská šírava|Zemplínska šírava','Liptovská Mara','Štrbské pleso'],['Anton Bernolák','Pavol Országh Hviezdoslav','Ján Kollár'],
+['Hlinka','Hodža','Dubček'],['Hron','Nitra','Ipeľ'],['Domica','Demänovská jaskyňa slobody|Demänovská jeskyně svobody|Demänová Cave of Liberty','Ochtinská aragonitová jaskyňa|Ochtinská aragonitová jeskyně|Ochtiná Aragonite Cave'],
+// Czechia
+['Praděd','Lysá hora','Klínovec'],['Labe','Morava','Odra'],['Ostrava','Plzeň','Olomouc'],
+['Nuselský most|Nuselský most|Nusle Bridge','Mánesov most|Mánesův most|Mánes Bridge','Most Legií|Most Legií|Legion Bridge'],['Edvard Beneš','Václav Havel','Ludvík Svoboda'],['Budvar','Kozel','Staropramen'],
+['Václav Klaus','Miloš Zeman','Tomáš Garrigue Masaryk'],['Mariánske Lázne|Mariánské Lázně|Mariánské Lázně','Františkove Lázne|Františkovy Lázně|Františkovy Lázně','Luhačovice'],['Tatra','Kia','Hyundai'],
+['Karel Čapek','Bohumil Hrabal','Franz Kafka'],['Bedřich Smetana','Leoš Janáček','Bohuslav Martinů'],['Jaroslav Hašek','Milan Kundera','Bohumil Hrabal'],
+['Brno','Olomouc','Plzeň'],['Dominik Hašek','Patrik Eliáš','David Pastrňák'],['1989','1992','1968'],
+// Animals
+['Slon africký|Slon africký|African elephant','Žralok veľrybí|Žralok velrybí|Whale shark','Vorvaň|Vorvaň|Sperm whale'],['Slon|Slon|Elephant','Pštros|Pštros|Ostrich','Ťava|Velbloud|Camel'],['Lev|Lev|Lion','Antilopa|Antilopa|Antelope','Kôň|Kůň|Horse'],
+['6','10','4'],['Pštros|Pštros|Ostrich','Kivi|Kivi|Kiwi','Emu'],['Eukalyptus|Eukalyptus|Eucalyptus','Ryby|Ryby|Fish','Tráva|Tráva|Grass'],
+['Teľa|Tele|Calf','Kozľa|Kůzle|Kid','Jahňa|Jehně|Lamb'],['Žirafa|Žirafa|Giraffe','Veľryba|Velryba|Whale','Nosorožec|Nosorožec|Rhinoceros'],['1','2','8'],
+['Lastovička|Vlaštovka|Swallow','Sokol|Sokol|Falcon','Ďateľ|Datel|Woodpecker'],['Koala','Emu','Wombat'],['Lietajúca veverica|Poletucha|Flying squirrel','Vakoveverica|Vakoveverka|Sugar glider','Kolibrík|Kolibřík|Hummingbird'],
+['Šimpanz|Šimpanz|Chimpanzee','Panda','Gorila|Gorila|Gorilla'],['Ježura|Ježura|Echidna','Vydra|Vydra|Otter','Bobor|Bobr|Beaver'],['Gekon|Gekon|Gecko','Leguán|Leguán|Iguana','Varan|Varan|Monitor lizard'],
+// Space
+['Venuša|Venuše|Venus','Mars','Zem|Země|Earth'],['Jupiter','Venuša|Venuše|Venus','Merkúr|Merkur|Mercury'],['Fobos|Phobos|Phobos','Titan','Európa|Europa|Europa'],
+['Saturn','Neptún|Neptun|Neptune','Urán|Uran|Uranus'],['Buzz Aldrin','Jurij Gagarin|Jurij Gagarin|Yuri Gagarin','Michael Collins'],['Jupiter','Urán|Uran|Uranus','Mars'],
+['Neil Armstrong','Alan Shepard','German Titov'],['9','7','10'],['Andromeda','Veľký Magellanov oblak|Velký Magellanův oblak|Large Magellanic Cloud','Galaxia Trojuholníka|Galaxie v Trojúhelníku|Triangulum Galaxy'],
+['Vladimír Remek','Milan Rastislav Štefánik','Michal Kováč'],['Ivan Bella','Aleš Svoboda','Václav Havel'],['Merkúr|Merkur|Mercury','Mars','Jupiter'],
+['Sírius|Sírius|Sirius','Betelgeuse','Polárka|Polárka|Polaris'],['Ceres','Eris','Haumea'],['Hubble','Kepler','Spitzer'],
+// Fairy tales
+['6','5','12'],['Náhrdelník|Náhrdelník|Necklace','Rukavičku|Rukavičku|Glove','Korunku|Korunku|Tiara'],['Peter Pan','Mauglí|Mauglí|Mowgli','Aladin|Aladin|Aladdin'],
+['Fiona','Aurora','Ariel'],['Medveď|Medvěd|The bear','Líška|Liška|The fox','Drak|Drak|The dragon'],['Dorotka|Dorotka|Dorothy','Wendy','Heidi'],
+['Charles Perrault','Bratia Grimmovci|Bratři Grimmové|Brothers Grimm','Lewis Carroll'],['2','4','7'],['Medvedík Paddington|Medvídek Paddington|Paddington Bear','Baloo','Macko Uško|Méďa Béďa|Teddy'],
+['Bratia Wrightovci|Bratři Wrightové|Wright brothers','Bratia Lumièrovci|Bratři Lumièrové|Lumière brothers','Bratia Čapkovci|Bratři Čapkové|Čapek brothers'],['Pyšná princezná|Pyšná princezna|The Proud Princess','Princezná so zlatou hviezdou|Princezna se zlatou hvězdou|The Princess with the Golden Star','S čertmi nie sú žarty|S čerty nejsou žerty|Give the Devil His Due'],['Pinocchio','Mauglí|Mauglí|Mowgli','Robin Hood'],
+['Štúr','Hviezdoslav','Kukučín'],['Němcová','Čapek','Hašek'],['Andersen','Grimm','La Fontaine'],
+// Ice hockey
+['5','7','11'],['Loptička|Míček|Ball','Disk|Disk|Disc','Šajba|Šajba|Washer'],['KHL','AHL','SHL'],
+['Gagarinov pohár|Gagarinův pohár|Gagarin Cup','Hart Trophy','Calderov pohár|Calderův pohár|Calder Cup'],['Lemieux','Crosby','Orr'],['2000','2003','1998'],
+['Gáborík','Višňovský','Šatan'],['Salt Lake City','Lillehammer','Turín|Turín|Turin'],['Roman Čechmánek','Tomáš Vokoun','Ondřej Pavelec'],
+['2','4','5'],['Gáborík','Šatan','Pálffy'],['15','25','30'],
+['Šatan','Pálffy','Gáborík'],['Nemec','Mešár','Čerešňák'],['Rusko|Rusko|Russia','Švédsko|Švédsko|Sweden','Česko|Česko|Czechia'],
+// Brands and cars
+['Samsung','Huawei','Xiaomi'],['BMW','Mercedes-Benz','Opel'],['Adidas','Puma','Reebok'],
+['Lamborghini','Maserati','Alfa Romeo'],['Puma','Nike','Reebok'],['BMW','Ford','Volvo'],
+['H&M','Volvo','Spotify'],['Ferrari','Fiat','Maserati'],['Honda','Nissan','Mazda'],
+['Škoda','Peugeot','Kia'],['Hyundai','Toyota','Volkswagen'],['Jaguar','Bentley','Rolls-Royce'],
+['Tatra','Praga','Jawa'],['Google','Microsoft','Apple'],['Steve Jobs','Larry Page','Mark Zuckerberg'],
+// Human body
+['28','30','36'],['Pečeň|Játra|Liver','Pľúca|Plíce|Lungs','Žalúdok|Žaludek|Stomach'],['10','16','24'],
+['Pečeň|Játra|Liver','Mozog|Mozek|Brain','Srdce|Srdce|Heart'],['AB pozitívna|AB pozitivní|AB positive','A pozitívna|A pozitivní|A positive','B negatívna|B negativní|B negative'],['Žalúdok|Žaludek|Stomach','Pečeň|Játra|Liver','Srdce|Srdce|Heart'],
+['186','212','300'],['Ramenná kosť|Pažní kost|Humerus','Holenná kosť|Holenní kost|Tibia','Chrbtica|Páteř|Spine'],['Pečeň|Játra|Liver','Slezina|Slezina|Spleen','Žalúdok|Žaludek|Stomach'],
+['Kladivko|Kladívko|Malleus','Nákovka|Kovadlinka|Incus','Kostrč|Kostrč|Tailbone'],['2','3','6'],['Vitamín C|Vitamín C|Vitamin C','Vitamín A|Vitamín A|Vitamin A','Vitamín B12|Vitamín B12|Vitamin B12'],
+['Pečeň|Játra|Liver','Obličky|Ledviny|Kidneys','Štítna žľaza|Štítná žláza|Thyroid'],['Zrenička|Zornice|Pupil','Sietnica|Sítnice|Retina','Rohovka|Rohovka|Cornea'],['Biceps','Srdcový sval|Srdeční sval|Heart muscle','Štvorhlavý stehenný sval|Čtyřhlavý stehenní sval|Quadriceps'],
+// Myths and gods
+['Hádes|Hádes|Hades','Apolón|Apollón|Apollo','Kronos'],['Odin|Ódin|Odin','Loki','Freyr'],['Minotaurus|Mínótauros|Minotaur','Kentaur|Kentaur|Centaur','Fénix|Fénix|Phoenix'],
+['Odysseus','Hektor','Perseus'],['Afrodita|Afrodita|Aphrodite','Aténa|Athéna|Athena','Héra|Héra|Hera'],['Zeus','Hádes|Hádes|Hades','Apolón|Apollón|Apollo'],
+['Achilles','Perseus','Théseus|Théseus|Theseus'],['Jupiter','Neptún|Neptun|Neptune','Merkúr|Merkur|Mercury'],['Afrodita|Afrodita|Aphrodite','Artemis','Héra|Héra|Hera'],
+['Daidalos','Faethón|Faethón|Phaethon','Orfeus|Orfeus|Orpheus'],['Odin|Ódin|Odin','Baldr','Heimdall'],['Hydra','Chiméra|Chiméra|Chimera','Sfinga|Sfinga|Sphinx'],
+['Hórus|Hór|Horus','Ra','Osiris'],['Atlas','Kronos','Hyperión|Hyperíón|Hyperion'],['Midgard','Valhala|Valhala|Valhalla','Olymp|Olymp|Olympus'],
+// Rivers and mountains
+['K2','Mont Blanc','Kilimandžáro|Kilimandžáro|Kilimanjaro'],['Kongo|Kongo|Congo','Niger','Eufrat|Eufrat|Euphrates'],['Rýn|Rýn|Rhine','Loira|Loira|Loire','Rhôna|Rhôna|Rhône'],
+['Seina|Seina|Seine','Tiber|Tibera|Tiber','Dunaj|Dunaj|Danube'],['Matterhorn','Grossglockner','Zugspitze'],['Níl|Nil|Nile','Mississippi','Jang-c’-ťiang|Jang-c’-ťiang|Yangtze'],
+['Mount Kenya','Atlas','Elbrus'],['Andy|Andy|Andes','Alpy|Alpy|Alps','Karakoram'],['Dunaj|Dunaj|Danube','Rýn|Rýn|Rhine','Dneper|Dněpr|Dnieper'],
+['Etna','Vezuv|Vesuv|Vesuvius','Mount St. Helens'],['Etna','Stromboli','Santorini'],['Mount Everest','Kančendženga|Kančendženga|Kangchenjunga','Lhoce|Lhoce|Lhotse'],
+['Chimborazo','Huascarán','Ojos del Salado'],['Jadranské more|Jaderské moře|Adriatic Sea','Baltské more|Baltské moře|Baltic Sea','Stredozemné more|Středozemní moře|Mediterranean Sea'],['Kongo|Kongo|Congo','Níl|Nil|Nile','Limpopo'],
+// Inventions
+['Nikola Tesla','Alexander Graham Bell','Benjamin Franklin'],['Thomas Edison','Guglielmo Marconi','Samuel Morse'],['Bratia Lumièrovci|Bratři Lumièrové|Lumière brothers','Bratia Montgolfierovci|Bratři Montgolfierové|Montgolfier brothers','Bratia Grimmovci|Bratři Grimmové|Brothers Grimm'],
+['Leonardo da Vinci','Martin Luther','Galileo Galilei'],['Louis Pasteur','Robert Koch','Marie Curie'],['Alexander Fleming','Thomas Edison','Albert Einstein'],
+['Bill Gates','Steve Jobs','Mark Zuckerberg'],['Isaac Newton','Mikuláš Kopernik|Mikuláš Koperník|Nicolaus Copernicus','Johannes Kepler'],['Heyrovský','Diviš','Ressel'],
+['George Stephenson','Thomas Edison','Isaac Newton'],['Banič','Petzval','Kempelen'],['Ressel','Křižík','Heyrovský'],
+['Edison','Watt','Volta'],['Křižík','Diviš','Wichterle'],['Daimler','Ford','Diesel'],
+// Olympics
+['4','6','7'],['Taliansko|Itálie|Italy','Egypt','Turecko|Turecko|Turkey'],['2','5','6'],
+['Carl Lewis','Asafa Powell','Justin Gatlin'],['Mark Spitz','Ian Thorpe','Caeleb Dressel'],['Londýn|Londýn|London','Tokio|Tokio|Tokyo','Los Angeles'],
+['Veronika Velez-Zuzulová','Anastasia Kuzminová|Anastasia Kuzminová|Anastasia Kuzmina','Paulína Fialková'],['Železný','Hellebrandt','Kratochvílová'],['Fialková','Vlhová','Gereková'],
+['K1','K2','C1'],['Paríž|Paříž|Paris','Londýn|Londýn|London','Rím|Řím|Rome'],['Martina Sáblíková','Gabriela Soukalová','Kateřina Neumannová'],
+['Samaranch','Rogge','Bach'],['Kratochvílová','Neumannová','Sáblíková'],['Gajdoš','Hochschorner','Kaliská'],
+];
+
+let w2i=0;KAT.push(...KAT2.map(c=>({n:c.n,q:c.q.map(lv=>lv.map(x=>[[x[0],x[1],x[2]],[x[3],...(W2[w2i++]||[])]]))})));
