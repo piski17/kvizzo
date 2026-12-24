@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quizzy online · každý na svojom mobile</title>
 <meta name="description" content="Quizzy online: vedomostná hra, kde každý hrá na svojom telefóne. Jeden vytvorí hru, ostatní sa pripoja kódom.">
-<meta name="theme-color" content="#1a0d14">
+<meta name="theme-color" content="#2338e8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1a0d14;--ink:#fff3e6;--mut:#c9a99a;--or:#ff7a1a;--or2:#ffb347;--cream:#fff3e6;--line:rgba(255,243,230,.14);--card:rgba(255,243,230,.07);--ok:#58e08a;--bad:#ff5a5a}
+:root{--bg:#1626b8;--ink:#ffffff;--mut:#c9d1ff;--or:#ffd400;--or2:#ffe36b;--cream:#ffffff;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.07);--ok:#20d07a;--bad:#ff3d7f}
 *{box-sizing:border-box;margin:0}
-html{background:#12080d;height:100%}
-body{min-height:100%;background:radial-gradient(120% 80% at 50% -10%,#4a1a2a 0%,#1a0d14 55%,#12080d 100%) fixed;color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{background:#101a8f;height:100%}
+body{min-height:100%;background:radial-gradient(120% 80% at 50% -10%,#3b55ff 0%,#1626b8 55%,#101a8f 100%) fixed;color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .app{max-width:1100px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(14px,env(safe-area-inset-left,0px))}
 [hidden]{display:none!important}
-.logo{font:400 26px/1 "Archivo Black",Impact,sans-serif;letter-spacing:.01em}.logo b{color:var(--or);font-weight:400}
-.logo small{display:block;font:700 11px Figtree,sans-serif;letter-spacing:.12em;color:var(--mut);margin-top:6px;text-transform:uppercase}
+.logo{font:800 26px/1 "Baloo 2",Impact,sans-serif;letter-spacing:.01em}.logo b{color:var(--or);font-weight:400}
+.logo small{display:block;font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;color:var(--mut);margin-top:6px;text-transform:uppercase}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ib{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;height:40px;padding:0 12px;font:700 14px Figtree,sans-serif;cursor:pointer}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 17px Figtree,sans-serif;cursor:pointer;background:linear-gradient(180deg,var(--or2),var(--or));color:#2a1006;text-align:center}
+.ib{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;height:40px;padding:0 12px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:800 17px "Plus Jakarta Sans",sans-serif;cursor:pointer;background:linear-gradient(180deg,var(--or2),var(--or));color:#13208f;text-align:center}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ok{background:var(--ok);color:#06200f}.btn.bad{background:var(--bad);color:#2a0606}
+.btn.ok{background:var(--ok);color:#04301a}.btn.bad{background:var(--bad);color:#ffffff}
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .scr{flex:1;display:flex;flex-direction:column}
 /* úvod */
@@ -33,84 +33,84 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .hero .logo{font-size:clamp(44px,12vw,76px)}
 .hero .logo small{font-size:12px;margin-top:10px}
 .stage{position:relative;height:150px;margin:18px auto 6px;width:min(320px,90%)}
-.tile{position:absolute;width:30%;aspect-ratio:1.25;border-radius:14px;background:linear-gradient(180deg,var(--or2),var(--or));display:grid;place-items:center;font:400 26px "Archivo Black",sans-serif;color:#2a1006;box-shadow:0 14px 24px rgba(0,0,0,.4)}
+.tile{position:absolute;width:30%;aspect-ratio:1.25;border-radius:14px;background:linear-gradient(180deg,var(--or2),var(--or));display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif;color:#13208f;box-shadow:0 14px 24px rgba(0,0,0,.4)}
 .tile small{font-size:.6em;margin-left:.1em;opacity:.8}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:560px;width:100%;margin:14px auto 0}
-.box h2{font:800 18px Figtree,sans-serif;margin-bottom:12px}
+.box h2{font:800 18px "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
 .cnt{display:flex;gap:8px;flex-wrap:wrap}
-.cnt button{flex:1;min-width:48px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 20px Figtree,sans-serif;cursor:pointer}
-.cnt button.on{background:var(--or);border-color:var(--or);color:#2a1006}
+.cnt button{flex:1;min-width:48px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 20px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.cnt button.on{background:var(--or);border-color:var(--or);color:#13208f}
 .mode{color:var(--mut);font-size:14px;margin-top:10px}
 .names{display:grid;gap:8px;margin-top:14px}
 .nm{display:flex;align-items:center;gap:10px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none}
-.nm input{flex:1;min-width:0;height:48px;border-radius:12px;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);padding:0 14px;font:600 16px Figtree,sans-serif}
+.nm input{flex:1;min-width:0;height:48px;border-radius:12px;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);padding:0 14px;font:600 16px "Plus Jakarta Sans",sans-serif}
 .go{max-width:560px;width:100%;margin:16px auto 0;display:grid;gap:10px}
-.foot{text-align:center;font-size:12px;color:#8d6f63;margin-top:16px}.foot a{color:var(--mut)}
+.foot{text-align:center;font-size:12px;color:#aab6ff;margin-top:16px}.foot a{color:var(--mut)}
 /* skóre */
 .scores{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
 .sc{flex:1 0 auto;min-width:92px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;position:relative}
 @media (max-width:560px){.scores{flex-wrap:wrap;overflow:visible}.sc{flex:1 1 calc(33% - 8px);min-width:0;padding:6px 10px}.sc .n{overflow:hidden;text-overflow:ellipsis}.sc .n span:last-child{overflow:hidden;text-overflow:ellipsis}.sc .p{font-size:18px}}
-.sc.turn{border-color:var(--or);background:rgba(255,122,26,.12)}
+.sc.turn{border-color:var(--or);background:rgba(255,212,0,.12)}
 .sc .n{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.sc .p{font:400 22px/1.2 "Archivo Black",sans-serif}
+.sc .p{font:800 22px/1.2 "Baloo 2",sans-serif}
 .sc .p.neg{color:var(--bad)}
 .hint{text-align:center;color:var(--mut);font-size:14px;margin:12px 0 8px}.hint b{color:var(--ink)}
 /* tabuľa */
 .board{width:100%;max-width:max(320px,calc((100vh - 240px)*1.2));margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,10px);flex:1;align-content:start}
-.ch{min-height:54px;display:grid;place-items:center;text-align:center;font:800 clamp(11px,2.6vw,16px)/1.1 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--or2);padding:4px 2px;border-bottom:2px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.ch{min-height:54px;display:grid;place-items:center;text-align:center;font:800 clamp(11px,2.6vw,16px)/1.1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--or2);padding:4px 2px;border-bottom:2px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:560px){.ch{font-size:10px;letter-spacing:0}}
-.cell{aspect-ratio:1.35;border-radius:clamp(8px,1.5vw,14px);border:0;background:linear-gradient(180deg,var(--or2),var(--or));color:#2a1006;font:400 clamp(17px,4.6vw,40px) "Archivo Black",sans-serif;cursor:pointer;box-shadow:0 6px 0 #a8460a;transition:transform .1s}
-.cell:active{transform:translateY(3px);box-shadow:0 3px 0 #a8460a}
+.cell{aspect-ratio:1.35;border-radius:clamp(8px,1.5vw,14px);border:0;background:linear-gradient(180deg,var(--or2),var(--or));color:#13208f;font:800 clamp(17px,4.6vw,40px) "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 6px 0 #8ea0ff;transition:transform .1s}
+.cell:active{transform:translateY(3px);box-shadow:0 3px 0 #8ea0ff}
 .tabw{overflow-x:auto;margin-bottom:12px}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:right;padding:6px 6px;white-space:nowrap}.tab td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.tab th:nth-child(2),.tab td.nm{text-align:left}.tab td.nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis}.tab tr.top td{color:var(--or2)}.tab td.neg{color:var(--bad)}.tab td:first-child,.tab th:first-child{text-align:center;width:28px}
 .cell small{font-size:.55em;margin-left:.12em;opacity:.8}
-.cell.used{background:rgba(255,243,230,.05);box-shadow:none;color:transparent;cursor:default}
+.cell.used{background:rgba(255,255,255,.05);box-shadow:none;color:transparent;cursor:default}
 /* otázka */
 .qv{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:14px}
 .qcat{font-weight:800;color:var(--or2);text-transform:uppercase;letter-spacing:.06em;font-size:14px}
-.qval{font:400 40px/1.1 "Archivo Black",sans-serif;margin-top:4px}
-.qtext{font:800 clamp(22px,4.6vw,40px)/1.22 Figtree,sans-serif;max-width:860px;margin:auto 0;padding:14px 0}
-.ans{font:400 clamp(22px,4.6vw,38px)/1.2 "Archivo Black",sans-serif;color:var(--or2);margin-bottom:10px}
+.qval{font:800 40px/1.1 "Baloo 2",sans-serif;margin-top:4px}
+.qtext{font:800 clamp(22px,4.6vw,40px)/1.22 "Plus Jakarta Sans",sans-serif;max-width:860px;margin:auto 0;padding:14px 0}
+.ans{font:800 clamp(22px,4.6vw,38px)/1.2 "Baloo 2",sans-serif;color:var(--or2);margin-bottom:10px}
 .who{color:var(--mut);margin-bottom:10px;font-weight:700}.who b{color:var(--ink)}
-.vmode{display:flex;gap:6px;flex-wrap:wrap}.vmode button{flex:1 1 0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 13px Figtree,sans-serif;cursor:pointer;padding:6px 8px}.vmode button.on{background:var(--or);border-color:var(--or);color:#2a1006}
+.vmode{display:flex;gap:6px;flex-wrap:wrap}.vmode button{flex:1 1 0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;padding:6px 8px}.vmode button.on{background:var(--or);border-color:var(--or);color:#13208f}
 #vmWrap{margin-top:14px}#vmWrap .small{display:block;margin-bottom:6px}
 .acts{width:100%;max-width:640px;display:grid;gap:10px}
 .buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.bz{border:0;border-radius:16px;padding:16px 10px;font:800 17px Figtree,sans-serif;color:#1a0d14;cursor:pointer;min-height:60px}
+.bz{border:0;border-radius:16px;padding:16px 10px;font:800 17px "Plus Jakarta Sans",sans-serif;color:#1626b8;cursor:pointer;min-height:60px}
 .bz:disabled{opacity:.25;cursor:default;text-decoration:line-through}
 .row{display:flex;gap:10px}.row .btn{flex:1}
-.dd{font:400 clamp(30px,8vw,64px)/1 "Archivo Black",sans-serif;color:var(--or);margin:auto 0 8px;animation:pop .5s ease}
+.dd{font:800 clamp(30px,8vw,64px)/1 "Baloo 2",sans-serif;color:var(--or);margin:auto 0 8px;animation:pop .5s ease}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1)}}
 .wager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0}
-.wager input{width:150px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);text-align:center;font:400 26px "Archivo Black",sans-serif}
-.wager button{width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 22px Figtree,sans-serif;cursor:pointer}
+.wager input{width:150px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);text-align:center;font:800 26px "Baloo 2",sans-serif}
+.wager button{width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 22px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .small{color:var(--mut);font-size:14px}
 .mark{display:grid;gap:8px;width:100%;max-width:640px}
 .mk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px}
 .mk span{flex:1;font-weight:800;text-align:left}.mk .dot,.mk .small{flex:none}
-.mk button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 18px Figtree,sans-serif;cursor:pointer}
-.mk button.on.y{background:var(--ok);color:#06200f;border-color:var(--ok)}.mk button.on.n{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.mk button{width:52px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 18px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.mk button.on.y{background:var(--ok);color:#04301a;border-color:var(--ok)}.mk button.on.n{background:var(--bad);color:#ffffff;border-color:var(--bad)}
 /* koniec */
 .win{text-align:center;padding-top:20px}
 .trophy{font-size:72px;line-height:1}
-.win h2{font:400 clamp(30px,7vw,52px)/1.1 "Archivo Black",sans-serif;margin-top:8px}
+.win h2{font:800 clamp(30px,7vw,52px)/1.1 "Baloo 2",sans-serif;margin-top:8px}
 .rank{display:grid;gap:8px;max-width:520px;margin:20px auto}
 .rk{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;font-weight:800}
-.rk .p{margin-left:auto;font:400 22px "Archivo Black",sans-serif}
-.rk:first-child{background:rgba(255,122,26,.18);border:1.5px solid var(--or)}
+.rk .p{margin-left:auto;font:800 22px "Baloo 2",sans-serif}
+.rk:first-child{background:rgba(255,212,0,.18);border:1.5px solid var(--or)}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-.sh{background:#2a1520;border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 20px);max-height:88vh;overflow:auto}
-.sh h2{font:400 22px "Archivo Black",sans-serif;margin-bottom:10px}
-.sh ul{padding-left:20px;display:grid;gap:7px;margin-bottom:16px;color:#ead3c6}
-.langs{display:flex;gap:6px;justify-content:center;margin-top:14px}.langs button{height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Figtree,sans-serif;cursor:pointer}.langs button.on{background:var(--ink);color:#1a0d14;border-color:var(--ink)}
+.sh{background:#1b2cc4;border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 20px);max-height:88vh;overflow:auto}
+.sh h2{font:800 22px "Baloo 2",sans-serif;margin-bottom:10px}
+.sh ul{padding-left:20px;display:grid;gap:7px;margin-bottom:16px;color:#e3e8ff}
+.langs{display:flex;gap:6px;justify-content:center;margin-top:14px}.langs button{height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}.langs button.on{background:var(--ink);color:#1626b8;border-color:var(--ink)}
 .rnd{font-weight:800;color:var(--or2);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .big{text-align:center;margin:auto 0}.big .dd{margin:0 0 10px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:760px;margin:6px 0 14px}
-.op{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;color:var(--ink);font:700 16px/1.25 Figtree,sans-serif;cursor:pointer;min-height:58px}
-.op b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--or);color:#2a1006;font:400 15px "Archivo Black",sans-serif}
+.op{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;color:var(--ink);font:700 16px/1.25 "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:58px}
+.op b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--or);color:#13208f;font:800 15px "Baloo 2",sans-serif}
 .op:not(:disabled):hover{border-color:var(--or2)}
 .op:disabled{cursor:default;opacity:.75}
 .op.g{background:rgba(88,224,138,.2);border-color:var(--ok);opacity:1}.op.g b{background:var(--ok)}
@@ -118,11 +118,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .fb{font-weight:800;font-size:18px;margin-bottom:8px}.fb.g{color:var(--ok)}.fb.r{color:var(--bad)}
 .okc{color:var(--ok)}.badc{color:var(--bad)}
 .timer{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:2px 0 10px}
-.timer span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#2a1006;font:400 24px "Archivo Black",sans-serif}
+.timer span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#13208f;font:800 24px "Baloo 2",sans-serif}
 .timer.low span{background:var(--bad);color:#fff;animation:pulse .5s infinite alternate}
 .tb{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.tb div{height:100%;background:linear-gradient(90deg,var(--or2),var(--or));transform-origin:left;transition:transform .1s linear}
 .timer.low .tb div{background:var(--bad)}
-.peek{display:block;width:100%;border:2px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:var(--mut);border-radius:16px;padding:14px;margin-bottom:10px;font:700 15px Figtree,sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.peek b{display:none;font:400 clamp(22px,4.6vw,34px)/1.2 "Archivo Black",sans-serif;color:var(--or2)}.peek.on span{display:none}.peek.on b{display:block}
+.peek{display:block;width:100%;border:2px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:var(--mut);border-radius:16px;padding:14px;margin-bottom:10px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.peek b{display:none;font:800 clamp(22px,4.6vw,34px)/1.2 "Baloo 2",sans-serif;color:var(--or2)}.peek.on span{display:none}.peek.on b{display:block}
 .timer.rd span{background:rgba(255,255,255,.14);color:var(--mut);animation:none}.timer.rd .tb div{background:rgba(255,255,255,.35)}
 .timer em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}.timer.ans span{background:var(--ok)}.timer.ans.low span{background:var(--bad)}
 .board.intro{pointer-events:none}.board.intro .ch,.board.intro .cell{opacity:0;animation:cin .5s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}.board.intro .ch{animation-name:hin}
@@ -132,6 +132,43 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes pulse{to{transform:scale(1.1)}}
 @media (max-width:520px){.opts{gap:8px;margin:4px 0 8px}.op{min-height:50px;padding:8px 10px;font-size:15px;gap:8px}.op b{width:26px;height:26px;font-size:13px}.qtext{padding:6px 0}#sQ .qval{font-size:30px}#sQ .bz{min-height:48px;padding:10px 8px}#sQ .fb{font-size:15px;margin:2px 0}#sQ .who{font-size:15px;margin:4px 0}}
 @media (min-width:900px){.qtext{font-size:48px}}
+
+/* Štúdio */
+.cell,.tile{background:#fff;color:#2338e8;box-shadow:0 6px 0 #8ea0ff,0 10px 22px rgba(5,12,90,.35)}
+.cell:active{box-shadow:0 3px 0 #8ea0ff}
+.cell:not(.used):not(:disabled):hover{transform:translateY(-3px) scale(1.04)}
+.cell.used{background:rgba(255,255,255,.06);box-shadow:none}
+.ch{color:#fff;border-bottom-color:rgba(255,255,255,.22);font-family:"Plus Jakarta Sans",sans-serif}
+.logo b,.hero .logo b{color:#ffd400}
+.logo{font-weight:800;letter-spacing:.02em}
+.btn{box-shadow:0 5px 0 #c9a600;transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a600}
+.btn.gh,.btn.ok,.btn.bad{box-shadow:none}
+.op b{color:#13208f}
+.op{transition:transform .15s,background .2s,border-color .2s}
+.op:not(:disabled):hover{transform:translateY(-2px)}
+.qval,.dd{color:#ffd400}
+.ans{color:#ffe36b}
+.bz{color:#13208f}
+.sc.turn{animation:turnb 1.3s ease-in-out infinite}
+@keyframes turnb{50%{transform:translateY(-3px)}}
+.sc .p{transition:color .3s}
+/* animácie otázky */
+.qtext.fxa{animation:qin .55s cubic-bezier(.25,1.4,.45,1) both}
+.op.fxa{animation:oin .4s cubic-bezier(.25,1.3,.5,1) both}
+.op.fxa:nth-child(2){animation-delay:.08s}.op.fxa:nth-child(3){animation-delay:.16s}.op.fxa:nth-child(4){animation-delay:.24s}
+@keyframes qin{0%{opacity:0;transform:scale(.7) rotateX(60deg)}100%{opacity:1;transform:none}}
+@keyframes oin{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
+.op.g.fxn{animation:okp .55s cubic-bezier(.25,1.6,.5,1) both}
+.op.r.fxn{animation:shk .45s both}
+@keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1.03)}}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}100%{transform:none}}
+.fb.fxn{animation:pop .45s ease both}
+.fxp{position:fixed;z-index:60;left:50%;top:42%;transform:translate(-50%,0);font:800 clamp(44px,10vw,90px)/1 "Baloo 2",sans-serif;color:#ffd400;text-shadow:0 4px 0 #13208f,0 10px 30px rgba(0,0,0,.35);pointer-events:none;animation:fly 1.2s ease-out forwards}
+.fxp.neg{color:#ff3d7f}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,30px) scale(.4)}25%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
+.fxc{position:fixed;z-index:59;left:50%;top:45%;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fxc 1.1s ease-out forwards}
+@keyframes fxc{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxp,.fxc{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -139,14 +176,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .home .logo{font-size:40px;text-align:center}
 .lead{color:var(--mut);text-align:center;font-weight:600}
 .fld{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--mut);font-size:14px}
-.fld input{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font:700 18px Figtree,sans-serif;width:100%}
-.fld input.code{font:400 30px "Archivo Black",sans-serif;letter-spacing:.3em;text-align:center}
+.fld input{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font:700 18px "Plus Jakarta Sans",sans-serif;width:100%}
+.fld input.code{font:800 30px "Baloo 2",sans-serif;letter-spacing:.3em;text-align:center}
 .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:700;font-size:13px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .err{color:var(--bad);font-weight:700;text-align:center;min-height:1.2em}
 .back{color:var(--mut);text-align:center;font-weight:700;font-size:14px}
 .back a{color:var(--or2)}
 .lobby{max-width:560px;margin:0 auto;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;padding-top:8px}
-.bigcode{font:400 64px/1 "Archivo Black",sans-serif;letter-spacing:.12em;color:var(--or2)}
+.bigcode{font:800 64px/1 "Baloo 2",sans-serif;letter-spacing:.12em;color:var(--or2)}
 .qr{background:#fff;border-radius:16px;padding:10px;width:200px;height:200px;margin:0 auto}.qr svg,.qr img{width:100%;height:100%;display:block}
 .plist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pc{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800}
@@ -154,12 +191,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .topb{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tag{font-weight:800;color:var(--mut);font-size:13px;text-align:right}
 .sc.off{opacity:.45}
-.op.sel{border-color:var(--or2);background:rgba(255,179,71,.18);opacity:1}
+.op.sel{border-color:var(--or2);background:rgba(255,227,107,.18);opacity:1}
 .res{display:grid;gap:6px;width:100%;max-width:560px;margin:4px auto 10px}
 .rl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 12px;font-weight:700}
 .rl .v{margin-left:auto;font-weight:800}.rl .v.g{color:var(--ok)}.rl .v.r{color:var(--bad)}
 .wait{color:var(--mut);font-weight:700;text-align:center}
-.net{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#3a1220;border:1px solid var(--bad);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:700;z-index:50;font-size:14px}
+.net{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#7a1240;border:1px solid var(--bad);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:700;z-index:50;font-size:14px}
 .langs.sm{justify-content:center}
 body.tv .app{max-width:1600px}body.tv .qtext{font-size:clamp(34px,3.6vw,60px)}body.tv .op{font-size:clamp(20px,1.8vw,30px);min-height:96px;padding:16px 20px}body.tv .op b{width:46px;height:46px;font-size:22px}body.tv .opts{max-width:1300px;gap:16px}body.tv .qval{font-size:56px}body.tv .qcat{font-size:20px}body.tv .timer{max-width:1300px}body.tv .timer span{width:64px;height:64px;font-size:30px}body.tv .sc .n{font-size:16px}body.tv .sc .p{font-size:28px}body.tv .cell{font-size:clamp(24px,2.4vw,40px)}body.tv .ch{font-size:clamp(14px,1.2vw,20px)}body.tv .qr{width:320px;height:320px}body.tv .bigcode{font-size:110px}body.tv .wait,body.tv .fb{font-size:22px}body.tv .rl{font-size:20px;padding:10px 16px}body.tv .res{max-width:900px}body.tv .hint{font-size:20px}
 @media (max-width:600px){
@@ -207,7 +244,7 @@ body.tv .app{max-width:1600px}body.tv .qtext{font-size:clamp(34px,3.6vw,60px)}bo
 <div class="net" id="net" hidden></div>
 <div class="ov" id="ov" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf"></div>
-<script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
+<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
