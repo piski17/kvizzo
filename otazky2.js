@@ -21,7 +21,7 @@ const KAT2=[{n:['Futbalové kluby','Fotbalové kluby','Football clubs'],q:[
  ['Ako sa volá francúzsky útočník Kylian…?','Jak se jmenuje francouzský útočník Kylian…?','French striker Kylian… what is his surname?','Mbappé']],
 [['Ktorý slovenský obranca hral za Liverpool a bol kapitánom Slovenska? (Martin …)','Který slovenský obránce hrál za Liverpool a byl kapitánem Slovenska? (Martin …)','Which Slovak defender played for Liverpool and captained Slovakia? (Martin …)','Škrtel'],
  ['Ktorý český brankár chytal dlhé roky za Chelsea?','Který český brankář chytal dlouhé roky za Chelsea?','Which Czech goalkeeper played for years at Chelsea?','Petr Čech'],
- ['Ktorý nórsky útočník strieľa góly za Manchester City (Erling …)?','Který norský útočník střílí góly za Manchester City (Erling …)?','Norwegian Manchester City striker Erling… what is his surname?','Haaland']],
+ ['Ktorý nórsky útočník dal v prvej sezóne za Manchester City rekordných 36 ligových gólov (Erling …)?','Který norský útočník dal v první sezóně za Manchester City rekordních 36 ligových gólů (Erling …)?','Which Norwegian striker scored a record 36 league goals in his first Manchester City season (Erling …)?','Haaland']],
 [['Ktorý slovenský záložník hral za Neapol a Galatasaray (Marek …)?','Který slovenský záložník hrál za Neapol a Galatasaray (Marek …)?','Which Slovak midfielder starred for Napoli (Marek …)?','Hamšík'],
  ['Ktorý brazílsky hráč vyhral 3 tituly majstra sveta?','Který brazilský hráč vyhrál 3 tituly mistra světa?','Which Brazilian won three World Cups?','Pelé'],
  ['Ktorý Argentínčan dal v roku 1986 gól „Božou rukou“?','Který Argentinec dal v roce 1986 gól „Boží rukou“?','Who scored the “Hand of God” goal in 1986?','Diego Maradona']],

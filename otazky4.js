@@ -191,7 +191,7 @@ K4.push({n:'Football clubs',q:[
 K4.push({n:'Footballers',q:[
 [['Ktorý brazílsky hráč s prezývkou „Ney“ hral za Barcelonu a PSG?','Který brazilský hráč s přezdívkou „Ney“ hrál za Barcelonu a PSG?','Which Brazilian nicknamed “Ney” played for Barcelona and PSG?','Neymar','Ronaldinho','Vinícius Júnior','Kaká'],
  ['Za ktorý klub hral Lionel Messi väčšinu kariéry?','Za který klub hrál Lionel Messi většinu kariéry?','Which club did Lionel Messi play for most of his career?','FC Barcelona','Real Madrid','PSG','Inter Miami'],
- ['Ktorý egyptský útočník je hviezdou Liverpoolu?','Který egyptský útočník je hvězdou Liverpoolu?','Which Egyptian forward is a Liverpool star?','Mohamed Salah','Sadio Mané','Riyad Mahrez','Achraf Hakimi']],
+ ['Ktorý egyptský útočník vyhral s Liverpoolom Ligu majstrov v roku 2019?','Který egyptský útočník vyhrál s Liverpoolem Ligu mistrů v roce 2019?','Which Egyptian forward won the Champions League with Liverpool in 2019?','Mohamed Salah','Sadio Mané','Riyad Mahrez','Achraf Hakimi']],
 [['Ktorý slovenský stopér hral za Inter a PSG (Milan …)?','Který slovenský stoper hrál za Inter a PSG (Milan …)?','Which Slovak centre-back played for Inter and PSG (Milan …)?','Škriniar','Dúbravka','Lobotka','Kucka'],
  ['Ktorý anglický útočník je rekordným strelcom Anglicka (Harry …)?','Který anglický útočník je rekordním střelcem Anglie (Harry …)?','Which striker is England’s record goalscorer (Harry …)?','Kane','Maguire','Winks','Wilson'],
  ['Ktorý belgický stredopoliar hral dlho za Manchester City (Kevin …)?','Který belgický záložník hrál dlouho za Manchester City (Kevin …)?','Which Belgian midfielder starred for Manchester City (Kevin …)?','De Bruyne','Hazard','Lukaku','Witsel']],
