@@ -172,6 +172,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Luxus */
+.crown{font-size:.95em;margin-left:2px;white-space:nowrap}.champ{font-weight:800;font-size:18px;margin:10px auto 4px;max-width:520px;text-align:center;animation:pop .5s ease both}
 *{font-variant-numeric:lining-nums!important}
 body{background:radial-gradient(110% 70% at 50% -10%,#0f3532 0%,#0d1212 50%,#050707 100%) fixed}
 .logo{font-weight:900;letter-spacing:.04em}.hero .logo b,.logo b{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -212,6 +213,7 @@ body{background:radial-gradient(110% 70% at 50% -10%,#0f3532 0%,#0d1212 50%,#050
 .rl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 12px;font-weight:700}
 .rl .v{margin-left:auto;font-weight:800}.rl .v.g{color:var(--ok)}.rl .v.r{color:var(--bad)}
 .wait{color:var(--mut);font-weight:700;text-align:center}
+.crown{font-size:.95em;margin-left:2px;white-space:nowrap}.champ{font-weight:800;font-size:18px;margin:10px auto 4px;max-width:520px;text-align:center;animation:pop .5s ease both}
 .net{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#5a1020;border:1px solid var(--bad);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:700;z-index:50;font-size:14px}
 .langs.sm{justify-content:center}
 body.tv .app{max-width:1600px}body.tv .qtext{font-size:clamp(34px,3.6vw,60px)}body.tv .op{font-size:clamp(20px,1.8vw,30px);min-height:96px;padding:16px 20px}body.tv .op b{width:46px;height:46px;font-size:22px}body.tv .opts{max-width:1300px;gap:16px}body.tv .qval{font-size:56px}body.tv .qcat{font-size:20px}body.tv .timer{max-width:1300px}body.tv .timer span{width:64px;height:64px;font-size:30px}body.tv .sc .n{font-size:16px}body.tv .sc .p{font-size:28px}body.tv .cell{font-size:clamp(24px,2.4vw,40px)}body.tv .ch{font-size:clamp(14px,1.2vw,20px)}body.tv .qr{width:320px;height:320px}body.tv .bigcode{font-size:110px}body.tv .wait,body.tv .fb{font-size:22px}body.tv .rl{font-size:20px;padding:10px 16px}body.tv .res{max-width:900px}body.tv .hint{font-size:20px}
@@ -389,7 +391,7 @@ function pub(){ // pošle stav všetkým a prekreslí u hostiteľa
  lastSt=Date.now();send('s',{t:'st',S,ts:lastSt},true);recv(JSON.parse(JSON.stringify(S)));
 }
 const onl=()=>S.pl.filter(p=>p.on);
-function startGame(){S.gid=Date.now();H.boards=makeBoards();S.seenAdd=newSeen;const ddc=n=>{const a=[];for(let c=0;c<5;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);fixTurn();S.q=S.rev=S.f=null;S.ph='board';pub()}
+function startGame(){S.gid=Date.now();H.boards=makeBoards();S.seenAdd=newSeen;const ddc=n=>{const a=[];for(let c=0;c<5;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);if(!S.solo){const c=QChamp.get();S.champ=c?{n:c.n,k:c.k}:null;const ci=S.pl.findIndex(p=>QChamp.is(p.n));if(ci>=0)S.turn=ci}else S.champ=null;S.champRes=null;fixTurn();S.q=S.rev=S.f=null;S.ph='board';pub()}
 function fixTurn(){if(S.pl[S.turn]&&S.pl[S.turn].on)return;for(let i=1;i<=S.pl.length;i++){const j=(S.turn+i)%S.pl.length;if(S.pl[j].on){S.turn=j;return}}}
 function handle(pid,d){
  if(d.t==='pick'&&S.ph==='board'&&S.pl[S.turn]&&S.pl[S.turn].id===pid){const c=d.c|0,r=d.r|0,id=c*5+r;if(c<0||c>4||r<0||r>4||S.used.includes(id))return;
@@ -417,9 +419,10 @@ function judgeRace(){if(S.ph!=='q'||!H.race||!H.race.length)return;const w=H.rac
 function checkLeft(){if(S.ph!=='q')return false;const wp=S.q.dd&&S.pl.find(p=>p.id===S.q.who);if(S.q.dd?!(wp&&wp.on):(!onl().some(p=>!S.q.out.includes(p.id))||S.q.bad.length>=3)){reveal(null);return false}return true}
 function reveal(win){if(S.ph!=='q'&&S.ph!=='read'&&S.ph!=='bet')return;S.q.t=H.cur.t;S.q.pts=S.q.pts||0;clearTimeout(H.t);H.race=null;
  S.q.o=H.cur.o;S.used.push(S.q.c*5+S.q.r);S.ph='rev';S.rev={k:H.cur.k,win};pub();H.t=setTimeout(afterRev,REV)}
+function goEnd(){S.ph='end';window.onbeforeunload=null;if(!S.solo&&!S.champRes){const rk=S.pl.slice().sort((a,b)=>b.s-a.s);S.champRes=QChamp.update(rk.map(p=>({n:p.n,s:p.s})))||{t:'none'}}}
 function startFinal(){ // finále: každý tajne stavia zo svojich peňazí, potom 1 otázka so 4 možnosťami
  const sn=seenGet(),F=typeof FINALE!=='undefined'?FINALE:[],ff=F.filter(f=>!sn.q.includes('F|'+f[1][2])),f=(ff.length?ff:F)[Math.floor(Math.random()*(ff.length||F.length))];
- if(!f){S.ph='end';window.onbeforeunload=null;return pub()}
+ if(!f){goEnd();return pub()}
  sn.q.push('F|'+f[1][2]);try{seenPut(JSON.stringify(sn))}catch(e){}
  const o=shuf(f[2]);H.fin={t:f[1],o,k:o.indexOf(f[2][0])};
  S.q=null;S.rev=null;S.f={c:f[0],bets:{},ans:{},res:null,t:null,o:null,k:null,dur:30000};S.pl.forEach(p=>{if(p.s<=0)S.f.bets[p.id]=0});
@@ -427,7 +430,7 @@ function startFinal(){ // finále: každý tajne stavia zo svojich peňazí, pot
 function fCheck(){if(S.ph==='fbet'&&onl().every(p=>p.id in S.f.bets)){fRead();return true}if(S.ph==='fq'&&onl().every(p=>p.id in S.f.ans)){fRev();return true}return false}
 function fRead(){if(S.ph!=='fbet')return;S.pl.forEach(p=>{if(!(p.id in S.f.bets))S.f.bets[p.id]=0});S.f.t=H.fin.t;const rd=rdMs(H.fin.t)+(ttsOn()&&!qs.get('mq')?4000:0);S.f.dur=rd;H.deadline=Date.now()+rd;S.ph='fread';S.f.qid=Date.now();clearTimeout(H.t);H.t=setTimeout(fOpen,rd);pub()}
 function fOpen(){if(S.ph!=='fread')return;S.f.o=H.fin.o;const d=qs.get('mq')?2000:15000;S.f.dur=d;H.deadline=Date.now()+d;S.ph='fq';clearTimeout(H.t);H.t=setTimeout(fRev,d+700);pub()}
-function fRev(){if(S.ph!=='fq')return;clearTimeout(H.t);const k=H.fin.k;S.f.k=k;S.f.res={};S.pl.forEach(p=>{const b=S.f.bets[p.id]||0,ok=S.f.ans[p.id]===k;p.s+=ok?b:-b;S.f.res[p.id]=ok?b:-b});S.ph='frev';pub();H.t=setTimeout(()=>{S.ph='end';window.onbeforeunload=null;pub()},qs.get('mq')?1500:10000)}
+function fRev(){if(S.ph!=='fq')return;clearTimeout(H.t);const k=H.fin.k;S.f.k=k;S.f.res={};S.pl.forEach(p=>{const b=S.f.bets[p.id]||0,ok=S.f.ans[p.id]===k;p.s+=ok?b:-b;S.f.res[p.id]=ok?b:-b});S.ph='frev';pub();H.t=setTimeout(()=>{goEnd();pub()},qs.get('mq')?1500:10000)}
 function afterRev(){S.q=null;S.rev=null;
  if(S.used.length>=25){if(S.round===0){S.round=1;S.used=[];S.ph='board'}else return startFinal()}else S.ph='board';
  fixTurn();pub()}
@@ -459,7 +462,7 @@ function recv(ns){const prev=S;S=ns;
  if(S.ph==='end')tabAdd();
  if(!amHost&&S.gid&&S.seenAdd&&localStorage.getItem('kvizzoOnSeenGid')!==String(S.gid)){localStorage.setItem('kvizzoOnSeenGid',String(S.gid));const sn=seenGet();sn.q=sn.q.concat(S.seenAdd.q).slice(-900);sn.c=sn.c.concat(S.seenAdd.c).slice(-60);try{seenPut(JSON.stringify(sn))}catch(e){}} // aj hráč si zapíše odohrané otázky
  render()}
-function scores(id){const tu=S.ph==='board'?S.turn:-1;$(id).innerHTML=S.pl.map((p,i)=>`<div class="sc${i===tu?' turn':''}${p.on?'':' off'}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${p.id===myId?' ★':''}</div><div class="p${p.s<0?' neg':''}">${p.s} ${L().pts}</div></div>`).join('')}
+function scores(id){const tu=S.ph==='board'?S.turn:-1;$(id).innerHTML=S.pl.map((p,i)=>`<div class="sc${i===tu?' turn':''}${p.on?'':' off'}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${p.id===myId?' ★':''}${S.champ&&!S.solo&&QChamp.nm(S.champ.n)===QChamp.nm(p.n)?` <span class="crown">👑${S.champ.k>1?'×'+S.champ.k:''}</span>`:''}</div><div class="p${p.s<0?' neg':''}">${p.s} ${L().pts}</div></div>`).join('')}
 function render(){const l=L();clearInterval(tmr);document.body.classList.toggle('tv',!!(S&&S.tv&&amHost));
  if(S.ph==='lobby'){
   const pl=`<h2 style="margin-top:6px">${l.players} (${S.pl.length})</h2><div class="plist">${S.pl.map((p,i)=>`<span class="pc"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${i===0&&!S.tv?` <small style="color:var(--mut)">· ${l.host}</small>`:''}</span>`).join('')}</div>`;
@@ -526,7 +529,7 @@ function render(){const l=L();clearInterval(tmr);document.body.classList.toggle(
   return show('sQ')}
  if(S.ph==='end'){
   const rk=S.pl.slice().sort((a,b)=>b.s-a.s),tie=rk.length>1&&rk[0].s===rk[1].s;
-  $('win').innerHTML=`<div class="trophy">🏆</div><h2>${S.solo?rk[0].s+' €':tie?l.tie:esc(rk[0].n)+' '+l.wins}</h2><div class="rank">${rk.map((p,i)=>`<div class="rk"><span>${i+1}.</span><span class="dot" style="background:${p.c}"></span>${esc(p.n)}<span class="p">${p.s} ${l.pts}</span></div>`).join('')}</div><h2 style="margin:18px 0 8px;font-size:18px">📋 ${l.tabB}</h2><div style="max-width:560px;margin:0 auto 14px">${tabHtml()}</div>`+
+  $('win').innerHTML=`<div class="trophy">🏆</div><h2>${S.solo?rk[0].s+' €':tie?l.tie:esc(rk[0].n)+' '+l.wins}</h2>${S.champRes&&S.champRes.t&&S.champRes.t!=='none'?QChamp.msg(S.champRes,li()):''}<div class="rank">${rk.map((p,i)=>`<div class="rk"><span>${i+1}.</span><span class="dot" style="background:${p.c}"></span>${esc(p.n)}<span class="p">${p.s} ${l.pts}</span></div>`).join('')}</div><h2 style="margin:18px 0 8px;font-size:18px">📋 ${l.tabB}</h2><div style="max-width:560px;margin:0 auto 14px">${tabHtml()}</div>`+
    (amHost?`<div class="go" style="max-width:520px;margin:0 auto"><button class="btn" id="bAgain" type="button" ${S.pl.length<(S.solo?1:2)?'disabled':''}>${l.again}</button><a class="btn gh" href="online.html" style="text-decoration:none">${l.newRoom}</a></div>`:`<p class="wait">${l.waitAgain}</p><div class="go" style="max-width:520px;margin:10px auto 0"><a class="btn gh" href="online.html" style="text-decoration:none">${l.home}</a></div>`);
   if(amHost)$('bAgain').onclick=()=>act({t:'start'});
   if(!prevEnd){prevEnd=true;confetti()}
