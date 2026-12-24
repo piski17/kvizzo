@@ -535,11 +535,12 @@ function render(){const l=L();clearInterval(tmr);document.body.classList.toggle(
 let prevEnd=false,betV=null,spoken=0,curF='',fBetV=null;
 const TTS='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
 const MALE=/lukas|lukáš|filip|antonin|antonín|jakub|ryan|guy|thomas|daniel|george|arthur|oliver|brian|christopher|eric|male|muž|\bman\b/i;
-const ttsOn=()=>{const v=localStorage.getItem('kvizzoOnTts');return TTS&&(v===null?amHost:v==='1')};
+const ttsOn=()=>{const v=localStorage.getItem('kvizzoOnTts2');return TTS&&v!=='0'}; // hlas číta na každom zariadení (dá sa vypnúť 🔇)
+if(TTS){const un=()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}document.removeEventListener('click',un,true)};document.addEventListener('click',un,true)} // iPhone: odomkne hlas pri prvom ťuknutí
 function say(t,done){if(!ttsOn())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),lg=['sk-SK','cs-CZ','en-GB'][li()];u.lang=lg;const vs=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(lg.slice(0,2))),ch=vs.find(x=>x.name===pref.voice),m=vs.find(x=>MALE.test(x.name)),v=ch||m||vs[0];if(v)u.voice=v;u.pitch=(ch||m)?1:.75;u.rate=.95;if(done)u.onend=()=>setTimeout(done,150);speechSynthesis.speak(u)}catch(e){}}
 const vBtn=()=>TTS?`<button class="ib" type="button" data-tts="1" style="height:32px;padding:0 10px">${ttsOn()?'🔊':'🔇'}</button>`:'';
 let ttsUnl=false;document.addEventListener('click',()=>{if(ttsUnl||!TTS)return;ttsUnl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},true); // iPhone pustí hlas až po prvom ťuknutí
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tts]');if(!b)return;localStorage.setItem('kvizzoOnTts',ttsOn()?'0':'1');if(!ttsOn())try{speechSynthesis.cancel()}catch(x){}else if(S&&S.ph==='read')say(S.q.t[li()]);document.querySelectorAll('[data-tts]').forEach(x=>x.textContent=ttsOn()?'🔊':'🔇')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tts]');if(!b)return;localStorage.setItem('kvizzoOnTts2',ttsOn()?'0':'1');if(!ttsOn())try{speechSynthesis.cancel()}catch(x){}else if(S&&S.ph==='read')say(S.q.t[li()]);document.querySelectorAll('[data-tts]').forEach(x=>x.textContent=ttsOn()?'🔊':'🔇')});
 /* tabuľka hráčov (na tomto zariadení, zo všetkých online hier) */
 const TAB='kvizzoOnTab';const tabGet=()=>{try{return JSON.parse(localStorage.getItem(TAB))||{}}catch(e){return{}}};
 function tabAdd(){if(localStorage.getItem('kvizzoOnLast')===String(S.gid))return;localStorage.setItem('kvizzoOnLast',String(S.gid));

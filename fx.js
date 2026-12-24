@@ -1,4 +1,6 @@
 // Quizzy – animácie (konfety, +€, nové otázky)
+// jednorazové vynulovanie tabuliek hráčov (24.12.2026)
+try{if(!localStorage.getItem('quizzyTabReset1')){localStorage.removeItem('trivio1tab');localStorage.removeItem('kvizzoOnTab');localStorage.setItem('quizzyTabReset1','1')}}catch(e){}
 (()=>{
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let q='',o='',seen=new Set();
