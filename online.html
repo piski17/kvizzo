@@ -57,7 +57,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .sc .p.neg{color:var(--bad)}
 .hint{text-align:center;color:var(--mut);font-size:14px;margin:12px 0 8px}.hint b{color:var(--ink)}
 /* tabuľa */
-.board{width:100%;max-width:max(320px,calc((100vh - 240px)*1.2));margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,10px);flex:1;align-content:start}
+.board{width:100%;max-width:max(320px,calc((100vh - 240px)*1.2));margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.2vw,10px);flex:1;align-content:start}
 .ch{min-height:54px;display:grid;place-items:center;text-align:center;font:800 clamp(11px,2.6vw,16px)/1.1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--or2);padding:4px 2px;border-bottom:2px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:560px){.ch{font-size:10px;letter-spacing:0}}
 .cell{aspect-ratio:1.35;border-radius:clamp(8px,1.5vw,14px);border:0;background:linear-gradient(180deg,var(--or2),var(--or));color:#062b28;font:800 clamp(17px,4.6vw,40px) "Playfair Display",sans-serif;cursor:pointer;box-shadow:0 6px 0 #1d6d66;transition:transform .1s}
@@ -172,6 +172,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Luxus */
+@media (max-width:560px){.ch{text-transform:none;font-size:10.5px;letter-spacing:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;padding:4px 1px}}
 .crown{font-size:.95em;margin-left:2px;white-space:nowrap}.champ{font-weight:800;font-size:18px;margin:10px auto 4px;max-width:520px;text-align:center;animation:pop .5s ease both}
 *{font-variant-numeric:lining-nums!important}
 body{background:radial-gradient(110% 70% at 50% -10%,#0f3532 0%,#0d1212 50%,#050707 100%) fixed}
@@ -323,7 +324,7 @@ let newSeen=null;
 function makeBoards(){ // otázky a témy z posledných hier idú na koniec, aby sa neopakovali
  const own=seenGet(),oth=Object.values((H&&H.pseen)||{}),sn={q:[].concat(...oth.map(x=>x.q),own.q),c:[].concat(...oth.map(x=>x.c),own.c)},q0=sn.q.length,age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i};
  const pool=shuf(KAT).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
- for(const r of rounds)for(const k of pool){if(r.length>=5)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
+ for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
  const B=rounds.map(r=>r.map(k=>({n:k.n,q:[0,1,2,3,4].map(lv=>makeQ(k,lv,sn))})));
  rounds.flat().forEach(k=>sn.c.push(k.n[2]));newSeen={q:sn.q.slice(q0),c:rounds.flat().map(k=>k.n[2])};sn.c=[...new Set(sn.c.reverse())].reverse().slice(-60);sn.q=[...new Set(sn.q.reverse())].reverse().slice(-900);try{seenPut(JSON.stringify(sn))}catch(e){}return B;
 }
@@ -391,10 +392,10 @@ function pub(){ // pošle stav všetkým a prekreslí u hostiteľa
  lastSt=Date.now();send('s',{t:'st',S,ts:lastSt},true);recv(JSON.parse(JSON.stringify(S)));
 }
 const onl=()=>S.pl.filter(p=>p.on);
-function startGame(){S.gid=Date.now();H.boards=makeBoards();S.seenAdd=newSeen;const ddc=n=>{const a=[];for(let c=0;c<5;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);if(!S.solo){const c=QChamp.get();S.champ=c?{n:c.n,k:c.k}:null;const ci=S.pl.findIndex(p=>QChamp.is(p.n));if(ci>=0)S.turn=ci}else S.champ=null;S.champRes=null;fixTurn();S.q=S.rev=S.f=null;S.ph='board';pub()}
+function startGame(){S.gid=Date.now();H.boards=makeBoards();S.seenAdd=newSeen;const ddc=n=>{const a=[];for(let c=0;c<6;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);if(!S.solo){const c=QChamp.get();S.champ=c?{n:c.n,k:c.k}:null;const ci=S.pl.findIndex(p=>QChamp.is(p.n));if(ci>=0)S.turn=ci}else S.champ=null;S.champRes=null;fixTurn();S.q=S.rev=S.f=null;S.ph='board';pub()}
 function fixTurn(){if(S.pl[S.turn]&&S.pl[S.turn].on)return;for(let i=1;i<=S.pl.length;i++){const j=(S.turn+i)%S.pl.length;if(S.pl[j].on){S.turn=j;return}}}
 function handle(pid,d){
- if(d.t==='pick'&&S.ph==='board'&&S.pl[S.turn]&&S.pl[S.turn].id===pid){const c=d.c|0,r=d.r|0,id=c*5+r;if(c<0||c>4||r<0||r>4||S.used.includes(id))return;
+ if(d.t==='pick'&&S.ph==='board'&&S.pl[S.turn]&&S.pl[S.turn].id===pid){const c=d.c|0,r=d.r|0,id=c*5+r;if(c<0||c>5||r<0||r>4||S.used.includes(id))return;
   const me=S.pl[S.turn],dd=H.dd[S.round].includes(id);H.cur=H.boards[S.round][c].q[r];H.race=null;
   S.q={c,r,dd,who:dd?pid:null,max:Math.max(VALS[S.round][4],me.s),pts:VALS[S.round][r],t:null,o:null,qid:Date.now(),att:0,out:[],bad:[],last:null,hist:[],dur:0};S.rev=null;
   if(dd){S.ph='bet';S.q.dur=30000;H.deadline=Date.now()+30000;clearTimeout(H.t);H.t=setTimeout(()=>startRead(VALS[S.round][0]),30500);beep(880,.15);return pub()} // bonus: najprv stávka
@@ -432,7 +433,7 @@ function fRead(){if(S.ph!=='fbet')return;S.pl.forEach(p=>{if(!(p.id in S.f.bets)
 function fOpen(){if(S.ph!=='fread')return;S.f.o=H.fin.o;const d=qs.get('mq')?2000:15000;S.f.dur=d;H.deadline=Date.now()+d;S.ph='fq';clearTimeout(H.t);H.t=setTimeout(fRev,d+700);pub()}
 function fRev(){if(S.ph!=='fq')return;clearTimeout(H.t);const k=H.fin.k;S.f.k=k;S.f.res={};S.pl.forEach(p=>{const b=S.f.bets[p.id]||0,ok=S.f.ans[p.id]===k;p.s+=ok?b:-b;S.f.res[p.id]=ok?b:-b});S.ph='frev';pub();H.t=setTimeout(()=>{goEnd();pub()},qs.get('mq')?1500:10000)}
 function afterRev(){S.q=null;S.rev=null;
- if(S.used.length>=25){if(S.round===0){S.round=1;S.used=[];S.ph='board'}else return startFinal()}else S.ph='board';
+ if(S.used.length>=30){if(S.round===0){S.round=1;S.used=[];S.ph='board'}else return startFinal()}else S.ph='board';
  fixTurn();pub()}
 
 /* ===== HRÁČ ===== */
@@ -484,11 +485,11 @@ function render(){const l=L();clearInterval(tmr);document.body.classList.toggle(
  if(S.ph==='board'){
   scores('scores');const my=S.pl[S.turn]&&S.pl[S.turn].id===myId,B=S.cats[S.round];
   $('rnd').textContent=l.round+' '+(S.round+1)+' / 2';$('tag').textContent=S.solo?'':l.code+' '+S.code;$('vb1').innerHTML=vBtn();
-  $('hint').innerHTML=(my?`<b style="color:var(--or2)">${l.youPick}</b>`:`${l.picks} <b>${esc(S.pl[S.turn].n)}</b>`)+` · ${l.left} ${25-S.used.length}`;
+  $('hint').innerHTML=(my?`<b style="color:var(--or2)">${l.youPick}</b>`:`${l.picks} <b>${esc(S.pl[S.turn].n)}</b>`)+` · ${l.left} ${30-S.used.length}`;
   const intro=lastRound!==S.round;lastRound=S.round;const SP=.5;
   let h=B.map((n,i)=>`<div class="ch" style="--d:${i*SP}s">${esc(n[li()])}</div>`).join('');
-  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const id=c*5+r,u=S.used.includes(id);h+=`<button class="cell${u?' used':''}" type="button" data-c="${c}" data-r="${r}" style="--d:${c*SP+.2+r*.06}s" ${u||!my?'disabled':''}>${VALS[S.round][r]}<small>${l.pts}</small></button>`}
-  const bd=$('board');bd.innerHTML=h;bd.classList.toggle('intro',intro);if(intro)setTimeout(()=>bd.classList.remove('intro'),3200);
+  for(let r=0;r<5;r++)for(let c=0;c<6;c++){const id=c*5+r,u=S.used.includes(id);h+=`<button class="cell${u?' used':''}" type="button" data-c="${c}" data-r="${r}" style="--d:${c*SP+.2+r*.06}s" ${u||!my?'disabled':''}>${VALS[S.round][r]}<small>${l.pts}</small></button>`}
+  const bd=$('board');bd.innerHTML=h;bd.classList.toggle('intro',intro);if(intro)setTimeout(()=>bd.classList.remove('intro'),3800);
   bd.onclick=e=>{const b=e.target.closest('.cell');if(!b||b.disabled)return;bd.querySelectorAll('.cell').forEach(x=>x.disabled=true);act({t:'pick',c:+b.dataset.c,r:+b.dataset.r})};
   return show('sBoard')}
  if(S.ph==='bet'){scores('scores2');const q=S.q,mine=q.who===myId,w=S.pl.find(p=>p.id===q.who),st=VALS[S.round][0];
