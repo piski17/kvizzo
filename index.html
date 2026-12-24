@@ -392,13 +392,13 @@ function tick(){
 }
 function timeOut(){const q=G.q,l=L(),pts=q.dd?q.bet:V()[q.r],ans=tx(G.q.o[q.k]);
  if(q.dd){const w=G.turn;G.pl[w].s-=pts;q.who=w;q.res='slow'}else{q.who=solo()?0:null;q.res='late'}
- q.shown=true;host(l.hTime+' '+l.hAns+' '+ans+'.');save();renderQ()}
+ q.shown=true;hres(l.hTime+' '+l.hAns+' '+ans+'.');save();renderQ()}
 function pickOpt(j){const q=G.q,l=L(),pts=q.dd?q.bet:V()[q.r];if(q.shown)return;clearInterval(tmr);
  const w=q.who!==null?q.who:(solo()?0:G.turn);q.who=w;const nm=G.pl[w].n,ans=tx(q.o[q.k]);
- if(j===q.k){G.pl[w].s+=pts;G.turn=w;q.res='ok';q.shown=true;host(fm(l.hOk,{n:nm,p:pts}));buzzFx(true);beep(1200,.12)}
+ if(j===q.k){G.pl[w].s+=pts;G.turn=w;q.res='ok';q.shown=true;hres(fm(l.hOk,{n:nm,p:pts}));buzzFx(true);beep(1200,.12)}
  else{G.pl[w].s-=pts;q.out.push(w);if(j>=0)q.bad.push(j);buzzFx(false);beep(220,.3);
-  if(!solo()&&!q.dd&&canBuzz().length){q.who=null;phase('buzz');host(fm(l.hBad,{n:nm,p:pts}))} // zlá odpoveď: odpovedať môžu ostatní, znova 5 s
-  else{q.res='bad';q.shown=true;host(fm(l.hBad,{n:nm,p:pts})+' '+l.hAns+' '+ans+'.')}}
+  if(!solo()&&!q.dd&&canBuzz().length){q.who=null;phase('buzz');hres(fm(l.hBad,{n:nm,p:pts}))} // zlá odpoveď: odpovedať môžu ostatní, znova 5 s
+  else{q.res='bad';q.shown=true;hres(fm(l.hBad,{n:nm,p:pts})+' '+l.hAns+' '+ans+'.')}}
  save();renderQ()}
 function renderQ(){
  const q=G.q,l=L(),cat=G.boards[G.round][q.c],item=cat.q[q.r],pts=q.dd?q.bet:V()[q.r],ans=esc(tx(item[1][0]));const tim=()=>`<div class="timer${q.phase==='ans'?' ans':q.phase==='read'?' rd':''}"><span id="tN">${durOf(q.phase)}</span><div class="tb"><div id="tB"></div></div><em>${q.phase==='read'?l.tRead:l.tAns}</em></div>`;
@@ -430,7 +430,7 @@ function renderQ(){
  }
  $('qv').innerHTML=h;show('sQ');
  const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
- on('aNone',()=>{clearInterval(tmr);q.shown=true;q.res='late';q.who=solo()?0:null;host(l.hNone+' '+l.hAns+' '+tx(item[1][0])+'.');save();renderQ()});
+ on('aNone',()=>{clearInterval(tmr);q.shown=true;q.res='late';q.who=solo()?0:null;hres(l.hNone+' '+l.hAns+' '+tx(item[1][0])+'.');save();renderQ()});
  const pk=$('pk');if(pk){const sh=v=>e=>{e.preventDefault();pk.classList.toggle('on',v)};pk.onpointerdown=sh(true);pk.onpointerup=pk.onpointerleave=pk.onpointercancel=sh(false);pk.oncontextmenu=e=>e.preventDefault()}
  on('aSay',()=>{const o=pref.tts;pref.tts=1;say(qTxt);pref.tts=o});
  on('aGo',goT);
@@ -459,6 +459,7 @@ const MALE=/lukas|lukáš|filip|antonin|antonín|jakub|ryan|guy|thomas|daniel|ge
 function voicesFor(){if(!TTS)return[];const lg=['sk','cs','en'][li()];try{return speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(lg))}catch(e){return[]}}
 function curVoice(){const vs=voicesFor();const c=vs.find(x=>x.name===pref.voice)||vs.find(x=>MALE.test(x.name))||vs[0];return c?c.name:''}
 function host(t){if(pref.tts===2)say(t)} // len v režime Moderuje hru
+function hres(t){if(pref.tts)say(t)} // výsledok odpovede hlasom (aj v režime Číta otázky)
 const fm=(t,o)=>t.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 function vmHtml(id){const l=L();return `<div class="vmode" id="${id}" role="group" aria-label="${l.voiceL}">${[0,1,2].map(m=>`<button type="button" data-m="${m}" class="${pref.tts===m?'on':''}">${l['vm'+m]}</button>`).join('')}</div>`}
 function vmBind(id){const g=$(id);if(!g)return;g.onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.tts=+b.dataset.m;save();hush();g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(pref.tts)say(L().voiceTest)}}
