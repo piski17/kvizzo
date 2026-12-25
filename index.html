@@ -327,6 +327,7 @@ let newSeen=null;
 function makeBoards(){ // otázky a témy z posledných hier idú na koniec, aby sa neopakovali
  const own=seenGet(),oth=Object.values((H&&H.pseen)||{}),sn={q:[].concat(...oth.map(x=>x.q),own.q),c:[].concat(...oth.map(x=>x.c),own.c)},q0=sn.q.length,age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i};
  const pool=shuf(KAT).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
+ for(const r of rounds){const sp=pool.find(k=>grp(k)==='s'&&!taken.has(k));if(sp){r.push(sp);taken.add(sp)}} // v každom kole vždy 1 športová téma
  for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
  const B=rounds.map(r=>shuf(r).map(k=>({n:k.n,q:[0,1,2,3,4].map(lv=>makeQ(k,lv,sn))})));
  rounds.flat().forEach(k=>sn.c.push(k.n[2]));newSeen={q:sn.q.slice(q0),c:rounds.flat().map(k=>k.n[2])};sn.c=[...new Set(sn.c.reverse())].reverse().slice(-60);sn.q=[...new Set(sn.q.reverse())].reverse().slice(-900);try{seenPut(JSON.stringify(sn))}catch(e){}return B;
