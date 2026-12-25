@@ -236,7 +236,7 @@ body{background:radial-gradient(70% 45% at 85% -5%,rgba(169,212,245,.13),transpa
 <div class="ov" id="ov" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf"></div>
 
-<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script>
+<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="otazky5.js"></script>
 <script>
 {
 const KEY='trivio1',COL=['#f0a46c','#7fb7d9','#7ccfa0','#e59aa8','#a9d4f5','#c9a0e8'];
@@ -318,7 +318,7 @@ function newGame(){
  let pl=[...Array(pref.n)].map((_,i)=>({n:pref.names[i]||(L().player+' '+(i+1)),c:COL[i],s:0}));
  if(pref.tm){const T=[0,1,2].map(t=>({n:L().tmN[t],c:TCOL[t],s:0,mem:pl.filter((_,i)=>pref.tms[i]===t).map(p=>p.n)})).filter(t=>t.mem.length);if(T.length<2){alert(L().tmNeed);return}pl=T} // tím = jeden „hráč“ so spoločnými peniazmi
  const sn=seenGet(),age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i}; // témy z posledných hier idú na koniec
- const pool=shuf(KAT).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
+ const pool=shuf(KAT.filter(k=>!/^(Slovakia|Czechia)$/.test(k.n[2]))).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
  for(const r of rounds){const sp=pool.find(k=>grp(k)==='s'&&!taken.has(k));if(sp){r.push(sp);taken.add(sp)}} // v každom kole vždy 1 športová téma
  for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)} // v jednom kole najviac 1 športová a 1 filmová téma
  const order=[...shuf(rounds[0]),...shuf(rounds[1])];
