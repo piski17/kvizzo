@@ -311,7 +311,8 @@ let AC=null;const beep=(f,d,t='sine',v=.08)=>{try{AC=AC||new(window.AudioContext
 const GRP={Sport:'s','Football clubs':'s',Footballers:'s','Ice hockey':'s',Olympics:'s',Movies:'f',Actors:'f','Movie characters':'f',Music:'m','Singers and bands':'m'},grp=k=>GRP[k.n[2]]||'';
 const sk=a=>String(a).split('|')[0],isNum=a=>/^[\d\s.,–-]+(%|\s*\w{0,6})?$/.test(sk(a).trim()),wc=a=>sk(a).trim().split(/\s+/).length;
 function makeQ(k,lv,sn){
- let fresh=k.q[lv].filter(x=>!sn.T.has(nid(x[0][2]))&&!sn.A.has(aid(x)));if(!fresh.length)fresh=k.q[lv].filter(x=>!sn.A.has(aid(x)));const it=shuf(fresh.length?fresh:k.q[lv])[0],ok=it[1][0];sn.q.push(qid(k,it));sn.T.add(nid(it[0][2]));sn.A.add(aid(it));let wr=it[1].slice(1);
+ const nw=x=>!sn.T.has(nid(x[0][2]))&&!sn.A.has(aid(x));let fresh=k.q[lv].filter(nw);for(const d of [1,-1,2,-2,3,-3,4,-4])if(!fresh.length&&k.q[lv+d])fresh=k.q[lv+d].filter(nw); // ak sú otázky úrovne odohrané, vezme neodohranú z vedľajšej
+ if(!fresh.length)fresh=k.q[lv].filter(x=>!sn.A.has(aid(x)));const it=shuf(fresh.length?fresh:k.q[lv])[0],ok=it[1][0];sn.q.push(qid(k,it));sn.T.add(nid(it[0][2]));sn.A.add(aid(it));let wr=it[1].slice(1);
  if(wr.length<3){ // zlé možnosti z odpovedí podobného typu (číslo k číslu, meno k menu)
   const g=grp(k),src=[k,...KAT.filter(x=>x!==k&&g&&grp(x)===g)],seen=new Set([sk(ok)]);
   const pool=[];src.forEach((c,ci)=>c.q.flat().forEach(x=>{const a=x[1][0];if(!seen.has(sk(a))){seen.add(sk(a));pool.push({a,sc:(isNum(a)===isNum(ok)?0:100)+Math.abs(wc(a)-wc(ok))*4+Math.abs(sk(a).length-sk(ok).length)/3+(ci?3:0)+Math.random()*4})}}));
@@ -327,7 +328,7 @@ const nid=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,''),sid=x=>nid(String(
 let newSeen=null;
 function makeBoards(){ // otázky a témy z posledných hier idú na koniec, aby sa neopakovali
  const own=seenGet(),oth=Object.values((H&&H.pseen)||{}),sn={q:[].concat(...oth.map(x=>x.q),own.q),c:[].concat(...oth.map(x=>x.c),own.c)},q0=sn.q.length;sn.T=new Set(sn.q.map(sid));sn.A=new Set();const age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i};
- const pool=shuf(KAT.filter(k=>!/^(Slovakia|Czechia)$/.test(k.n[2]))).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
+ const un=k=>k.q.flat().filter(x=>!sn.T.has(nid(x[0][2]))).length,pool=shuf(KAT.filter(k=>!/^(Slovakia|Czechia)$/.test(k.n[2]))).sort((a,b)=>Math.min(un(b),10)-Math.min(un(a),10)||age(a)-age(b)),rounds=[[],[]],taken=new Set();
  for(const r of rounds){const sp=pool.find(k=>grp(k)==='s'&&!taken.has(k));if(sp){r.push(sp);taken.add(sp)}} // v každom kole vždy 1 športová téma
  for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
  const B=rounds.map(r=>shuf(r).map(k=>({n:k.n,q:[0,1,2,3,4].map(lv=>makeQ(k,lv,sn))})));
@@ -410,7 +411,7 @@ function handle(pid,d){
   S.q={c,r,dd,who:dd?pid:null,max:Math.max(VALS[S.round][4],me.s),pts:VALS[S.round][r],t:null,o:null,qid:Date.now(),att:0,out:[],bad:[],last:null,hist:[],dur:0};S.rev=null;
   if(dd){S.ph='bet';S.q.dur=30000;H.deadline=Date.now()+30000;clearTimeout(H.t);H.t=setTimeout(()=>startRead(VALS[S.round][0]),30500);beep(880,.15);return pub()} // bonus: najprv stávka
   startRead(S.q.pts)}
- else if(d.t==='bet'&&S.ph==='bet'&&pid===S.q.who){const st=VALS[S.round][0];let v=Math.round((+d.v||st)/st)*st;v=Math.max(st,Math.min(S.q.max,v));startRead(v)}
+ else if(d.t==='bet'&&S.ph==='bet'&&pid===S.q.who){const st=VALS[S.round][0];let v=Math.round(+d.v||st);v=Math.max(st,Math.min(S.q.max,v));startRead(v)}
  else if(d.t==='ans'&&S.ph==='q'&&!S.q.dd){const i=d.i|0,p=S.pl.find(x=>x.id===pid);if(i<0||i>3||!p||mates(p).some(x=>x.id in H.ans))return; // odpovedajú všetci naraz, za tím odpovedá prvý z tímu
   H.ans[pid]={i,ms:Math.max(0,+d.ms||0)};if(S.teams){S.q.tans=S.q.tans||[];S.q.tans.push(p.tm)}S.q.na=Object.keys(H.ans).length;if(allAns())resolveAll();else pub()}
  else if(d.t==='ans'&&S.ph==='q'&&d.att===S.q.att&&!S.q.out.includes(pid)&&(!S.q.dd||pid===S.q.who)){const i=d.i|0;if(i<0||i>3||S.q.bad.includes(i))return;
@@ -486,7 +487,7 @@ function recv(ns){const prev=S;S=ns;
  if(S.ph==='read'&&S.q.qid!==spoken){spoken=S.q.qid;const id=S.q.qid;setTimeout(()=>say(S.q.t[li()],amHost?()=>{if(S.ph==='read'&&S.q&&S.q.qid===id)openOpts()}:null),200)} // hostiteľov hlas dočíta -> hneď možnosti
  if(S.ph==='end')tabAdd();
  if(!amHost&&S.gid&&S.seenAdd&&localStorage.getItem('kvizzoOnSeenGid')!==String(S.gid)){localStorage.setItem('kvizzoOnSeenGid',String(S.gid));const sn=seenGet();sn.q=sn.q.concat(S.seenAdd.q).slice(-1400);sn.c=sn.c.concat(S.seenAdd.c).slice(-60);try{seenPut(JSON.stringify(sn))}catch(e){}} // aj hráč si zapíše odohrané otázky
- render()}
+ const ae=document.activeElement;if(ae&&ae.id==='wV'&&prev&&prev.ph===S.ph)return;render()}
 function scores(id){const tu=S.ph==='board'?S.turn:-1;if(S.teams){const tt=S.pl[S.turn]?S.pl[S.turn].tm:-1;$(id).innerHTML=[...Array(S.teams)].map((_,i)=>{const m=S.pl.filter(p=>p.tm===i);if(!m.length)return'';const sc=m[0].s;return`<div class="sc${S.ph==='board'&&i===tt?' turn':''}"><div class="n"><span class="dot" style="background:${TCOL[i]}"></span>${L().team} ${L().tmN[i]}</div><div class="tmm">${m.map(p=>esc(p.n)+(p.id===myId?' ★':'')).join(', ')}</div><div class="p${sc<0?' neg':''}">${sc} ${L().pts}</div></div>`}).join('');return}$(id).innerHTML=S.pl.map((p,i)=>`<div class="sc${i===tu?' turn':''}${p.on?'':' off'}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${p.id===myId?' ★':''}${S.champ&&!S.solo&&QChamp.nm(S.champ.n)===QChamp.nm(p.n)?` <span class="crown">👑${S.champ.k>1?'×'+S.champ.k:''}</span>`:''}</div><div class="p${p.s<0?' neg':''}">${p.s} ${L().pts}</div></div>`).join('')}
 function render(){const l=L();clearInterval(tmr);document.body.classList.toggle('tv',!!(S&&S.tv&&amHost));
  if(S.ph==='lobby'){
@@ -514,10 +515,10 @@ function render(){const l=L();clearInterval(tmr);document.body.classList.toggle(
   return show('sBoard')}
  if(S.ph==='bet'){scores('scores2');const q=S.q,mine=q.who===myId,w=S.pl.find(p=>p.id===q.who),st=VALS[S.round][0];
   let h=`<div class="timer rd"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em></em></div><div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div><div class="dd" style="margin:10px 0">🎯 ${l.dd}</div>`;
-  if(mine){if(betV===null||betV>q.max)betV=Math.min(q.max,VALS[S.round][q.r]);h+=`<p class="who">${l.betMe}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" value="${betV}" readonly><button type="button" id="wP">+</button></div><p class="small">${st}–${q.max} ${l.pts}</p><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.betGo}</button></div>`}
+  if(mine){if(betV===null||betV>q.max)betV=Math.min(q.max,VALS[S.round][q.r]);h+=`<p class="who">${l.betMe}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" type="number" inputmode="numeric" value="${betV}"><button type="button" id="wP">+</button></div><p class="small">${st}–${q.max} ${l.pts}</p><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.betGo}</button></div>`}
   else h+=`<p class="who">${fm(l.betOther,w?esc(w.n):'?')}</p>`;
   $('qv').innerHTML=h;
-  if(mine){const upd=d=>{betV=Math.max(st,Math.min(q.max,betV+d));$('wV').value=betV};$('wM').onclick=()=>upd(-st);$('wP').onclick=()=>upd(st);$('wGo').onclick=()=>{$('wGo').disabled=true;act({t:'bet',v:betV});betV=null}}
+  if(mine){const upd=d=>{betV=Math.max(st,Math.min(q.max,betV+d));$('wV').value=betV};$('wM').onclick=()=>upd(-st);$('wP').onclick=()=>upd(st);$('wV').oninput=()=>{betV=Math.round(+$('wV').value||0)};$('wGo').onclick=()=>{betV=Math.max(st,Math.min(q.max,Math.round(+$('wV').value||0)));$('wGo').disabled=true;act({t:'bet',v:betV});betV=null}}
   const tot=q.dur/1000,tk=()=>{const left=Math.max(0,(deadline-Date.now())/1000),el=$('tN'),bar=$('tB');if(!el)return;el.textContent=Math.ceil(left);bar.style.transform=`scaleX(${left/tot})`;if(left<=0)clearInterval(tmr)};tk();tmr=setInterval(tk,200);
   return show('sQ')}
  if(S.ph==='read'||S.ph==='q'||S.ph==='rev'){
@@ -540,8 +541,8 @@ function render(){const l=L();clearInterval(tmr);document.body.classList.toggle(
   if(S.ph==='fbet'){
    if(!me)h+=`<p class="wait">${l.finStart}<br>${l.finOthers}</p>`;
    else if(myId in f.bets)h+=`<p class="wait">${me.s<=0?l.finNo:fm(l.finWait,f.bets[myId])}</p>`;
-   else{if(fBetV===null||fBetV>me.s)fBetV=Math.round(me.s/2);const st=me.s>=100?10:5;h+=`<p class="who">${l.finStart}</p><p class="who">${l.finBet}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" value="${fBetV}" readonly><button type="button" id="wP">+</button></div><p class="small">0 – ${me.s} ${l.pts}</p><div class="row" style="max-width:420px;width:100%;margin:0 auto 10px"><button class="btn gh" type="button" id="w0">0</button><button class="btn gh" type="button" id="wA">${me.s}</button></div><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.finConf}</button></div>`;
-    $('qv').innerHTML=h;const set=v=>{fBetV=Math.max(0,Math.min(me.s,v));$('wV').value=fBetV};$('wM').onclick=()=>set(fBetV-st);$('wP').onclick=()=>set(fBetV+st);$('w0').onclick=()=>set(0);$('wA').onclick=()=>set(me.s);$('wGo').onclick=()=>{$('wGo').disabled=true;act({t:'fbet',v:fBetV});fBetV=null};h=null}
+   else{if(fBetV===null||fBetV>me.s)fBetV=Math.round(me.s/2);const st=me.s>=100?10:5;h+=`<p class="who">${l.finStart}</p><p class="who">${l.finBet}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" type="number" inputmode="numeric" value="${fBetV}"><button type="button" id="wP">+</button></div><p class="small">0 – ${me.s} ${l.pts}</p><div class="row" style="max-width:420px;width:100%;margin:0 auto 10px"><button class="btn gh" type="button" id="w0">0</button><button class="btn gh" type="button" id="wA">${me.s}</button></div><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.finConf}</button></div>`;
+    $('qv').innerHTML=h;const set=v=>{fBetV=Math.max(0,Math.min(me.s,v));$('wV').value=fBetV};$('wM').onclick=()=>set(fBetV-st);$('wP').onclick=()=>set(fBetV+st);$('w0').onclick=()=>set(0);$('wA').onclick=()=>set(me.s);$('wV').oninput=()=>{fBetV=Math.round(+$('wV').value||0)};$('wGo').onclick=()=>{fBetV=Math.max(0,Math.min(me.s,Math.round(+$('wV').value||0)));$('wGo').disabled=true;act({t:'fbet',v:fBetV});fBetV=null};h=null}
   }else{
    h+=`<p class="qtext">${esc(f.t[li()])}</p>`;
    if(S.ph==='fread')h+=`<p class="wait">${l.readQ}</p>`;
