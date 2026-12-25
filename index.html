@@ -266,7 +266,7 @@ body.tv .app{max-width:1600px}body.tv .qtext{font-size:clamp(34px,3.6vw,60px)}bo
 <div class="net" id="net" hidden></div>
 <div class="ov" id="ov" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf"></div>
-<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="otazky5.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
+<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="otazky5.js"></script><script src="otazky6.js"></script><script src="otazky7.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -332,7 +332,7 @@ function makeBoards(){ // otázky a témy z posledných hier idú na koniec, aby
  for(const r of rounds){const sp=pool.find(k=>grp(k)==='s'&&!taken.has(k));if(sp){r.push(sp);taken.add(sp)}} // v každom kole vždy 1 športová téma
  for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
  const B=rounds.map(r=>shuf(r).map(k=>({n:k.n,q:[0,1,2,3,4].map(lv=>makeQ(k,lv,sn))})));
- rounds.flat().forEach(k=>sn.c.push(k.n[2]));if(H)H.gA=[...sn.A];delete sn.T;delete sn.A;newSeen={q:sn.q.slice(q0),c:rounds.flat().map(k=>k.n[2])};sn.c=[...new Set(sn.c.reverse())].reverse().slice(-60);sn.q=[...new Set(sn.q.reverse())].reverse().slice(-1400);try{seenPut(JSON.stringify(sn))}catch(e){}return B;
+ rounds.flat().forEach(k=>sn.c.push(k.n[2]));if(H)H.gA=[...sn.A];delete sn.T;delete sn.A;newSeen={q:sn.q.slice(q0),c:rounds.flat().map(k=>k.n[2])};sn.c=[...new Set(sn.c.reverse())].reverse().slice(-60);sn.q=[...new Set(sn.q.reverse())].reverse().slice(-3000);try{seenPut(JSON.stringify(sn))}catch(e){}return B;
 }
 
 /* stav */
@@ -385,7 +385,7 @@ function hostReady(n){amHost=true;H={seen:{},pseen:{},boards:null,ans:{},deadlin
  err('');history.replaceState(null,'','?');window.onbeforeunload=e=>{if(S&&S.ph!=='lobby'&&S.ph!=='end'){e.preventDefault();e.returnValue=''}};
  mq.on('message',(tp,b)=>{if(tp!==topic('h'))return;let d;try{d=JSON.parse(b.toString())}catch(e){return}if(!d||typeof d!=='object'||!d.id||d.id===myId)return;
   const id=String(d.id).slice(0,20);H.seen[id]=Date.now();let p=S.pl.find(x=>x.id===id);
-  if(d.t==='join'){if(d.seen&&Array.isArray(d.seen.q)&&Array.isArray(d.seen.c))H.pseen[id]={q:d.seen.q.slice(-1400).map(String),c:d.seen.c.slice(-60).map(String)};if(!p){if(S.pl.length>=MAXP)return;p={id,n:String(d.n||'?').slice(0,14),c:COL[S.pl.length%COL.length],s:0,on:true};S.pl.push(p);if(S.teams){tmAssign(p);if(S.ph!=='lobby'){const m=mates(p).find(x=>x!==p);if(m)p.s=m.s}}beep(700,.08)}else{p.on=true;if(d.n)p.n=String(d.n).slice(0,14)}return pub()}
+  if(d.t==='join'){if(d.seen&&Array.isArray(d.seen.q)&&Array.isArray(d.seen.c))H.pseen[id]={q:d.seen.q.slice(-3000).map(String),c:d.seen.c.slice(-60).map(String)};if(!p){if(S.pl.length>=MAXP)return;p={id,n:String(d.n||'?').slice(0,14),c:COL[S.pl.length%COL.length],s:0,on:true};S.pl.push(p);if(S.teams){tmAssign(p);if(S.ph!=='lobby'){const m=mates(p).find(x=>x!==p);if(m)p.s=m.s}}beep(700,.08)}else{p.on=true;if(d.n)p.n=String(d.n).slice(0,14)}return pub()}
   if(!p)return;if(!p.on){p.on=true;pub()}
   if(d.t!=='ping')handle(id,d)});
  mq.subscribe(topic('h'),{qos:1});
@@ -468,7 +468,7 @@ $('bJoin').onclick=()=>{const n=myName();if(!n)return;const k=$('code').value.re
    recv(m.S)});
   mq.subscribe(topic('s'),{qos:1});sendJoin(true)});
 };
-function sendJoin(force){if(!force&&Date.now()-joinAt<2500)return;joinAt=Date.now();const sn=seenGet();send('h',{t:'join',id:myId,n:myN,seen:{q:sn.q.slice(-1400),c:sn.c.slice(-60)}})} // pošle, aké otázky už hráč mal
+function sendJoin(force){if(!force&&Date.now()-joinAt<2500)return;joinAt=Date.now();const sn=seenGet();send('h',{t:'join',id:myId,n:myN,seen:{q:sn.q.slice(-3000),c:sn.c.slice(-60)}})} // pošle, aké otázky už hráč mal
 function act(m){if(amHost)handle(myId,m);else send('h',Object.assign({id:myId},m))}
 
 /* ===== VYKRESLENIE ===== */
@@ -486,7 +486,7 @@ function recv(ns){const prev=S;S=ns;
  if(S.ph==='rev'&&prev&&prev.ph!=='rev'){if(S.rev.win===myId){beep(660,.12);setTimeout(()=>beep(990,.2),120)}else if(S.rev.win)beep(500,.12)}
  if(S.ph==='read'&&S.q.qid!==spoken){spoken=S.q.qid;const id=S.q.qid;setTimeout(()=>say(S.q.t[li()],amHost?()=>{if(S.ph==='read'&&S.q&&S.q.qid===id)openOpts()}:null),200)} // hostiteľov hlas dočíta -> hneď možnosti
  if(S.ph==='end')tabAdd();
- if(!amHost&&S.gid&&S.seenAdd&&localStorage.getItem('kvizzoOnSeenGid')!==String(S.gid)){localStorage.setItem('kvizzoOnSeenGid',String(S.gid));const sn=seenGet();sn.q=sn.q.concat(S.seenAdd.q).slice(-1400);sn.c=sn.c.concat(S.seenAdd.c).slice(-60);try{seenPut(JSON.stringify(sn))}catch(e){}} // aj hráč si zapíše odohrané otázky
+ if(!amHost&&S.gid&&S.seenAdd&&localStorage.getItem('kvizzoOnSeenGid')!==String(S.gid)){localStorage.setItem('kvizzoOnSeenGid',String(S.gid));const sn=seenGet();sn.q=sn.q.concat(S.seenAdd.q).slice(-3000);sn.c=sn.c.concat(S.seenAdd.c).slice(-60);try{seenPut(JSON.stringify(sn))}catch(e){}} // aj hráč si zapíše odohrané otázky
  const ae=document.activeElement;if(ae&&ae.id==='wV'&&prev&&prev.ph===S.ph)return;render()}
 function scores(id){const tu=S.ph==='board'?S.turn:-1;if(S.teams){const tt=S.pl[S.turn]?S.pl[S.turn].tm:-1;$(id).innerHTML=[...Array(S.teams)].map((_,i)=>{const m=S.pl.filter(p=>p.tm===i);if(!m.length)return'';const sc=m[0].s;return`<div class="sc${S.ph==='board'&&i===tt?' turn':''}"><div class="n"><span class="dot" style="background:${TCOL[i]}"></span>${L().team} ${L().tmN[i]}</div><div class="tmm">${m.map(p=>esc(p.n)+(p.id===myId?' ★':'')).join(', ')}</div><div class="p${sc<0?' neg':''}">${sc} ${L().pts}</div></div>`}).join('');return}$(id).innerHTML=S.pl.map((p,i)=>`<div class="sc${i===tu?' turn':''}${p.on?'':' off'}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${p.id===myId?' ★':''}${S.champ&&!S.solo&&QChamp.nm(S.champ.n)===QChamp.nm(p.n)?` <span class="crown">👑${S.champ.k>1?'×'+S.champ.k:''}</span>`:''}</div><div class="p${p.s<0?' neg':''}">${p.s} ${L().pts}</div></div>`).join('')}
 function render(){const l=L();clearInterval(tmr);document.body.classList.toggle('tv',!!(S&&S.tv&&amHost));
