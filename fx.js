@@ -27,7 +27,7 @@ window.QChamp={
  const txt=e=>(e&&e.textContent||'').trim();
  function burst(t,neg){
   if(red)return;const p=document.createElement('div');p.className='fxp'+(neg?' neg':'');p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),1300);
-  if(neg)return;const C=['#81d8d0','#bdeee9','#f2f7f6','#6ee08f','#3aa79e','#e8566a'];
+  if(neg)return;const C=['#b9cf96','#dfe8c6','#f5f1e6','#6ee08f','#7d9a5a','#e8566a'];
   for(let i=0;i<40;i++){const c=document.createElement('i');c.className='fxc';const a=Math.random()*6.283,d=90+Math.random()*220;c.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-60}px;--r:${Math.random()*900}deg;background:${C[i%C.length]}`;document.body.appendChild(c);setTimeout(()=>c.remove(),1200)}
  }
  function scan(root){
