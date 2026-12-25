@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quizzy · vedomostná hra by Tvorio</title>
-<meta name="description" content="Vedomostná hra s tabuľou otázok z celého sveta pre jedného hráča aj partiu. Slovensky, česky aj anglicky.">
+<title>Quizzy online · každý na svojom mobile</title>
+<meta name="description" content="Quizzy online: vedomostná hra, kde každý hrá na svojom telefóne. Jeden vytvorí hru, ostatní sa pripoja kódom.">
 <meta name="theme-color" content="#0b0f0f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -189,357 +189,383 @@ body{background:radial-gradient(110% 70% at 50% -10%,#0f3532 0%,#0d1212 50%,#050
 .cnt button.on,.vmode button.on{background:linear-gradient(160deg,#d6f6f2 0%,#81d8d0 45%,#3aa79e 100%);border-color:#81d8d0}
 .btn.gh{background:transparent;border-color:rgba(129,216,208,.4);color:#bdeee9}
 </style>
+<style>
+.home{max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px;padding-top:10px}
+.home .logo{font-size:40px;text-align:center}
+.lead{color:var(--mut);text-align:center;font-weight:600}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--mut);font-size:14px}
+.fld input{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font:700 18px Manrope,sans-serif;width:100%}
+.fld input.code{font:800 30px "Playfair Display",sans-serif;letter-spacing:.3em;text-align:center}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:700;font-size:13px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:var(--bad);font-weight:700;text-align:center;min-height:1.2em}
+.back{color:var(--mut);text-align:center;font-weight:700;font-size:14px}
+.back a{color:var(--or2)}
+.lobby{max-width:560px;margin:0 auto;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.bigcode{font:800 64px/1 "Playfair Display",sans-serif;letter-spacing:.12em;color:var(--or2)}
+.qr{background:#fff;border-radius:16px;padding:10px;width:200px;height:200px;margin:0 auto}.qr svg,.qr img{width:100%;height:100%;display:block}
+.plist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pc{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800}
+.pc.off{opacity:.45}
+.topb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-weight:800;color:var(--mut);font-size:13px;text-align:right}
+.sc.off{opacity:.45}
+.op.sel{border-color:var(--or2);background:rgba(189,238,233,.18);opacity:1}
+.res{display:grid;gap:6px;width:100%;max-width:560px;margin:4px auto 10px}
+.rl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 12px;font-weight:700}
+.rl .v{margin-left:auto;font-weight:800}.rl .v.g{color:var(--ok)}.rl .v.r{color:var(--bad)}
+.wait{color:var(--mut);font-weight:700;text-align:center}
+.crown{font-size:.95em;margin-left:2px;white-space:nowrap}.champ{font-weight:800;font-size:18px;margin:10px auto 4px;max-width:520px;text-align:center;animation:pop .5s ease both}
+.net{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#5a1020;border:1px solid var(--bad);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:700;z-index:50;font-size:14px}
+.langs.sm{justify-content:center}
+body.tv .app{max-width:1600px}body.tv .qtext{font-size:clamp(34px,3.6vw,60px)}body.tv .op{font-size:clamp(20px,1.8vw,30px);min-height:96px;padding:16px 20px}body.tv .op b{width:46px;height:46px;font-size:22px}body.tv .opts{max-width:1300px;gap:16px}body.tv .qval{font-size:56px}body.tv .qcat{font-size:20px}body.tv .timer{max-width:1300px}body.tv .timer span{width:64px;height:64px;font-size:30px}body.tv .sc .n{font-size:16px}body.tv .sc .p{font-size:28px}body.tv .cell{font-size:clamp(24px,2.4vw,40px)}body.tv .ch{font-size:clamp(14px,1.2vw,20px)}body.tv .qr{width:320px;height:320px}body.tv .bigcode{font-size:110px}body.tv .wait,body.tv .fb{font-size:22px}body.tv .rl{font-size:20px;padding:10px 16px}body.tv .res{max-width:900px}body.tv .hint{font-size:20px}
+@media (max-width:600px){
+#sQ .scores{margin-top:2px;gap:5px}#sQ .sc{flex:1 1 calc(25% - 5px);padding:4px 8px;border-radius:10px}#sQ .sc .n{font-size:11px}#sQ .sc .p{font-size:15px}
+#sQ .qv{padding-top:6px}#sQ .timer{margin:0 0 4px;gap:8px}#sQ .timer span{width:32px;height:32px;font-size:16px}#sQ .tb{height:7px}
+#sQ .qcat{font-size:11px}#sQ .qval{font-size:22px;margin-top:0}#sQ .qtext{font-size:clamp(17px,5vw,21px);padding:6px 0;margin:4px 0}
+#sQ .opts{grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 6px}#sQ .op{min-height:52px;padding:8px 9px;gap:7px;font-size:14px;border-radius:12px}#sQ .op b{width:24px;height:24px;font-size:12px;border-radius:7px}
+#sQ .dd{font-size:22px}#sQ .fb{font-size:15px;margin-bottom:4px}#sQ .res{gap:4px;margin:0 auto 4px}#sQ .rl{padding:5px 10px;font-size:13px;border-radius:10px}#sQ .wait{font-size:13px}
+}
+</style>
 </head>
 <body>
 <div class="app">
- <section class="scr" id="sStart">
-  <div class="hero">
+ <section class="scr" id="sHome">
+  <div class="home">
    <div class="logo">QUIZ<b>ZY</b><small data-t="sub"></small></div>
-   <div class="langs" id="langs"></div>
-   <div class="stage"><div class="tile" style="left:2%;top:30px;transform:rotate(-10deg)"><span>20<small>€</small></span></div><div class="tile" style="left:35%;top:4px;z-index:2"><span>250<small>€</small></span></div><div class="tile" style="right:2%;top:30px;transform:rotate(9deg)"><span>100<small>€</small></span></div></div>
-  </div>
-  <div class="box">
-   <h2 data-t="howMany"></h2>
-   <div class="cnt" id="cnt"></div>
-   <p class="mode" id="mode"></p>
-   <div class="names" id="names"></div>
-   <div id="vmWrap"></div>
-  </div>
-  <div class="go">
-   <button class="btn" id="bStart" type="button" data-t="start"></button>
-   <a class="btn gh" id="bOnline" href="online.html" style="text-decoration:none" data-t="onlineB"></a>
-   <button class="btn gh" id="bResume" type="button" hidden data-t="resume"></button>
+   <div class="langs sm" id="langs"></div>
+   <p class="lead" data-t="lead"></p>
+   <label class="fld"><span data-t="yourName"></span><input id="nm" maxlength="14" autocomplete="nickname"></label>
+   <label style="display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;cursor:pointer;margin:2px 0 6px"><input type="checkbox" id="hostPlay" style="width:22px;height:22px;accent-color:var(--or)"><span data-t="hostPlayL"></span></label>
+   <button class="btn" id="bCreate" type="button" data-t="create"></button>
+   <button class="btn gh" id="bTv" type="button" data-t="tvB"></button>
+   <button class="btn gh" id="bSolo" type="button" data-t="solo"></button>
+   <div class="or"><span data-t="or"></span></div>
+   <label class="fld"><span data-t="codeL"></span><input id="code" class="code" inputmode="numeric" maxlength="4" placeholder="0000"></label>
+   <button class="btn gh" id="bJoin" type="button" data-t="join"></button>
+   <p class="err" id="err"></p>
    <button class="btn gh" id="bTab" type="button" data-t="tabB"></button>
-   <button class="btn gh" id="bRules" type="button" data-t="rulesB"></button>
   </div>
-  <p class="foot"><span>by Tvorio</span></p>
  </section>
-
+ <section class="scr" id="sLobby" hidden><div class="lobby" id="lobby"></div></section>
  <section class="scr" id="sBoard" hidden>
-  <header><div><div class="logo" style="font-size:22px">QUIZ<b>ZY</b></div><div class="rnd" id="rnd"></div></div><div style="display:flex;gap:6px"><button class="ib" id="bHelp" type="button">?</button><button class="ib" id="bMenu" type="button" data-t="menu"></button></div></header>
+  <div class="topb"><div><div class="logo" style="font-size:22px">QUIZ<b>ZY</b></div><div class="rnd" id="rnd"></div></div><div style="display:flex;gap:6px;align-items:center"><div class="tag" id="tag"></div><span id="vb1"></span></div></div>
   <div class="scores" id="scores"></div>
   <p class="hint" id="hint"></p>
   <div class="board" id="board"></div>
  </section>
-
  <section class="scr" id="sQ" hidden>
   <div class="scores" id="scores2"></div>
   <div class="qv" id="qv"></div>
  </section>
-
- <section class="scr" id="sEnd" hidden>
-  <div class="win" id="win"></div>
- </section>
+ <section class="scr" id="sEnd" hidden><div class="win" id="win"></div></section>
 </div>
+<div class="net" id="net" hidden></div>
 <div class="ov" id="ov" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf"></div>
-
-<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script>
+<script src="fx.js"></script><script src="otazky.js"></script><script src="otazky2.js"></script><script src="otazky3.js"></script><script src="otazky4.js"></script><script src="lib/mqtt.min.js"></script><script src="lib/qrcode.js"></script>
 <script>
 {
-const KEY='trivio1',COL=['#f0a46c','#7fb7d9','#7ccfa0','#e59aa8','#81d8d0','#c9a0e8'];
-const VALS=[[20,40,60,80,100],[50,100,150,200,250]],DDN=[1,2];
-const LI={sk:0,cs:1,en:2};
-const T={
-sk:{readNow:'Možnosti sa ukážu hneď po prečítaní otázky.',tRead:'Čítanie',showOpts:'Ukázať možnosti',whoFirst:'Kto chce odpovedať? Ťuknite na svoje meno, prvý odpovedá.',pickNow:'vyber odpoveď!',pickSolo:'Vyber správnu odpoveď.',sub:'vedomostná hra by Tvorio',howMany:'Koľko vás hrá?',start:'Začať hru',onlineB:'📱 Hrať online · každý na svojom mobile',resume:'Pokračovať v rozohranej hre',rulesB:'Ako sa hrá',menu:'Menu',player:'Hráč',
- soloM:'Hráš sám: vyber otázku, po prečítaní sa ukážu 4 možnosti a máš 5 sekúnd. Prekonaj svoj rekord.',partyM:'Hrajú 2 až 5 hráči. Po prečítaní otázky sa ukážu 4 možnosti a beží 5 sekúnd. Kto ťukne na svoje meno prvý, vyberá odpoveď. Správne pridá peniaze, zle ich uberie a odpovedať môžu ostatní.',
- round:'Kolo',pick:'Vyber si otázku',picks:'Vyberá',left:'ostáva',pts:'€',dd:'TRÚFAŠ SI?',answers:'Odpovedá',choose:'Vyber správnu odpoveď.',late:'Nikto nevedel. Nikto nič nezískal.',tBuzz:'Stlač, keď vieš',sayNow:'Povedz odpoveď nahlas!',sayNow2:'povedz odpoveď nahlas!',judgeSolo:'Odpovedal si správne?',noAns:'Nestihol odpovedať (0 €)',slow:'nestihol odpovedať. Bez peňazí.',tAns:'Na odpoveď',readSolo:'Prečítaj si otázku a stlač, keď vieš.',iKnow:'Viem!',again2:'Zle! Odpovedať môže ďalší hráč.',peek:'Podrž a pozri správnu odpoveď',sayAgain:'Prečítať znova',hFor:'za',eur:'eur',hGo:'Čas beží!',hOk:'Správne! {n} získava {p} eur.',hBad:'Zle. {n} stráca {p} eur.',hNext:'Odpovedať môže ďalší hráč.',hShare:'Ostatní hráči získavajú po {p} eur.',shareT:'Ostatní hráči +{p} € každý',hAns:'Správna odpoveď je',hTime:'Čas vypršal.',hNone:'Nikto nevedel.',hPick:'Vyberá',hFin:'Finále.',vm0:'Vypnutý',vm1:'Číta otázky',vm2:'Moderuje hru',voiceL:'Hlas',vselL:'Ktorý hlas',noVoice:'Žiadny slovenský hlas',voiceTest:'Ahoj, takto znie tento hlas.',ttsL:'Čítanie otázok nahlas',on:'zapnuté',off:'vypnuté',readTts:'Hra číta otázku. Keď dočíta, spustí sa 5 sekúnd na odpoveď.',readFirst:'Prečítaj otázku nahlas a stlač Spustiť. Potom beží 5 sekúnd na odpoveď.',startT:'Spustiť',tRead:'Čítanie',thinkSolo:'Povedz odpoveď nahlas a potom si ju over.',passTo:'Podaj zariadenie hráčovi:',imReady:'Som pripravený',pickSecret:'tajne vyber odpoveď.',sayAloud:'Odpovedz nahlas a potom odkry odpoveď.',show:'Ukázať odpoveď',who:'Kto odpovedal prvý? Ťuknite na jeho meno.',timeUp:'Čas vypršal!',ddWho:'Odpovedá len hráč na ťahu.',none:'Nikto nevie, ukázať odpoveď',idk:'Neviem',idkT:'Nevedel si. Nič nestrácaš.',
- answered:'Odpovedal(a)',wasOk:'Bola odpoveď správna?',ok:'Správne',bad:'Zle',back:'Späť na tabuľu',bet:'koľko eur staviaš?',onlyYou:'Odpovedať budeš len ty.',max:'Najviac',betGo:'Staviť a ukázať otázku',
- r2:'2. kolo',r2t:'Sumy rastú: 50 až 250 € za otázku.',cont:'Pokračovať',fin:'Finálna otázka',finBet:'koľko zo svojich peňazí staviaš?',noLook:'Ostatní sa nepozerajú.',confirm:'Potvrdiť stávku',
- finSay:'Každý si odpoveď napíše na papier alebo povie nahlas.',finSolo:'Odpovedz nahlas.',whoOk:'Kto odpovedal správne?',stake:'stávka',results:'Vyhlásiť výsledky',
- wins:'vyhráva!',tie:'Remíza!',points:'€',record:'Nový rekord!',yourRec:'Tvoj rekord:',tabB:'Tabuľka hráčov',tName:'Hráč',tBest:'Najlepšie',tWins:'Výhry',tTotal:'Spolu',tGames:'Hry',tEmpty:'Zatiaľ tu nikto nie je. Zahrajte si prvú hru.',tInfo:'Zapisuje sa po každej dohranej hre na tomto zariadení. Hráči sa spájajú podľa mena.',tClr:'Vymazať tabuľku',tClr2:'Naozaj vymazať? Ťukni znova',again:'Hrať znova s rovnakými hráčmi',change:'Zmeniť hráčov',newG:'Nová hra',skipR:'Preskočiť na ďalšie kolo',close:'Zavrieť',
- rulesT:'Ako sa hrá',rules:['Hrajú sa 2 kolá a finále. Každé kolo má tabuľu so 6 kategóriami z celého sveta a v každej 5 otázok.','1. kolo: 20, 40, 60, 80 a 100 €. 2. kolo: 50, 100, 150, 200 a 250 €. Čím vyššia suma, tým ťažšia otázka. Hrá sa o hracie peniaze, nie skutočné.','Hráč na ťahu vyberie tému a sumu. Ukáže sa otázka.','Hra najprv prečíta otázku. Potom sa ukážu 4 možnosti a beží <b>5 sekúnd</b>. Kto ťukne na svoje meno <b>najrýchlejšie</b>, vyberá odpoveď. Správna odpoveď mu sumu pripíše. Zlá mu ju odpíše a ostatní dostanú znova 5 sekúnd. Ak nikto neodpovie, ukáže sa správna odpoveď a nikto nič nezíska.','Skryté políčka <b>Trúfaš si?</b> (1 v prvom, 2 v druhom kole): odpovedá len hráč na ťahu a sám určí, koľko eur stavia.','Vo <b>finále</b> si každý tajne vsadí časť svojich peňazí a odpoveď si napíše na papier.']},
-cs:{readNow:'Možnosti se ukážou hned po přečtení otázky.',tRead:'Čtení',showOpts:'Ukázat možnosti',whoFirst:'Kdo chce odpovědět? Ťukněte na své jméno, první odpovídá.',pickNow:'vyber odpověď!',pickSolo:'Vyber správnou odpověď.',sub:'vědomostní hra by Tvorio',howMany:'Kolik vás hraje?',start:'Začít hru',onlineB:'📱 Hrát online · každý na svém mobilu',resume:'Pokračovat v rozehrané hře',rulesB:'Jak se hraje',menu:'Menu',player:'Hráč',
- soloM:'Hraješ sám: vyber otázku, po přečtení se ukážou 4 možnosti a máš 5 sekund. Překonej svůj rekord.',partyM:'Hrají 2 až 5 hráči. Po přečtení otázky se ukážou 4 možnosti a běží 5 sekund. Kdo ťukne na své jméno první, vybírá odpověď. Správně přidá peníze, špatně je ubere a odpovídat můžou ostatní.',
- round:'Kolo',pick:'Vyber si otázku',picks:'Vybírá',left:'zbývá',pts:'€',dd:'TROUFNEŠ SI?',answers:'Odpovídá',choose:'Vyber správnou odpověď.',late:'Nikdo nevěděl. Nikdo nic nezískal.',tBuzz:'Zmáčkni, když víš',sayNow:'Řekni odpověď nahlas!',sayNow2:'řekni odpověď nahlas!',judgeSolo:'Odpověděl jsi správně?',noAns:'Nestihl odpovědět (0 €)',slow:'nestihl odpovědět. Bez peněz.',tAns:'Na odpověď',readSolo:'Přečti si otázku a zmáčkni, když víš.',iKnow:'Vím!',again2:'Špatně! Odpovídat může další hráč.',peek:'Podrž a podívej se na správnou odpověď',sayAgain:'Přečíst znovu',hFor:'za',eur:'eur',hGo:'Čas běží!',hOk:'Správně! {n} získává {p} eur.',hBad:'Špatně. {n} ztrácí {p} eur.',hNext:'Odpovídat může další hráč.',hShare:'Ostatní hráči získávají po {p} eur.',shareT:'Ostatní hráči +{p} € každý',hAns:'Správná odpověď je',hTime:'Čas vypršel.',hNone:'Nikdo nevěděl.',hPick:'Vybírá',hFin:'Finále.',vm0:'Vypnutý',vm1:'Čte otázky',vm2:'Moderuje hru',voiceL:'Hlas',vselL:'Který hlas',noVoice:'Žádný český hlas',voiceTest:'Ahoj, takhle zní tento hlas.',ttsL:'Čtení otázek nahlas',on:'zapnuto',off:'vypnuto',readTts:'Hra čte otázku. Až dočte, spustí se 5 sekund na odpověď.',readFirst:'Přečti otázku nahlas a zmáčkni Spustit. Pak běží 5 sekund na odpověď.',startT:'Spustit',tRead:'Čtení',thinkSolo:'Řekni odpověď nahlas a pak si ji ověř.',passTo:'Podej zařízení hráči:',imReady:'Jsem připraven',pickSecret:'tajně vyber odpověď.',sayAloud:'Odpověz nahlas a pak odkryj odpověď.',show:'Ukázat odpověď',who:'Kdo odpověděl první? Ťukněte na jeho jméno.',timeUp:'Čas vypršel!',ddWho:'Odpovídá jen hráč na tahu.',none:'Nikdo neví, ukázat odpověď',idk:'Nevím',idkT:'Nevěděl jsi. Nic neztrácíš.',
- answered:'Odpověděl(a)',wasOk:'Byla odpověď správná?',ok:'Správně',bad:'Špatně',back:'Zpět na tabuli',bet:'kolik eur sázíš?',onlyYou:'Odpovídat budeš jen ty.',max:'Nejvíc',betGo:'Vsadit a ukázat otázku',
- r2:'2. kolo',r2t:'Částky rostou: 50 až 250 € za otázku.',cont:'Pokračovat',fin:'Finálová otázka',finBet:'kolik ze svých peněz sázíš?',noLook:'Ostatní se nedívají.',confirm:'Potvrdit sázku',
- finSay:'Každý si odpověď napíše na papír nebo řekne nahlas.',finSolo:'Odpověz nahlas.',whoOk:'Kdo odpověděl správně?',stake:'sázka',results:'Vyhlásit výsledky',
- wins:'vyhrává!',tie:'Remíza!',points:'€',record:'Nový rekord!',yourRec:'Tvůj rekord:',tabB:'Tabulka hráčů',tName:'Hráč',tBest:'Nejlepší',tWins:'Výhry',tTotal:'Celkem',tGames:'Hry',tEmpty:'Zatím tu nikdo není. Zahrajte si první hru.',tInfo:'Zapisuje se po každé dohrané hře na tomto zařízení. Hráči se spojují podle jména.',tClr:'Smazat tabulku',tClr2:'Opravdu smazat? Ťukni znovu',again:'Hrát znovu se stejnými hráči',change:'Změnit hráče',newG:'Nová hra',skipR:'Přeskočit na další kolo',close:'Zavřít',
- rulesT:'Jak se hraje',rules:['Hrají se 2 kola a finále. Každé kolo má tabuli se 6 kategoriemi z celého světa a v každé 5 otázek.','1. kolo: 20, 40, 60, 80 a 100 €. 2. kolo: 50, 100, 150, 200 a 250 €. Čím vyšší částka, tím těžší otázka. Hraje se o herní peníze, ne skutečné.','Hráč na tahu vybere téma a částku. Ukáže se otázka.','Hra nejdřív přečte otázku. Pak se ukážou 4 možnosti a běží <b>5 sekund</b>. Kdo ťukne na své jméno <b>nejrychleji</b>, vybírá odpověď. Správná odpověď mu částku připíše. Špatná mu ji odepíše a ostatní dostanou znovu 5 sekund. Pokud nikdo neodpoví, ukáže se správná odpověď a nikdo nic nezíská.','Skrytá políčka <b>Troufneš si?</b> (1 v prvním, 2 ve druhém kole): odpovídá jen hráč na tahu a sám určí, kolik eur sází.','Ve <b>finále</b> si každý tajně vsadí část svých peněz a odpověď si napíše na papír.']},
-en:{readNow:'The options appear as soon as the question is read.',tRead:'Reading',showOpts:'Show options',whoFirst:'Who wants to answer? Tap your name, the first one answers.',pickNow:'pick an answer!',pickSolo:'Pick the right answer.',sub:'trivia game by Tvorio',howMany:'How many players?',start:'Start game',onlineB:'📱 Play online · everyone on their own phone',resume:'Continue saved game',rulesB:'How to play',menu:'Menu',player:'Player',
- soloM:'Solo: pick a question, after reading 4 options appear and you have 5 seconds. Beat your record.',partyM:'2 to 5 players. After the question is read, 4 options appear and 5 seconds run. Whoever taps their name first picks the answer. Right adds money, wrong takes it away and the others can answer.',
- round:'Round',pick:'Pick a question',picks:'Picking:',left:'left',pts:'€',dd:'DARE YOU?',answers:'Answering:',choose:'Pick the correct answer.',late:'Nobody knew. Nobody wins anything.',tBuzz:'Buzz when you know',sayNow:'Say your answer out loud!',sayNow2:'say your answer out loud!',judgeSolo:'Did you get it right?',noAns:'Didn\'t answer in time (0 pts)',slow:'didn\'t answer in time. No money.',tAns:'To answer',readSolo:'Read the question and buzz when you know.',iKnow:'I know!',again2:'Wrong! The next player may answer.',peek:'Hold to see the correct answer',sayAgain:'Read again',hFor:'for',eur:'euros',hGo:'Time starts now!',hOk:'Correct! {n} wins {p} euros.',hBad:'Wrong. {n} loses {p} euros.',hNext:'The next player may answer.',hShare:'The other players get {p} euros each.',shareT:'Other players +€{p} each',hAns:'The correct answer is',hTime:'Time is up.',hNone:'Nobody knew.',hPick:'Picking now:',hFin:'Final.',vm0:'Off',vm1:'Reads questions',vm2:'Hosts the game',voiceL:'Voice',vselL:'Which voice',noVoice:'No English voice',voiceTest:'Hi, this is how this voice sounds.',ttsL:'Read questions aloud',on:'on',off:'off',readTts:'The game is reading the question. Then 5 seconds start.',readFirst:'Read the question out loud and press Start. Then 5 seconds run to answer.',startT:'Start',tRead:'Reading',thinkSolo:'Say your answer out loud, then check it.',passTo:'Pass the device to:',imReady:'I\'m ready',pickSecret:'secretly pick your answer.',sayAloud:'Answer out loud, then reveal the answer.',show:'Reveal answer',who:'Who answered first? Tap their name.',timeUp:'Time\'s up!',ddWho:'Only the player in turn answers.',none:'Nobody knows, reveal answer',idk:'I don\'t know',idkT:'You didn\'t know. You lose nothing.',
- answered:'Answered by',wasOk:'Was the answer correct?',ok:'Correct',bad:'Wrong',back:'Back to the board',bet:'how many euros do you bet?',onlyYou:'Only you will answer.',max:'Max',betGo:'Bet and show question',
- r2:'Round 2',r2t:'Amounts go up: €50 to €250 per question.',cont:'Continue',fin:'Final question',finBet:'how much of your money do you bet?',noLook:'Everyone else look away.',confirm:'Confirm bet',
- finSay:'Everyone writes their answer down or says it out loud.',finSolo:'Answer out loud.',whoOk:'Who got it right?',stake:'bet',results:'Show results',
- wins:'wins!',tie:'It\'s a tie!',points:'€',record:'New record!',yourRec:'Your record:',tabB:'Player table',tName:'Player',tBest:'Best',tWins:'Wins',tTotal:'Total',tGames:'Games',tEmpty:'No one here yet. Play your first game.',tInfo:'Saved after every finished game on this device. Players are matched by name.',tClr:'Clear table',tClr2:'Really clear? Tap again',again:'Play again, same players',change:'Change players',newG:'New game',skipR:'Skip to next round',close:'Close',
- rulesT:'How to play',rules:['2 rounds and a final. Each round has a board of 6 world categories with 5 questions each.','Round 1: €20, 40, 60, 80 and 100. Round 2: €50, 100, 150, 200 and 250. Higher amount, harder question. It is play money, not real.','The player in turn picks a category and amount. The question appears.','The game reads the question first. Then 4 options appear and <b>5 seconds</b> run. Whoever taps their name <b>fastest</b> picks the answer. A correct answer adds the amount. A wrong one subtracts it and the others get another 5 seconds. If nobody answers, the right answer is shown and nobody wins anything.','Hidden <b>Dare you?</b> tiles (1 in round 1, 2 in round 2): only the player in turn answers and chooses the bet.','In the <b>final</b>, everyone secretly bets part of their money and writes the answer on paper.']}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let pref={n:2,names:[],lang:'',tts:1};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY+'p'))||{})}catch(e){}
-if(pref.tts===true)pref.tts=1;if(pref.tts===false)pref.tts=0; // 0 vypnutý, 1 číta otázky, 2 moderuje hru
-if(!pref.lang){const n=(navigator.language||'').toLowerCase();pref.lang=n.startsWith('cs')?'cs':n.startsWith('sk')||!n?'sk':'en'}
-let G=null;try{G=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G));localStorage.setItem(KEY+'p',JSON.stringify(pref))}catch(e){}};
-const L=()=>T[pref.lang],li=()=>LI[pref.lang];
-const tx=s=>{const p=String(s).split('|');return p.length===3?p[li()]:s};
-const solo=()=>G.pl.length===1;
-const V=()=>VALS[G.round];
-function show(id){for(const s of['sStart','sBoard','sQ','sEnd'])$(s).hidden=s!==id;window.scrollTo(0,0)}
-function i18n(){document.documentElement.lang=pref.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L()[e.dataset.t]);
- $('langs').innerHTML=[['sk','Slovenčina'],['cs','Čeština'],['en','English']].map(([k,n])=>`<button type="button" data-l="${k}" class="${pref.lang===k?'on':''}">${n}</button>`).join('')}
-$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keepNames();pref.lang=b.dataset.l;save();startScr()});
+const COL=['#f0a46c','#7fb7d9','#7ccfa0','#e59aa8','#81d8d0','#c9a0e8','#e8b4a0','#9fd8d8'];
+const VALS=[[20,40,60,80,100],[50,100,150,200,250]],QT=5,MAXP=8,PFX='kvizzo-tvorio-';
+const LI={sk:0,cs:1,en:2};
+let pref={};try{pref=JSON.parse(localStorage.getItem('trivio1p'))||{}}catch(e){}
+let lang=LI[pref.lang]!==undefined?pref.lang:((navigator.language||'').startsWith('cs')?'cs':(navigator.language||'').startsWith('en')?'en':'sk');
+const li=()=>LI[lang],tx=s=>{const p=String(s).split('|');return p.length===3?p[li()]:s};
+const T={
+sk:{hOk:'Správne! {n} získava {p} eur.',hBad:'Zle. {n} stráca {p} eur.',hNone:'Nikto nevedel.',hAns:'Správna odpoveď je',finTap:'Vyber odpoveď. Správne = vyhráš stávku, zle = prídeš o ňu.',fin:'Finálna otázka',finBet:'Koľko zo svojich peňazí staviaš? Ostatní tvoju stávku nevidia.',finNo:'Nemáš kladné skóre, staviaš 0 €. Odpovedať môžeš aj tak.',finWait:'Stávka prijatá: {n} €. Čakáme na ostatných…',finOthers:'Hráči tajne stavujú zo svojich peňazí.',finConf:'Potvrdiť stávku',finRes:'Výsledky finále',finBetL:'stávka',finNoA:'bez odpovede',finStart:'Koniec 2. kola. Ide sa na finálnu otázku!',watchT:'Odpovedajú hráči na svojich mobiloch.',hostPlayL:'Aj ja hrám na tomto zariadení',tvB:'📺 Hra na TV alebo veľkej obrazovke',copyL:'Kopírovať odkaz',shareL:'Poslať odkaz',copied:'Odkaz skopírovaný',shareTxt:'Poď si zahrať Quizzy! Klikni a pripoj sa do hry:',solo:'Hrať sám',tabB:'Tabuľka hráčov',tName:'Hráč',tWins:'Výhry',tTotal:'Spolu',tBest:'Najlepšie',tGames:'Hry',tEmpty:'Zatiaľ žiadne odohraté hry.',tInfo:'Výsledky všetkých online hier, ktoré ste hrali na tomto zariadení.',tClr:'Vymazať tabuľku',tClr2:'Naozaj vymazať? Ťukni znova.',close:'Zavrieť',dd:'BONUSOVÁ OTÁZKA',betMe:'Trúfaš si? Koľko bodov staviaš? Odpovedáš iba ty.',betOther:'{n} práve stavia body na bonusovú otázku…',betGo:'Potvrdiť stávku',onlyWho:'Bonusová otázka: odpovedá iba {n}.',onlyYou:'Bonusová otázka: odpovedáš iba ty.',stake:'stávka',readT:'Čítajte',readQ:'Možnosti sa ukážu hneď po prečítaní otázky.',tapFast:'Kto prvý ťukne na odpoveď, odpovedá. Správne = body, zle = mínus body.',others:'Odpovedať môžu ostatní.',youOut:'Odpovedal si zle. Teraz odpovedajú ostatní.',sent2:'Odoslané…',sub:'Online · každý na svojom mobile',lead:'Hraj sám alebo s partiou, keď každý hrá na svojom telefóne. Jeden vytvorí hru, ostatní sa pripoja QR kódom.',yourName:'Tvoje meno',create:'Vytvoriť hru',or:'alebo',codeL:'Kód hry',join:'Pripojiť sa',oneDev:'← Hra na jednom zariadení',
+ noName:'Napíš svoje meno.',noCode:'Napíš 4-miestny kód hry.',connecting:'Pripájam…',creating:'Vytváram hru…',notFound:'Hru s týmto kódom som nenašiel. Skontroluj kód.',netErr:'Nepodarilo sa pripojiť. Skontroluj internet a skús znova.',full:'Hra je plná.',
+ codeT:'Kód hry',scan:'Ostatní naskenujú QR kód alebo im pošli odkaz. Kód môžu zadať aj ručne.',players:'Hráči',startG:'Začať hru',need2:'Na začatie treba aspoň 2 hráčov.',waitHost:'Čakáme, kým hostiteľ spustí hru.',youIn:'Si v hre',host:'hostiteľ',
+ round:'Kolo',code:'Kód',youPick:'Vyberáš ty, ťukni na otázku.',picks:'Vyberá',left:'ostáva',pts:'€',
+ sent:'Odpoveď odoslaná. Čakáme na ostatných',timeUp:'Čas vypršal.',fastest:'najrýchlejší',slower:'správne, ale pomalšie',wrong:'zle',noAns:'neodpovedal',nobody:'Nikto neodpovedal správne.',wonQ:'berie',nextSoon:'Pokračujeme o chvíľu…',
+ wins:'vyhráva!',tie:'Remíza!',again:'Hrať znova',newRoom:'Nová hra',waitAgain:'Čakáme, či hostiteľ spustí ďalšiu hru.',
+ lost:'Spojenie sa prerušilo, pripájam znova…',hostGone:'Hostiteľ ukončil hru.',home:'Späť',leave:'Naozaj odísť? Hra sa ukončí pre všetkých.',r2:'2. kolo: body rastú!'},
+cs:{hOk:'Správně! {n} získává {p} eur.',hBad:'Špatně. {n} ztrácí {p} eur.',hNone:'Nikdo nevěděl.',hAns:'Správná odpověď je',finTap:'Vyber odpověď. Správně = vyhraješ sázku, špatně = přijdeš o ni.',fin:'Finálová otázka',finBet:'Kolik ze svých peněz sázíš? Ostatní tvou sázku nevidí.',finNo:'Nemáš kladné skóre, sázíš 0 €. Odpovídat můžeš i tak.',finWait:'Sázka přijata: {n} €. Čekáme na ostatní…',finOthers:'Hráči tajně sázejí ze svých peněz.',finConf:'Potvrdit sázku',finRes:'Výsledky finále',finBetL:'sázka',finNoA:'bez odpovědi',finStart:'Konec 2. kola. Jde se na finálovou otázku!',watchT:'Odpovídají hráči na svých mobilech.',hostPlayL:'I já hraju na tomto zařízení',tvB:'📺 Hra na TV nebo velké obrazovce',copyL:'Kopírovat odkaz',shareL:'Poslat odkaz',copied:'Odkaz zkopírován',shareTxt:'Pojď si zahrát Quizzy! Klikni a připoj se do hry:',solo:'Hrát sám',tabB:'Tabulka hráčů',tName:'Hráč',tWins:'Výhry',tTotal:'Celkem',tBest:'Nejlepší',tGames:'Hry',tEmpty:'Zatím žádné odehrané hry.',tInfo:'Výsledky všech online her, které jste hráli na tomto zařízení.',tClr:'Smazat tabulku',tClr2:'Opravdu smazat? Ťukni znovu.',close:'Zavřít',dd:'BONUSOVÁ OTÁZKA',betMe:'Troufneš si? Kolik bodů sázíš? Odpovídáš jen ty.',betOther:'{n} právě sází body na bonusovou otázku…',betGo:'Potvrdit sázku',onlyWho:'Bonusová otázka: odpovídá jen {n}.',onlyYou:'Bonusová otázka: odpovídáš jen ty.',stake:'sázka',readT:'Čtěte',readQ:'Možnosti se ukážou hned po přečtení otázky.',tapFast:'Kdo první ťukne na odpověď, odpovídá. Správně = body, špatně = minus body.',others:'Odpovídat mohou ostatní.',youOut:'Odpověděl jsi špatně. Teď odpovídají ostatní.',sent2:'Odesláno…',sub:'Online · každý na svém mobilu',lead:'Hraj sám nebo s partou, když každý hraje na svém telefonu. Jeden vytvoří hru, ostatní se připojí QR kódem.',yourName:'Tvoje jméno',create:'Vytvořit hru',or:'nebo',codeL:'Kód hry',join:'Připojit se',oneDev:'← Hra na jednom zařízení',
+ noName:'Napiš své jméno.',noCode:'Napiš 4místný kód hry.',connecting:'Připojuji…',creating:'Vytvářím hru…',notFound:'Hru s tímto kódem jsem nenašel. Zkontroluj kód.',netErr:'Nepodařilo se připojit. Zkontroluj internet a zkus znovu.',full:'Hra je plná.',
+ codeT:'Kód hry',scan:'Ostatní naskenují QR kód nebo jim pošli odkaz. Kód mohou zadat i ručně.',players:'Hráči',startG:'Začít hru',need2:'Ke spuštění jsou potřeba aspoň 2 hráči.',waitHost:'Čekáme, až hostitel spustí hru.',youIn:'Jsi ve hře',host:'hostitel',
+ round:'Kolo',code:'Kód',youPick:'Vybíráš ty, ťukni na otázku.',picks:'Vybírá',left:'zbývá',pts:'€',
+ sent:'Odpověď odeslána. Čekáme na ostatní',timeUp:'Čas vypršel.',fastest:'nejrychlejší',slower:'správně, ale pomaleji',wrong:'špatně',noAns:'neodpověděl',nobody:'Nikdo neodpověděl správně.',wonQ:'bere',nextSoon:'Pokračujeme za chvíli…',
+ wins:'vyhrává!',tie:'Remíza!',again:'Hrát znovu',newRoom:'Nová hra',waitAgain:'Čekáme, jestli hostitel spustí další hru.',
+ lost:'Spojení se přerušilo, připojuji znovu…',hostGone:'Hostitel ukončil hru.',home:'Zpět',leave:'Opravdu odejít? Hra skončí pro všechny.',r2:'2. kolo: body rostou!'},
+en:{hOk:'Correct! {n} wins {p} euros.',hBad:'Wrong. {n} loses {p} euros.',hNone:'Nobody knew.',hAns:'The correct answer is',finTap:'Pick an answer. Right = you win your bet, wrong = you lose it.',fin:'Final question',finBet:'How much of your money do you bet? Nobody else sees your bet.',finNo:'Your score is not positive, so you bet €0. You can still answer.',finWait:'Bet accepted: €{n}. Waiting for the others…',finOthers:'Players are secretly placing bets from their money.',finConf:'Confirm bet',finRes:'Final results',finBetL:'bet',finNoA:'no answer',finStart:'Round 2 is over. Time for the final question!',watchT:'Players answer on their phones.',hostPlayL:'I also play on this device',tvB:'📺 Play on a TV or big screen',copyL:'Copy link',shareL:'Send link',copied:'Link copied',shareTxt:'Come play Quizzy! Tap to join the game:',solo:'Play solo',tabB:'Player table',tName:'Player',tWins:'Wins',tTotal:'Total',tBest:'Best',tGames:'Games',tEmpty:'No games played yet.',tInfo:'Results of all online games played on this device.',tClr:'Clear table',tClr2:'Really clear? Tap again.',close:'Close',dd:'BONUS QUESTION',betMe:'Dare you? How many points do you bet? Only you answer.',betOther:'{n} is placing a bet on the bonus question…',betGo:'Confirm bet',onlyWho:'Bonus question: only {n} answers.',onlyYou:'Bonus question: only you answer.',stake:'bet',readT:'Read',readQ:'The options appear as soon as the question is read.',tapFast:'First to tap an answer answers. Right = points, wrong = minus points.',others:'The others can answer now.',youOut:'You answered wrong. The others answer now.',sent2:'Sent…',sub:'Online · everyone on their own phone',lead:'Play solo or with friends, each on their own phone. One creates the game, the others join with the QR code.',yourName:'Your name',create:'Create game',or:'or',codeL:'Game code',join:'Join',oneDev:'← Play on one device',
+ noName:'Type your name.',noCode:'Type the 4-digit game code.',connecting:'Connecting…',creating:'Creating game…',notFound:'No game with this code. Check the code.',netErr:'Could not connect. Check your internet and try again.',full:'The game is full.',
+ codeT:'Game code',scan:'Others scan the QR code or you send them the link. They can also type the code.',players:'Players',startG:'Start game',need2:'You need at least 2 players to start.',waitHost:'Waiting for the host to start.',youIn:'You are in game',host:'host',
+ round:'Round',code:'Code',youPick:'Your pick, tap a question.',picks:'Picking:',left:'left',pts:'€',
+ sent:'Answer sent. Waiting for the others',timeUp:'Time is up.',fastest:'fastest',slower:'correct but slower',wrong:'wrong',noAns:'no answer',nobody:'Nobody got it right.',wonQ:'takes',nextSoon:'Next question in a moment…',
+ wins:'wins!',tie:'It\'s a tie!',again:'Play again',newRoom:'New game',waitAgain:'Waiting for the host to start another game.',
+ lost:'Connection lost, reconnecting…',hostGone:'The host ended the game.',home:'Back',leave:'Leave? The game ends for everyone.',r2:'Round 2: more points!'}};
+const L=()=>T[lang];
+const myId=localStorage.getItem('kvizzoOid')||(()=>{const x=Math.random().toString(36).slice(2,10);localStorage.setItem('kvizzoOid',x);return x})();
+const qs=new URLSearchParams(location.search),REV=qs.get('mq')?900:6000;
 
-/* ÚVOD */
-function startScr(){
- i18n();const l=L();
- if(pref.n>5)pref.n=5;if(pref.n<1)pref.n=1;$('cnt').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${pref.n===n?'on':''}">${n}</button>`).join('');
- $('mode').textContent=pref.n===1?l.soloM:l.partyM;
- $('names').innerHTML=[...Array(pref.n)].map((_,i)=>`<div class="nm"><span class="dot" style="background:${COL[i]}"></span><input id="pn${i}" maxlength="14" placeholder="${l.player} ${i+1}" aria-label="${l.player} ${i+1}"></div>`).join('');
- [...Array(pref.n)].forEach((_,i)=>$('pn'+i).value=pref.names[i]||'');
- $('vmWrap').innerHTML=TTS?`<span class="small">🔊 ${l.voiceL}</span>${vmHtml('sVm')}`:'';vmBind('sVm');
- $('bResume').hidden=!(G&&!G.over);show('sStart');
+/* zvuky */
+let AC=null;const beep=(f,d,t='sine',v=.08)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+
+/* otázky: 5 tém na kolo, z každej úrovne jedna otázka, vždy 4 možnosti */
+const GRP={Sport:'s','Football clubs':'s',Footballers:'s','Ice hockey':'s',Olympics:'s',Movies:'f',Actors:'f','Movie characters':'f',Music:'m','Singers and bands':'m'},grp=k=>GRP[k.n[2]]||'';
+const sk=a=>String(a).split('|')[0],isNum=a=>/^[\d\s.,–-]+(%|\s*\w{0,6})?$/.test(sk(a).trim()),wc=a=>sk(a).trim().split(/\s+/).length;
+function makeQ(k,lv,sn){
+ const fresh=k.q[lv].filter(x=>!sn.q.includes(qid(k,x))),it=shuf(fresh.length?fresh:k.q[lv])[0],ok=it[1][0];sn.q.push(qid(k,it));let wr=it[1].slice(1);
+ if(wr.length<3){ // zlé možnosti z odpovedí podobného typu (číslo k číslu, meno k menu)
+  const g=grp(k),src=[k,...KAT.filter(x=>x!==k&&g&&grp(x)===g)],seen=new Set([sk(ok)]);
+  const pool=[];src.forEach((c,ci)=>c.q.flat().forEach(x=>{const a=x[1][0];if(!seen.has(sk(a))){seen.add(sk(a));pool.push({a,sc:(isNum(a)===isNum(ok)?0:100)+Math.abs(wc(a)-wc(ok))*4+Math.abs(sk(a).length-sk(ok).length)/3+(ci?3:0)+Math.random()*4})}}));
+  wr=wr.concat(pool.sort((x,y)=>x.sc-y.sc).map(x=>x.a)).slice(0,3)}
+ const o=shuf([ok,...wr.slice(0,3)]);return{t:it[0],o,k:o.indexOf(ok)};
 }
-$('cnt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keepNames();pref.n=+b.dataset.n;startScr()});
-function keepNames(){for(let i=0;i<pref.n;i++){const el=$('pn'+i);if(el)pref.names[i]=el.value.trim()}}
-/* aby sa otázky v ďalších hrách neopakovali: pamätáme si použité otázky a témy */
-const SEEN='trivio1seen';
-const SEENK=['trivio1seen','kvizzoOnSeen'],uq=a=>a.filter((v,i)=>a.lastIndexOf(v)===i); // jedna spoločná pamäť odohraných otázok pre hru na jednom zariadení aj online
+const SEEN='kvizzoOnSeen';const SEENK=['trivio1seen','kvizzoOnSeen'],uq=a=>a.filter((v,i)=>a.lastIndexOf(v)===i); // jedna spoločná pamäť odohraných otázok pre hru na jednom zariadení aj online
 function seenGet(){const o={q:[],c:[]};SEENK.forEach(k=>{try{const x=JSON.parse(localStorage.getItem(k));if(x){o.q.push(...(x.q||[]));o.c.push(...(x.c||[]))}}catch(e){}});return{q:uq(o.q),c:uq(o.c)}}
 const seenPut=j=>SEENK.forEach(k=>{try{localStorage.setItem(k,j)}catch(e){}});
 
-function seenSet(o){o.q=uq(o.q).slice(-900);o.c=uq(o.c).slice(-60);seenPut(JSON.stringify(o));}
-const GRP={Sport:'s','Football clubs':'s',Footballers:'s','Ice hockey':'s',Olympics:'s',Movies:'f',Actors:'f','Movie characters':'f',Music:'m','Singers and bands':'m'},grp=k=>GRP[k.n[2]]||'';
-const qid=(k,x)=>k.n[2]+'|'+x[0][2];
-function makeBoard(cats,sn){return cats.map(k=>({n:k.n,q:k.q.map(lv=>{const fresh=lv.filter(x=>!sn.q.includes(qid(k,x)));const x=rnd(fresh.length?fresh:lv);sn.q.push(qid(k,x));return x})}))}
-function newGame(){
- keepNames();
- const pl=[...Array(pref.n)].map((_,i)=>({n:pref.names[i]||(L().player+' '+(i+1)),c:COL[i],s:0}));
- const sn=seenGet(),age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i}; // témy z posledných hier idú na koniec
+const qid=(k,it)=>k.n[2]+'|'+it[0][2];
+let newSeen=null;
+function makeBoards(){ // otázky a témy z posledných hier idú na koniec, aby sa neopakovali
+ const own=seenGet(),oth=Object.values((H&&H.pseen)||{}),sn={q:[].concat(...oth.map(x=>x.q),own.q),c:[].concat(...oth.map(x=>x.c),own.c)},q0=sn.q.length,age=k=>{const i=sn.c.lastIndexOf(k.n[2]);return i<0?-1:i};
  const pool=shuf(KAT).sort((a,b)=>age(a)-age(b)),rounds=[[],[]],taken=new Set();
  for(const r of rounds){const sp=pool.find(k=>grp(k)==='s'&&!taken.has(k));if(sp){r.push(sp);taken.add(sp)}} // v každom kole vždy 1 športová téma
- for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)} // v jednom kole najviac 1 športová a 1 filmová téma
- const order=[...shuf(rounds[0]),...shuf(rounds[1])];
- const boards=[makeBoard(order.slice(0,6),sn),makeBoard(order.slice(6,12),sn)];
- order.forEach(k=>sn.c.push(k.n[2]));
- const finF=FINALE.filter(f=>!sn.q.includes('F|'+f[1][2])),fin=rnd(finF.length?finF:FINALE);sn.q.push('F|'+fin[1][2]);seenSet(sn);
- const ci=pl.length>1?pl.findIndex(p=>QChamp.is(p.n)):-1; // šampión začína
- G={pl,boards,round:0,used:[],dd:ddCells(0),turn:ci>=0?ci:Math.floor(Math.random()*pl.length),fin,over:false,intro:true};
- save();board();
-}
-function ddCells(r){const cells=[];for(let c=0;c<6;c++)for(let k=2;k<5;k++)cells.push(c*5+k);return shuf(cells).slice(0,DDN[r])}
-$('bStart').onclick=newGame;
-$('bResume').onclick=()=>{G.final?finale():G.q?openQ(G.q.c,G.q.r,true):board()};
-$('bRules').onclick=rules;$('bTab').onclick=tabShow;$('bHelp').onclick=rules;
-function rules(){const l=L();sheet(`<h2>${l.rulesT}</h2><ul>${l.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`)}
-function sheet(h){$('sh').innerHTML=h+`<button class="btn gh" type="button" id="xC">${L().close}</button>`;$('ov').hidden=false;$('xC').onclick=()=>$('ov').hidden=true}
-$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').hidden=true});
-$('bMenu').onclick=()=>{const l=L();sheet(`<h2>${l.menu}</h2><div class="langs" id="mL" style="justify-content:flex-start;margin:0 0 14px">${[['sk','SK'],['cs','CZ'],['en','EN']].map(([k,n])=>`<button type="button" data-l="${k}" class="${pref.lang===k?'on':''}">${n}</button>`).join('')}</div><div style="display:grid;gap:10px;margin-bottom:10px"><button class="btn" type="button" id="mNew">${l.newG}</button><button class="btn gh" type="button" id="mSkip">${l.skipR}</button>${TTS?`<span class="small">🔊 ${l.voiceL}</span>${vmHtml('mVm')}<label class="small" for="mVoice">${l.vselL}</label><select id="mVoice" style="min-height:44px;border-radius:12px;background:var(--card);color:inherit;border:1.5px solid var(--line);padding:0 10px;font:inherit">${voicesFor().map(v=>`<option value="${esc(v.name)}" ${v.name===curVoice()?'selected':''}>${esc(v.name)}</option>`).join('')||`<option>${l.noVoice}</option>`}</select>`:''}</div>`);
- $('mNew').onclick=()=>{$('ov').hidden=true;startScr()};$('mSkip').onclick=()=>{$('ov').hidden=true;nextRound()};
- const mv=$('mVoice');if(mv)mv.onchange=()=>{pref.voice=mv.value;save();const o=pref.tts;pref.tts=1;say(l.voiceTest);pref.tts=o};
- vmBind('mVm');
- $('mL').onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.lang=b.dataset.l;save();$('ov').hidden=true;i18n();board()}};
-
-/* SKÓRE A TABUĽA */
-function scores(id,hl){$(id).innerHTML=G.pl.map((p,i)=>`<div class="sc${i===hl?' turn':''}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${solo()?'':QChamp.crown(p.n)}</div><div class="p${p.s<0?' neg':''}">${p.s} €</div></div>`).join('')}
-function board(){
- G.q=null;save();i18n();const l=L();scores('scores',solo()?-1:G.turn);
- const B=G.boards[G.round],left=B.length*5-G.used.length;
- $('rnd').textContent=l.round+' '+(G.round+1)+' / 2';
- $('hint').innerHTML=solo()?`${l.pick} · ${l.left} <b>${left}</b>`:`${l.picks} <b>${esc(G.pl[G.turn].n)}</b> · ${l.left} ${left}`;
- const intro=!!G.intro,SP=.7; // úvodná animácia: kategórie nabiehajú po jednej
- let h=B.map((c,i)=>`<div class="ch" style="--d:${i*SP}s">${esc(c.n[li()])}</div>`).join('');
- for(let r=0;r<5;r++)for(let c=0;c<B.length;c++){const id=c*5+r,u=G.used.includes(id);h+=`<button class="cell${u?' used':''}" type="button" data-c="${c}" data-r="${r}" style="--d:${c*SP+.25+r*.07}s" ${u?'disabled':''}>${V()[r]}<small>€</small></button>`}
- const bd=$('board');bd.style.gridTemplateColumns=`repeat(${B.length},minmax(0,1fr))`;bd.innerHTML=h;bd.classList.toggle('intro',intro);show('sBoard');
- if(intro){G.intro=false;save();B.forEach((_,i)=>setTimeout(()=>beep(520+i*90,.12),i*SP*1000+50));setTimeout(()=>bd.classList.remove('intro'),(5*SP+.25+.35+.5)*1000)}
- if(!left)setTimeout(nextRound,400);
- else if(pref.tts===2&&!solo()){const t=(intro?l.round+' '+(G.round+1)+'. ':'')+l.hPick+' '+G.pl[G.turn].n+'.';setTimeout(()=>host(t),intro?3300:350)}
-}
-$('board').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b&&!b.disabled)openQ(+b.dataset.c,+b.dataset.r)});
-function nextRound(){
- if(G.round===0){G.round=1;G.used=[];G.dd=ddCells(1);G.intro=true;save();const l=L();
-  show('sQ');scores('scores2',-1);
-  $('qv').innerHTML=`<div class="big"><div class="dd">${l.r2}</div><p class="who">${l.r2t}</p></div><div class="acts"><button class="btn" type="button" id="r2Go">${l.cont}</button></div>`;
-  host(l.r2+'. '+l.r2t);$('r2Go').onclick=()=>{hush();board()};
- }else finale();
+ for(const r of rounds)for(const k of pool){if(r.length>=6)break;if(taken.has(k))continue;const g=grp(k);if(g&&r.some(x=>grp(x)===g))continue;r.push(k);taken.add(k)}
+ const B=rounds.map(r=>shuf(r).map(k=>({n:k.n,q:[0,1,2,3,4].map(lv=>makeQ(k,lv,sn))})));
+ rounds.flat().forEach(k=>sn.c.push(k.n[2]));newSeen={q:sn.q.slice(q0),c:rounds.flat().map(k=>k.n[2])};sn.c=[...new Set(sn.c.reverse())].reverse().slice(-60);sn.q=[...new Set(sn.q.reverse())].reverse().slice(-900);try{seenPut(JSON.stringify(sn))}catch(e){}return B;
 }
 
-/* OTÁZKA */
-const AL=['A','B','C','D'];
-function openQ(c,r,resume){
- const id=c*5+r;
- if(!resume)G.q={c,r,dd:G.dd.includes(id),out:[],who:null,bet:null,shown:false,ord:shuf([0,1,2,3]),bad:[],res:null};
- if(!G.q.o){const cat=G.boards[G.round][c],it=cat.q[r],m=mkOpts(cat,it);G.q.o=m.o;G.q.k=m.k;G.q.bad=[];const ln=String(it[0][li()]).length,est=Math.min(7,Math.max(2.5,1.8+ln*.05));G.q.rd=Math.round((TTS&&pref.tts?Math.min(10,est+2.5):est)*10)/10}
- save();if(G.q.dd&&G.q.bet===null)return wagerDD();renderQ();
-}
-const sk=a=>String(a).split('|')[0],isNum=a=>/^[\d\s.,–-]+(%|\s*\w{0,6})?$/.test(sk(a).trim()),wc=a=>sk(a).trim().split(/\s+/).length;
-function mkOpts(cat,it){ // 4 možnosti ako v online verzii; chýbajúce zlé odpovede sa doplnia z odpovedí podobného typu
- const ok=it[1][0];let wr=it[1].slice(1);
- if(wr.length<3){const k=KAT.find(x=>x.n[2]===cat.n[2])||cat,g=grp(k),src=[k,...KAT.filter(x=>x!==k&&g&&grp(x)===g)],seen=new Set([sk(ok)]),pool=[];
-  src.forEach((c,ci)=>c.q.flat().forEach(x=>{const a=x[1][0];if(!seen.has(sk(a))){seen.add(sk(a));pool.push({a,sc:(isNum(a)===isNum(ok)?0:100)+Math.abs(wc(a)-wc(ok))*4+Math.abs(sk(a).length-sk(ok).length)/3+(ci?3:0)+Math.random()*4})}}));
-  wr=wr.concat(pool.sort((x,y)=>x.sc-y.sc).map(x=>x.a)).slice(0,3)}
- const o=shuf([ok,...wr.slice(0,3)]);return{o,k:o.indexOf(ok)}}
-function opts2(q,enabled,showOk){return `<div class="opts">${q.o.map((a,j)=>`<button class="op${showOk&&j===q.k?' g':''}${q.bad.includes(j)?' r':''}" type="button" data-j="${j}" ${enabled&&!q.bad.includes(j)?'':'disabled'}><b>${AL[j]}</b><span>${esc(tx(a))}</span></button>`).join('')}</div>`}
-function opts(ans,ord,enabled,bad,showOk){
- return `<div class="opts">${ord.map((k,j)=>`<button class="op${showOk&&k===0?' g':''}${bad.includes(k)?' r':''}" type="button" data-k="${k}" ${enabled&&!bad.includes(k)?'':'disabled'}><b>${AL[j]}</b><span>${esc(tx(ans[k]))}</span></button>`).join('')}</div>`;
-}
-const BUZZ=5,ANS=5;let tmr=null,lastS=-1,AC=null;
-function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const canBuzz=()=>{const q=G.q;if(solo())return[0];if(q.dd)return[G.turn];return G.pl.map((_,i)=>i).filter(i=>!q.out.includes(i))};
-const READ=5;const durOf=ph=>ph==='ans'?ANS:ph==='read'?((G.q&&G.q.rd)||READ):BUZZ; // možnosti hneď po prečítaní otázky, potom 5 s na odpoveď
-function phase(ph){const q=G.q;q.phase=ph;q.end=Date.now()+durOf(ph)*1000;lastS=-1}
-function tick(){
- const q=G.q;if(!q||q.shown||!q.end||q.phase==='judge'){clearInterval(tmr);return}
- const tot=durOf(q.phase),left=Math.max(0,(q.end-Date.now())/1000),el=$('tN'),bar=$('tB');
- if(el){el.textContent=Math.ceil(left);el.parentNode.classList.toggle('low',left<=3)}
- if(bar)bar.style.transform=`scaleX(${left/tot})`;
- if(q.phase==='read'){if(left<=0){clearInterval(tmr);phase('buzz');beep(1000,.15);save();renderQ()}return} // čas na prečítanie skončil: štartuje 5 s
- const sec=Math.ceil(left);if(sec!==lastS&&sec>0){lastS=sec;if(sec<=3||q.phase==='ans')beep(sec<=3?880:660,.07)}
- if(left<=0){clearInterval(tmr);beep(220,.45);
-  if(q.phase==='ans')return pickOpt(-1); // hráč nestihol vybrať: ráta sa ako zlá odpoveď
-  timeOut()}
-}
-function timeOut(){const q=G.q,l=L(),pts=q.dd?q.bet:V()[q.r],ans=tx(G.q.o[q.k]);
- if(q.dd){const w=G.turn;G.pl[w].s-=pts;q.who=w;q.res='slow'}else{q.who=solo()?0:null;q.res='late'}
- q.shown=true;hres(l.hTime+' '+l.hAns+' '+ans+'.');save();renderQ()}
-function pickOpt(j){const q=G.q,l=L(),pts=q.dd?q.bet:V()[q.r];if(q.shown)return;clearInterval(tmr);
- const w=q.who!==null?q.who:(solo()?0:G.turn);q.who=w;const nm=G.pl[w].n,ans=tx(q.o[q.k]);
- if(j===q.k){G.pl[w].s+=pts;G.turn=w;q.res='ok';q.shown=true;hres(fm(l.hOk,{n:nm,p:pts}));buzzFx(true);beep(1200,.12)}
- else{G.pl[w].s-=pts;q.out.push(w);if(j>=0)q.bad.push(j);buzzFx(false);beep(220,.3);
-  if(!solo()&&!q.dd&&canBuzz().length){q.who=null;phase('buzz');hres(fm(l.hBad,{n:nm,p:pts}))} // zlá odpoveď: odpovedať môžu ostatní, znova 5 s
-  else{q.res='bad';q.shown=true;hres(fm(l.hBad,{n:nm,p:pts})+' '+l.hAns+' '+ans+'.')}}
- save();renderQ()}
-function renderQ(){
- const q=G.q,l=L(),cat=G.boards[G.round][q.c],item=cat.q[q.r],pts=q.dd?q.bet:V()[q.r],ans=esc(tx(item[1][0]));const tim=()=>`<div class="timer${q.phase==='ans'?' ans':q.phase==='read'?' rd':''}"><span id="tN">${durOf(q.phase)}</span><div class="tb"><div id="tB"></div></div><em>${q.phase==='read'?l.tRead:l.tAns}</em></div>`;
- if(!q.o){const m=mkOpts(cat,item);q.o=m.o;q.k=m.k;q.bad=[];const ln=String(item[0][li()]).length,est=Math.min(7,Math.max(2.5,1.8+ln*.05));q.rd=Math.round((TTS&&pref.tts?Math.min(10,est+2.5):est)*10)/10}
- if(!q.shown&&(!q.phase||!['read','buzz','ans'].includes(q.phase))){phase('read');save()} // najprv sa prečíta otázka, potom 4 možnosti a 5 s
- scores('scores2',q.who!==null?q.who:(q.dd?G.turn:-1));
- let h=`<div class="qcat">${esc(cat.n[li()])}</div><div class="qval">${q.dd?l.dd+' · '+q.bet:V()[q.r]} ${l.pts}</div><p class="qtext">${esc(item[0][li()])}</p>`;
- if(!q.shown&&['buzz','ans'].includes(q.phase))h=tim()+h; // pri čítaní bez odpočtu
- const goT=()=>{if(G.q===q&&q.phase==='read'){hush();host(l.hGo);phase('buzz');beep(660,.1);save();renderQ()}}; // spustí 5 s
- const qTxt=item[0][li()];
- if(!q.shown&&!q.spoken){q.spoken=true;save();if(TTS&&pref.tts){const full=(pref.tts===2?(q.dd?l.dd+' ':'')+cat.n[li()]+', '+l.hFor+' '+pts+' '+l.eur+'. ':'')+qTxt;setTimeout(()=>say(full,goT),250)}} // keď hlas dočíta, sám spustí čas (poistka podľa dĺžky)
- if(q.shown){
-  clearInterval(tmr);
-  const nm=q.who!==null&&!solo()?esc(G.pl[q.who].n)+' ':'';
-  const msg=q.res==='late'?`<p class="fb r">${solo()?l.idkT:l.late}</p>`:q.res==='ok'?`<p class="fb g">✓ ${l.ok}! ${nm}+${pts} €</p>`:q.res==='bad'?`<p class="fb r">✗ ${l.bad} ${q.out.length>1?'':nm}−${pts} €</p>`:q.res==='slow'?`<p class="fb r">⏱ ${nm}${l.slow}</p>`:'';
-  h+=opts2(q,false,true)+msg+`<div class="acts"><button class="btn" type="button" id="aBack">${l.back}</button></div>`;
- }else if(q.phase==='judge'){
-  clearInterval(tmr);
-  const hide=false; // po odpovedi sa otázka končí, odpoveď môže byť vidieť
-  h+=(hide?`<button class="peek" type="button" id="pk"><span>👁 ${l.peek}</span><b>${ans}</b></button>`:`<div class="ans">${ans}</div>`)+`<p class="who">${solo()?l.judgeSolo:`${l.answered} <b style="color:${G.pl[q.who].c}">${esc(G.pl[q.who].n)}</b>. ${l.wasOk}`}</p><div class="acts"><div class="row"><button class="btn ok" type="button" id="jY">${l.ok} +${pts} €</button><button class="btn bad" type="button" id="jN">${l.bad} −${pts} €</button></div></div>`;
- }else if(q.phase==='read'){
-  h+=`<p class="who">${l.readNow}</p><div class="acts">${TTS?`<button class="btn gh" type="button" id="aSay">🔊 ${l.sayAgain}</button>`:''}</div>`;
- }else{
-  const direct=solo()||q.dd||q.phase==='ans',w=q.phase==='ans'?q.who:(q.dd?G.turn:0),cb=canBuzz();
-  const last=q.out.length&&!q.dd?`<p class="fb r">✗ ${esc(G.pl[q.out[q.out.length-1]].n)} −${pts} € · ${l.again2}</p>`:'';
-  h+=last+opts2(q,direct,false);
-  if(direct)h+=`<p class="who">${solo()?l.pickSolo:`<b style="color:${G.pl[w].c}">${esc(G.pl[w].n)}</b>, ${l.pickNow}`}</p>${solo()?`<div class="acts"><button class="btn gh" type="button" id="aNone">🤷 ${l.idk}</button></div>`:''}`;
-  else h+=`<p class="who">${l.whoFirst}</p><div class="acts"><div class="buzz">${G.pl.map((p,i)=>`<button class="bz" type="button" data-i="${i}" style="background:${p.c}" ${cb.includes(i)?'':'disabled'}>${esc(p.n)}</button>`).join('')}</div><button class="btn gh" type="button" id="aNone">🤷 ${l.none}</button></div>`;
- }
- $('qv').innerHTML=h;show('sQ');
- const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
- on('aNone',()=>{clearInterval(tmr);q.shown=true;q.res='late';q.who=solo()?0:null;hres(l.hNone+' '+l.hAns+' '+tx(item[1][0])+'.');save();renderQ()});
- const pk=$('pk');if(pk){const sh=v=>e=>{e.preventDefault();pk.classList.toggle('on',v)};pk.onpointerdown=sh(true);pk.onpointerup=pk.onpointerleave=pk.onpointercancel=sh(false);pk.oncontextmenu=e=>e.preventDefault()}
- on('aSay',()=>{const o=pref.tts;pref.tts=1;say(qTxt);pref.tts=o});
- on('aGo',goT);
- on('aDone',()=>{clearInterval(tmr);if(solo())q.who=0;q.phase='judge';save();renderQ()});
- on('jY',()=>judge('ok'));on('jN',()=>judge('bad'));
- on('aBack',done);
- $('qv').querySelectorAll('.bz:not(:disabled)').forEach(b=>b.onclick=()=>buzz(+b.dataset.i));
- $('qv').querySelectorAll('.op:not(:disabled)').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.j));
- if(!q.shown&&['read','buzz','ans'].includes(q.phase)){clearInterval(tmr);tick();tmr=setInterval(tick,100)}
-}
-function buzz(i){const q=G.q;if(q.shown||q.phase!=='buzz'||!canBuzz().includes(i))return;clearInterval(tmr);q.who=i;phase('ans');beep(1200,.12);save();renderQ()} // najrýchlejší hráč má 5 s na výber možnosti
-function judge(r){
- const q=G.q,pts=q.dd?q.bet:V()[q.r],w=q.who;
- const l=L(),nm=G.pl[w].n,ans=tx(G.boards[G.round][q.c].q[q.r][1][0]);
- if(r==='ok'){G.pl[w].s+=pts;G.turn=w;host(fm(l.hOk,{n:nm,p:pts}))}else if(r==='bad'){G.pl[w].s-=pts;q.out.push(w); // zlá odpoveď: suma sa rozdelí medzi ostatných hráčov
-  const oth=G.pl.map((_,i)=>i).filter(i=>i!==w);q.share=oth.length?Math.floor(pts/oth.length):0;oth.forEach(i=>G.pl[i].s+=q.share);
-  host(fm(l.hBad,{n:nm,p:pts})+(q.share?' '+fm(l.hShare,{p:q.share}):'')+' '+l.hAns+' '+ans+'.')}
- q.res=r;q.shown=true;buzzFx(r==='ok');save();renderQ();
-}
-function buzzFx(ok){if(navigator.vibrate)try{navigator.vibrate(ok?25:[40,40,40])}catch(e){}}
-/* ČÍTANIE NAHLAS: hlas prehliadača (zadarmo, bez internetu), jazyk podľa hry */
-const TTS='speechSynthesis' in window;
-let SAYID=0;
-function say(t,done){if(!TTS||!pref.tts)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const id=++SAYID;if(done)u.onend=()=>{if(id===SAYID)setTimeout(done,150)};const lg=['sk-SK','cs-CZ','en-GB'][li()]||'sk-SK';u.lang=lg;const vs=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(lg.slice(0,2).toLowerCase())),chosen=vs.find(x=>x.name===pref.voice),male=vs.find(x=>MALE.test(x.name)),v=chosen||male||vs[0];if(v)u.voice=v;u.pitch=(chosen||male)?1:.75;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-const MALE=/lukas|lukáš|filip|antonin|antonín|jakub|ryan|guy|thomas|daniel|george|arthur|oliver|brian|christopher|eric|male|muž|\bman\b/i; // mužské hlasy (Edge, Windows, Chrome, iOS); bez nich sa hlas prehĺbi
-function voicesFor(){if(!TTS)return[];const lg=['sk','cs','en'][li()];try{return speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(lg))}catch(e){return[]}}
-function curVoice(){const vs=voicesFor();const c=vs.find(x=>x.name===pref.voice)||vs.find(x=>MALE.test(x.name))||vs[0];return c?c.name:''}
-function host(t){if(pref.tts===2)say(t)} // len v režime Moderuje hru
-function hres(t){if(pref.tts)say(t)} // výsledok odpovede hlasom (aj v režime Číta otázky)
-const fm=(t,o)=>t.replace(/\{(\w)\}/g,(_,k)=>o[k]);
-function vmHtml(id){const l=L();return `<div class="vmode" id="${id}" role="group" aria-label="${l.voiceL}">${[0,1,2].map(m=>`<button type="button" data-m="${m}" class="${pref.tts===m?'on':''}">${l['vm'+m]}</button>`).join('')}</div>`}
-function vmBind(id){const g=$(id);if(!g)return;g.onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.tts=+b.dataset.m;save();hush();g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(pref.tts)say(L().voiceTest)}}
-function hush(){if(TTS)try{speechSynthesis.cancel()}catch(e){}}
-if(TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-function done(){clearInterval(tmr);hush();G.used.push(G.q.c*5+G.q.r);G.q=null;save();board()}
-function wager(max,init,onGo,pw){
- return {html:`<div class="wager"><button type="button" id="wM">−</button><input id="wV" type="${pw?'password':'number'}" inputmode="numeric" value="${init}"><button type="button" id="wP">+</button></div>`,
-  bind(){const st=V()[0];const cl=v=>Math.max(0,Math.min(max,Math.round(+v||0)));$('wM').onclick=()=>$('wV').value=cl(+$('wV').value-st);$('wP').onclick=()=>$('wV').value=cl(+$('wV').value+st);$('wGo').onclick=()=>onGo(cl($('wV').value))}}
-}
-function wagerDD(){
- const q=G.q,l=L(),w=solo()?0:G.turn,p=G.pl[w],max=Math.max(p.s,V()[4]);
- scores('scores2',solo()?-1:w);
- const W=wager(max,V()[q.r],v=>{q.bet=Math.max(1,v);save();renderQ()});
- $('qv').innerHTML=`<div class="qcat">${esc(G.boards[G.round][q.c].n[li()])}</div><div class="dd" style="margin-top:auto">${l.dd}</div><p class="who">${solo()?'':'<b>'+esc(p.n)+'</b>, '}${l.bet} ${solo()?'':l.onlyYou}</p>${W.html}<p class="small">${l.max} ${max}</p><div class="acts" style="margin-top:auto;padding-top:16px"><button class="btn" type="button" id="wGo">${l.betGo}</button></div>`;
- show('sQ');W.bind();
-}
+/* stav */
+let S=null,amHost=false,H=null,code='',curQid=0,curAtt=-1,qStart=0,deadline=0,myAns=null,lastRound=-1,tmr=null,retry=0,ended=false;
+const me=()=>S&&S.pl.find(p=>p.id===myId);
+const show=id=>{['sHome','sLobby','sBoard','sQ','sEnd'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)};
+function i18n(){const l=L();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=l[e.dataset.t]);document.documentElement.lang=lang;
+ $('langs').innerHTML=[['sk','SK'],['cs','CZ'],['en','EN']].map(([k,n])=>`<button type="button" data-l="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}
+$('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;pref.lang=lang;try{localStorage.setItem('trivio1p',JSON.stringify(pref))}catch(x){}i18n()};
+$('nm').value=localStorage.getItem('kvizzoName')||(pref.names&&pref.names[0])||'';
+if(qs.get('k'))$('code').value=qs.get('k').replace(/\D/g,'').slice(0,4);
+const err=t=>{$('err').textContent=t||''};
+const net=t=>{$('net').hidden=!t;$('net').textContent=t||''};
+function myName(){const n=$('nm').value.trim().slice(0,14);if(!n){err(L().noName);$('nm').focus();return null}localStorage.setItem('kvizzoName',n);return n}
 
-/* FINÁLE */
-function finale(){
- if(!G.final){G.final={step:0,bets:[],res:[]};G.q=null}save();
- const F=G.final,fin=G.fin,l=L(),n=G.pl.length;show('sQ');scores('scores2',-1);
- if(F.step<n){
-  const i=F.step,p=G.pl[i],max=Math.max(0,p.s);
-  if(!max){F.bets[i]=0;F.step++;save();return finale()}
-  const W=wager(max,0,v=>{F.bets[i]=v;F.step++;save();finale()},n>1);
-  $('qv').innerHTML=`<div class="qcat">${l.fin}</div><div class="qval">${esc(fin[0][li()])}</div><p class="who" style="margin-top:24px"><b style="color:${p.c}">${esc(p.n)}</b> (${p.s} ${l.pts}), ${l.finBet}${n>1?'<br><span class="small">'+l.noLook+'</span>':''}</p>${W.html}<p class="small">0 – ${max}</p><div class="acts" style="margin-top:auto;padding-top:16px"><button class="btn" type="button" id="wGo">${l.confirm}</button></div>`;
-  W.bind();return;
- }
- if(F.step===n){
-  $('qv').innerHTML=`<div class="qcat">${l.fin} · ${esc(fin[0][li()])}</div><p class="qtext">${esc(fin[1][li()])}</p><p class="who">${n>1?l.finSay:l.finSolo}</p><div class="acts"><button class="btn" type="button" id="fS">${l.show}</button></div>`;
-  if(!F.spoken){F.spoken=true;save();setTimeout(()=>say((pref.tts===2?l.hFin+' '+fin[0][li()]+'. ':'')+fin[1][li()]),250)}
-  $('fS').onclick=()=>{hush();F.step++;save();finale()};return;
- }
- const all=G.pl.every((_,i)=>F.res[i]===true||F.res[i]===false);
- $('qv').innerHTML=`<div class="qcat">${l.fin} · ${esc(fin[0][li()])}</div><p class="qtext" style="margin:14px 0 6px">${esc(fin[1][li()])}</p><div class="ans">${esc(tx(fin[2][0]))}</div><p class="who">${l.whoOk}</p>
- <div class="mark">${G.pl.map((p,i)=>`<div class="mk"><span class="dot" style="background:${p.c}"></span><span>${esc(p.n)}</span><span class="small">${l.stake} ${F.bets[i]}</span><button type="button" class="y${F.res[i]===true?' on':''}" data-i="${i}" data-v="1" aria-label="${l.ok}">✓</button><button type="button" class="n${F.res[i]===false?' on':''}" data-i="${i}" data-v="0" aria-label="${l.bad}">✗</button></div>`).join('')}</div>
- <div class="acts" style="margin-top:16px"><button class="btn" type="button" id="fEnd" ${all?'':'disabled'}>${l.results}</button></div>`;
- $('qv').querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{F.res[+b.dataset.i]=b.dataset.v==='1';save();finale()});
- $('fEnd').onclick=end;
+/* ===== SPOJENIE cez MQTT server (funguje na mobilných dátach aj Wi-Fi) ===== */
+const BROKER=qs.get('mq')||'wss://broker.hivemq.com:8884/mqtt',TP='tvorio/kvizzo/v1/',STALE=3*3600e3;
+let mq=null,lastSt=0,joinAt=0,myN='';
+const topic=k=>TP+code+'/'+k;
+function mqConnect(onUp){mq=mqtt.connect(BROKER,{clientId:'kvz_'+myId+'_'+Math.random().toString(36).slice(2,6),keepalive:30,reconnectPeriod:2000,connectTimeout:10000,clean:true});
+ let first=true;
+ mq.on('connect',()=>{net('');if(first){first=false;onUp()}else if(!amHost){mq.subscribe(topic('s'),{qos:1});sendJoin(true)}else{mq.subscribe(topic('h'),{qos:1});pub()}});
+ mq.on('reconnect',()=>{if(S)net(L().lost)});
+ mq.on('error',()=>{if(!S){err(L().netErr);$('bCreate').disabled=$('bJoin').disabled=false}});
 }
-function end(){
- const F=G.final,l=L();if(!G.over){G.pl.forEach((p,i)=>p.s+=F.res[i]?F.bets[i]:-F.bets[i]);G.over=true;tabAdd()}
- const rk=G.pl.slice().sort((a,b)=>b.s-a.s);
- let best=0;try{best=+localStorage.getItem(KEY+'best2')||0}catch(e){}
- let rec='';if(solo()){if(rk[0].s>best){try{localStorage.setItem(KEY+'best2',rk[0].s)}catch(e){}rec=`<p class="who" style="margin-top:8px">🎉 ${l.record}</p>`}else rec=`<p class="who" style="margin-top:8px">${l.yourRec} <b>${best} €</b></p>`}
- if(!solo()&&!G.champDone){G.champRes=QChamp.update(rk);G.champDone=true}
- save();const tie=rk.length>1&&rk[0].s===rk[1].s;
- $('win').innerHTML=`<div class="trophy">🏆</div><h2>${solo()?rk[0].s+' '+l.points:tie?l.tie:esc(rk[0].n)+' '+l.wins}</h2>${rec}${solo()?'':QChamp.msg(G.champRes,li())}
- <div class="rank">${rk.map((p,j)=>`<div class="rk"><span>${j+1}.</span><span class="dot" style="background:${p.c}"></span>${esc(p.n)}<span class="p">${p.s} €</span></div>`).join('')}</div>
- <button class="btn gh" type="button" id="eTab">📋 ${l.tabB}</button>
- <div class="go"><button class="btn" type="button" id="eAgain">${l.again}</button><button class="btn gh" type="button" id="eNew">${l.change}</button></div><p class="foot"><span>by Tvorio</span></p>`;
- show('sEnd');confetti();host(tie?l.tie:rk[0].n+' '+l.wins+' '+rk[0].s+' '+l.eur+'.');
- $('eAgain').onclick=()=>{pref.n=G.pl.length;pref.names=G.pl.map(p=>p.n);save();$('names').innerHTML='';newGameKeep()};
- $('eNew').onclick=startScr;$('eTab').onclick=tabShow;
+const send=(k,m,retain)=>{if(!mq)return;try{mq.publish(topic(k),JSON.stringify(m),{qos:1,retain:!!retain})}catch(e){}};
+
+/* ===== HOSTITEĽ ===== */
+let TVM=false;
+try{$('hostPlay').checked=localStorage.getItem('kvizzoHostPlay')!=='0'}catch(x){$('hostPlay').checked=true}
+$('hostPlay').onchange=e=>{try{localStorage.setItem('kvizzoHostPlay',e.target.checked?'1':'0')}catch(x){}};
+$('bTv').onclick=()=>$('bCreate').onclick(null,true); // TV: zariadenie hru iba ukazuje
+$('bCreate').onclick=(e,tv)=>{TVM=tv===true||!$('hostPlay').checked; // pri „Vytvoriť hru“ hrá zariadenie, iba keď je zaškrtnuté „Aj ja hrám“
+const n=TVM?'TV':myName();if(!n)return;err(L().creating);$('bCreate').disabled=$('bJoin').disabled=true;myN=n;
+ code=String(Math.floor(1000+Math.random()*9000));
+ const fail=setTimeout(()=>{if(!S){err(L().netErr);$('bCreate').disabled=$('bJoin').disabled=false;try{mq.end(true)}catch(e){}}},15000);
+ mqConnect(()=>tryCode(n,0,fail))};
+function tryCode(n,tries,fail){ // skontroluje, či kód nepoužíva iná hra
+ let busy=false;const t=topic('s');
+ const h=(tp,b)=>{if(tp!==t)return;try{const m=JSON.parse(b.toString());if(m&&m.S&&Date.now()-m.ts<STALE&&m.S.ph!=='end')busy=true}catch(e){}};
+ mq.on('message',h);mq.subscribe(t,{qos:1});
+ setTimeout(()=>{mq.removeListener('message',h);mq.unsubscribe(t);
+  if(busy&&tries<6){code=String(Math.floor(1000+Math.random()*9000));return tryCode(n,tries+1,fail)}
+  clearTimeout(fail);hostReady(n)},1300);
 }
-/* TABUĽKA HRÁČOV: po každej hre sa zapíše najlepší výsledok, počet výhier a celkový zárobok */
-const TAB=KEY+'tab';
-function tabGet(){try{return JSON.parse(localStorage.getItem(TAB))||{}}catch(e){return{}}}
-function tabAdd(){
- const t=tabGet(),top=Math.max(...G.pl.map(p=>p.s)),party=G.pl.length>1;
- G.pl.forEach(p=>{const k=p.n.trim().toLowerCase();const r=t[k]||{n:p.n,best:null,wins:0,total:0,games:0};
-  r.n=p.n;r.games++;r.total+=p.s;if(r.best===null||p.s>r.best)r.best=p.s;if(party&&p.s===top)r.wins++;t[k]=r});
- try{localStorage.setItem(TAB,JSON.stringify(t))}catch(e){}
+$('bSolo').onclick=()=>{const n=myName();if(!n)return;err('');amHost=true;H={seen:{},boards:null,ans:{},deadline:0,t:null}; // hra sám, bez pripojenia
+ S={ph:'lobby',solo:true,code:'',pl:[{id:myId,n,c:COL[0],s:0,on:true}],round:0,cats:null,used:[],turn:0,q:null,rev:null};startGame()};
+function hostReady(n){amHost=true;H={seen:{},pseen:{},boards:null,ans:{},deadline:0,t:null};
+ S={ph:'lobby',code,tv:TVM,pl:TVM?[]:[{id:myId,n,c:COL[0],s:0,on:true}],round:0,cats:null,used:[],turn:0,q:null,rev:null};
+ err('');history.replaceState(null,'','?');window.onbeforeunload=e=>{if(S&&S.ph!=='lobby'&&S.ph!=='end'){e.preventDefault();e.returnValue=''}};
+ mq.on('message',(tp,b)=>{if(tp!==topic('h'))return;let d;try{d=JSON.parse(b.toString())}catch(e){return}if(!d||typeof d!=='object'||!d.id||d.id===myId)return;
+  const id=String(d.id).slice(0,20);H.seen[id]=Date.now();let p=S.pl.find(x=>x.id===id);
+  if(d.t==='join'){if(d.seen&&Array.isArray(d.seen.q)&&Array.isArray(d.seen.c))H.pseen[id]={q:d.seen.q.slice(-900).map(String),c:d.seen.c.slice(-60).map(String)};if(!p){if(S.pl.length>=MAXP)return;p={id,n:String(d.n||'?').slice(0,14),c:COL[S.pl.length%COL.length],s:0,on:true};S.pl.push(p);beep(700,.08)}else{p.on=true;if(d.n)p.n=String(d.n).slice(0,14)}return pub()}
+  if(!p)return;if(!p.on){p.on=true;pub()}
+  if(d.t!=='ping')handle(id,d)});
+ mq.subscribe(topic('h'),{qos:1});
+ setInterval(()=>{let ch=false;const now=Date.now();S.pl.forEach(p=>{if(p.id===myId)return;const off=now-(H.seen[p.id]||0)>13000;if(off&&p.on){p.on=false;ch=true}});
+  if(ch){if(S.ph==='lobby')S.pl=S.pl.filter(p=>p.on);if(S.ph==='q')checkLeft();if(S.ph==='fbet'||S.ph==='fq')fCheck();if(S.ph==='board')fixTurn()}
+  if(ch||now-lastSt>8000)pub()},3000);
+ pub()}
+function pub(){ // pošle stav všetkým a prekreslí u hostiteľa
+ if(S.q)S.q.left=Math.max(0,H.deadline-Date.now());if(S.f)S.f.left=Math.max(0,H.deadline-Date.now());
+ lastSt=Date.now();send('s',{t:'st',S,ts:lastSt},true);recv(JSON.parse(JSON.stringify(S)));
 }
-function tabShow(){
- const l=L(),rows=Object.values(tabGet()).sort((a,b)=>b.wins-a.wins||b.total-a.total||b.best-a.best);
- const body=rows.length?`<div class="tabw"><table class="tab"><thead><tr><th>#</th><th>${l.tName}</th><th>${l.tBest}</th><th>${l.tWins}</th><th>${l.tTotal}</th><th>${l.tGames}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i===0?' class="top"':''}><td>${i===0?'👑':i+1}</td><td class="nm">${esc(r.n)}</td><td>${r.best} €</td><td><b>${r.wins}</b></td><td class="${r.total<0?'neg':''}">${r.total} €</td><td>${r.games}</td></tr>`).join('')}</tbody></table></div><button class="btn gh" type="button" id="tClr" style="margin-bottom:8px">${l.tClr}</button>`:`<p class="who">${l.tEmpty}</p>`;
- sheet(`<h2>📋 ${l.tabB}</h2><p class="small" style="margin-bottom:12px">${l.tInfo}</p>`+body);
- const c=$('tClr');if(c)c.onclick=()=>{if(c.dataset.ok){try{localStorage.removeItem(TAB)}catch(e){}tabShow()}else{c.dataset.ok=1;c.textContent=l.tClr2}};
+const onl=()=>S.pl.filter(p=>p.on);
+function startGame(){S.gid=Date.now();H.boards=makeBoards();S.seenAdd=newSeen;const ddc=n=>{const a=[];for(let c=0;c<6;c++)for(let r=2;r<5;r++)a.push(c*5+r);return shuf(a).slice(0,n)};H.dd=[ddc(2),ddc(3)];S.cats=H.boards.map(r=>r.map(c=>c.n));S.round=0;S.used=[];S.pl.forEach(p=>p.s=0);S.turn=Math.floor(Math.random()*S.pl.length);if(!S.solo){const c=QChamp.get();S.champ=c?{n:c.n,k:c.k}:null;const ci=S.pl.findIndex(p=>QChamp.is(p.n));if(ci>=0)S.turn=ci}else S.champ=null;S.champRes=null;fixTurn();S.q=S.rev=S.f=null;S.ph='board';pub()}
+function fixTurn(){if(S.pl[S.turn]&&S.pl[S.turn].on)return;for(let i=1;i<=S.pl.length;i++){const j=(S.turn+i)%S.pl.length;if(S.pl[j].on){S.turn=j;return}}}
+function handle(pid,d){
+ if(d.t==='pick'&&S.ph==='board'&&S.pl[S.turn]&&S.pl[S.turn].id===pid){const c=d.c|0,r=d.r|0,id=c*5+r;if(c<0||c>5||r<0||r>4||S.used.includes(id))return;
+  const me=S.pl[S.turn],dd=H.dd[S.round].includes(id);H.cur=H.boards[S.round][c].q[r];H.race=null;
+  S.q={c,r,dd,who:dd?pid:null,max:Math.max(VALS[S.round][4],me.s),pts:VALS[S.round][r],t:null,o:null,qid:Date.now(),att:0,out:[],bad:[],last:null,hist:[],dur:0};S.rev=null;
+  if(dd){S.ph='bet';S.q.dur=30000;H.deadline=Date.now()+30000;clearTimeout(H.t);H.t=setTimeout(()=>startRead(VALS[S.round][0]),30500);beep(880,.15);return pub()} // bonus: najprv stávka
+  startRead(S.q.pts)}
+ else if(d.t==='bet'&&S.ph==='bet'&&pid===S.q.who){const st=VALS[S.round][0];let v=Math.round((+d.v||st)/st)*st;v=Math.max(st,Math.min(S.q.max,v));startRead(v)}
+ else if(d.t==='ans'&&S.ph==='q'&&d.att===S.q.att&&!S.q.out.includes(pid)&&(!S.q.dd||pid===S.q.who)){const i=d.i|0;if(i<0||i>3||S.q.bad.includes(i))return;
+  if(!H.race){H.race=[];setTimeout(judgeRace,350)} // krátke okno, aby rozhodol čas ťuknutia, nie rýchlosť internetu
+  if(!H.race.some(x=>x.pid===pid))H.race.push({pid,i,ms:Math.max(0,+d.ms||0)})}
+ else if(d.t==='fbet'&&S.ph==='fbet'&&!(pid in S.f.bets)){const p=S.pl.find(x=>x.id===pid);if(!p)return;S.f.bets[pid]=Math.max(0,Math.min(p.s,Math.round(+d.v||0)));if(!fCheck())pub()}
+ else if(d.t==='fans'&&S.ph==='fq'&&!(pid in S.f.ans)&&S.pl.some(x=>x.id===pid)){const i=d.i|0;if(i<0||i>3)return;S.f.ans[pid]=i;if(!fCheck())pub()}
+ else if(pid===myId&&d.t==='start'&&(S.ph==='lobby'||S.ph==='end')&&S.pl.length>=(S.solo?1:2))startGame();
 }
-function newGameKeep(){const names=pref.names.slice();startScr();names.forEach((n,i)=>{const e=$('pn'+i);if(e)e.value=n});newGame()}
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('conf');c.innerHTML='';for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=rnd(COL);e.style.animationDuration=(2+Math.random()*2)+'s';e.style.animationDelay=Math.random()*.8+'s';c.append(e)}setTimeout(()=>c.innerHTML='',5000)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').hidden=true;
- if(!$('sQ').hidden&&G&&G.q&&!G.q.shown&&!solo()&&!G.q.dd&&/^[1-5]$/.test(e.key)){const i=+e.key-1;if(i<G.pl.length&&!G.q.out.includes(i))buzz(i)}});
-window.__tf={get G(){return G},finale,nextRound};
-startScr();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function startRead(pts){const q=H.cur;S.q.pts=pts;S.q.t=q.t;const rd=rdMs(q.t)+(ttsOn()&&!qs.get('mq')?4000:0);S.q.dur=rd;H.deadline=Date.now()+rd;S.ph='read';clearTimeout(H.t);H.t=setTimeout(openOpts,rd);pub()} // najprv sa otázka číta, možnosti prídu potom
+function rdMs(t){if(qs.get('mq'))return 400;const n=Math.max(...t.map(x=>String(x).length));return Math.round(Math.min(7000,Math.max(2500,1800+n*50)))} // možnosti hneď po prečítaní (podľa dĺžky otázky)
+function openOpts(){if(S.ph!=='read')return;S.q.o=H.cur.o;S.ph='q';newAtt()}
+function newAtt(){S.q.att++;H.race=null;H.deadline=Date.now()+QT*1000;S.q.dur=QT*1000;clearTimeout(H.t);H.t=setTimeout(timeUp,QT*1000+700);pub()}
+function timeUp(){const q=S.q;if(q&&q.dd&&!q.hist.length){const p=S.pl.find(x=>x.id===q.who);if(p){p.s-=q.pts;q.hist.push({pid:p.id,i:-1,d:-q.pts})}}reveal(null)} // pri bonuse bez odpovede prepadne stávka
+function judgeRace(){if(S.ph!=='q'||!H.race||!H.race.length)return;const w=H.race.sort((a,b)=>a.ms-b.ms)[0];H.race=null;
+ const p=S.pl.find(x=>x.id===w.pid),q=S.q;if(!p)return;
+ if(w.i===H.cur.k){p.s+=q.pts;S.turn=S.pl.indexOf(p);q.hist.push({pid:p.id,i:w.i,d:q.pts});reveal(p.id)} // iba najrýchlejší dostane body
+ else{p.s-=q.pts;q.out.push(p.id);q.bad.push(w.i);q.hist.push({pid:p.id,i:w.i,d:-q.pts});q.last={pid:p.id,i:w.i};if(q.dd)reveal(null);else if(checkLeft())newAtt()}} // zle: odpočíta sa mu, odpovedajú ostatní
+function checkLeft(){if(S.ph!=='q')return false;const wp=S.q.dd&&S.pl.find(p=>p.id===S.q.who);if(S.q.dd?!(wp&&wp.on):(!onl().some(p=>!S.q.out.includes(p.id))||S.q.bad.length>=3)){reveal(null);return false}return true}
+function reveal(win){if(S.ph!=='q'&&S.ph!=='read'&&S.ph!=='bet')return;S.q.t=H.cur.t;S.q.pts=S.q.pts||0;clearTimeout(H.t);H.race=null;
+ S.q.o=H.cur.o;S.used.push(S.q.c*5+S.q.r);S.ph='rev';S.rev={k:H.cur.k,win};pub();H.t=setTimeout(afterRev,REV)}
+function goEnd(){S.ph='end';window.onbeforeunload=null;if(!S.solo&&!S.champRes){const rk=S.pl.slice().sort((a,b)=>b.s-a.s);S.champRes=QChamp.update(rk.map(p=>({n:p.n,s:p.s})))||{t:'none'}}}
+function startFinal(){ // finále: každý tajne stavia zo svojich peňazí, potom 1 otázka so 4 možnosťami
+ const sn=seenGet(),F=typeof FINALE!=='undefined'?FINALE:[],ff=F.filter(f=>!sn.q.includes('F|'+f[1][2])),f=(ff.length?ff:F)[Math.floor(Math.random()*(ff.length||F.length))];
+ if(!f){goEnd();return pub()}
+ sn.q.push('F|'+f[1][2]);try{seenPut(JSON.stringify(sn))}catch(e){}
+ const o=shuf(f[2]);H.fin={t:f[1],o,k:o.indexOf(f[2][0])};
+ S.q=null;S.rev=null;S.f={c:f[0],bets:{},ans:{},res:null,t:null,o:null,k:null,dur:30000};S.pl.forEach(p=>{if(p.s<=0)S.f.bets[p.id]=0});
+ S.ph='fbet';H.deadline=Date.now()+(qs.get('mq')?15000:30000);S.f.dur=H.deadline-Date.now();clearTimeout(H.t);H.t=setTimeout(fRead,S.f.dur+300);if(!fCheck())pub()}
+function fCheck(){if(S.ph==='fbet'&&onl().every(p=>p.id in S.f.bets)){fRead();return true}if(S.ph==='fq'&&onl().every(p=>p.id in S.f.ans)){fRev();return true}return false}
+function fRead(){if(S.ph!=='fbet')return;S.pl.forEach(p=>{if(!(p.id in S.f.bets))S.f.bets[p.id]=0});S.f.t=H.fin.t;const rd=rdMs(H.fin.t)+(ttsOn()&&!qs.get('mq')?4000:0);S.f.dur=rd;H.deadline=Date.now()+rd;S.ph='fread';S.f.qid=Date.now();clearTimeout(H.t);H.t=setTimeout(fOpen,rd);pub()}
+function fOpen(){if(S.ph!=='fread')return;S.f.o=H.fin.o;const d=qs.get('mq')?2000:15000;S.f.dur=d;H.deadline=Date.now()+d;S.ph='fq';clearTimeout(H.t);H.t=setTimeout(fRev,d+700);pub()}
+function fRev(){if(S.ph!=='fq')return;clearTimeout(H.t);const k=H.fin.k;S.f.k=k;S.f.res={};S.pl.forEach(p=>{const b=S.f.bets[p.id]||0,ok=S.f.ans[p.id]===k;p.s+=ok?b:-b;S.f.res[p.id]=ok?b:-b});S.ph='frev';pub();H.t=setTimeout(()=>{goEnd();pub()},qs.get('mq')?1500:10000)}
+function afterRev(){S.q=null;S.rev=null;
+ if(S.used.length>=30){if(S.round===0){S.round=1;S.used=[];S.ph='board'}else return startFinal()}else S.ph='board';
+ fixTurn();pub()}
+
+/* ===== HRÁČ ===== */
+$('bJoin').onclick=()=>{const n=myName();if(!n)return;const k=$('code').value.replace(/\D/g,'');if(k.length!==4){err(L().noCode);return}
+ code=k;myN=n;err(L().connecting);$('bCreate').disabled=$('bJoin').disabled=true;
+ let got=false;const nf=setTimeout(()=>{if(!got){err(mq&&mq.connected?L().notFound:L().netErr);$('bCreate').disabled=$('bJoin').disabled=false;try{mq.end(true)}catch(e){}}},12000);
+ mqConnect(()=>{
+  mq.on('message',(tp,b)=>{if(tp!==topic('s'))return;let m;try{m=JSON.parse(b.toString())}catch(e){return}if(!m||!m.S)return;
+   if(Date.now()-m.ts>STALE&&!got)return; // stará hra s týmto kódom
+   lastSt=Date.now();
+   if(!got){if(!m.S.pl.some(p=>p.id===myId)&&m.S.pl.length>=MAXP){clearTimeout(nf);err(L().full);try{mq.end(true)}catch(e){}$('bCreate').disabled=$('bJoin').disabled=false;return}got=true;clearTimeout(nf);err('');
+    setInterval(()=>{send('h',{t:'ping',id:myId});if(S&&S.ph!=='end'&&Date.now()-lastSt>25000)net(L().lost);else if(mq.connected)net('')},4000)}
+   if(!m.S.pl.some(p=>p.id===myId))sendJoin();
+   recv(m.S)});
+  mq.subscribe(topic('s'),{qos:1});sendJoin(true)});
+};
+function sendJoin(force){if(!force&&Date.now()-joinAt<2500)return;joinAt=Date.now();const sn=seenGet();send('h',{t:'join',id:myId,n:myN,seen:{q:sn.q.slice(-900),c:sn.c.slice(-60)}})} // pošle, aké otázky už hráč mal
+function act(m){if(amHost)handle(myId,m);else send('h',Object.assign({id:myId},m))}
+
+/* ===== VYKRESLENIE ===== */
+function recv(ns){const prev=S;S=ns;
+ if(S.q&&(S.q.qid!==curQid||S.q.att!==curAtt)){if(S.q.qid!==curQid)beep(520,.12);else if(S.q.att>1)beep(180,.3,'square',.05);curQid=S.q.qid;curAtt=S.q.att;qStart=performance.now();deadline=Date.now()+S.q.left;myAns=null}
+ if(S.f&&S.ph!==curF){curF=S.ph;deadline=Date.now()+S.f.left;if(S.ph==='fq')myAns=null;if(S.ph==='fread'||S.ph==='fbet')beep(520,.12)}if(!S.f)curF='';
+ if(S.ph==='fread'&&S.f.qid!==spoken){spoken=S.f.qid;const id=S.f.qid;setTimeout(()=>say(S.f.t[li()],amHost?()=>{if(S.ph==='fread'&&S.f.qid===id)fOpen()}:null),200)}
+ { // hlasom oznámi výsledok: kto získava / stráca
+  const l=L(),pn=id=>{const p=S.pl.find(x=>x.id===id);return p?p.n:''},say2=[];
+  if(S.q&&S.q.hist){if(S.q.qid!==annQ){annQ=S.q.qid;annN=0}while(annN<S.q.hist.length){const x=S.q.hist[annN++];say2.push((x.d>0?l.hOk:l.hBad).replace('{n}',pn(x.pid)).replace('{p}',Math.abs(x.d)))}}
+  if(S.ph==='rev'&&prev&&prev.ph!=='rev'&&!S.rev.win)say2.push((S.q.hist.length?'':l.hNone+' ')+l.hAns+' '+tx(S.q.o[S.rev.k])+'.');
+  if(S.ph==='frev'&&prev&&prev.ph!=='frev'&&S.f.res)S.pl.forEach(p=>{const d=S.f.res[p.id];if(d)say2.push((d>0?l.hOk:l.hBad).replace('{n}',p.n).replace('{p}',Math.abs(d)))});
+  if(say2.length)setTimeout(()=>say(say2.join(' ')),150)}
+ if(S.ph==='rev'&&prev&&prev.ph!=='rev'){if(S.rev.win===myId){beep(660,.12);setTimeout(()=>beep(990,.2),120)}else if(S.rev.win)beep(500,.12)}
+ if(S.ph==='read'&&S.q.qid!==spoken){spoken=S.q.qid;const id=S.q.qid;setTimeout(()=>say(S.q.t[li()],amHost?()=>{if(S.ph==='read'&&S.q&&S.q.qid===id)openOpts()}:null),200)} // hostiteľov hlas dočíta -> hneď možnosti
+ if(S.ph==='end')tabAdd();
+ if(!amHost&&S.gid&&S.seenAdd&&localStorage.getItem('kvizzoOnSeenGid')!==String(S.gid)){localStorage.setItem('kvizzoOnSeenGid',String(S.gid));const sn=seenGet();sn.q=sn.q.concat(S.seenAdd.q).slice(-900);sn.c=sn.c.concat(S.seenAdd.c).slice(-60);try{seenPut(JSON.stringify(sn))}catch(e){}} // aj hráč si zapíše odohrané otázky
+ render()}
+function scores(id){const tu=S.ph==='board'?S.turn:-1;$(id).innerHTML=S.pl.map((p,i)=>`<div class="sc${i===tu?' turn':''}${p.on?'':' off'}"><div class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${p.id===myId?' ★':''}${S.champ&&!S.solo&&QChamp.nm(S.champ.n)===QChamp.nm(p.n)?` <span class="crown">👑${S.champ.k>1?'×'+S.champ.k:''}</span>`:''}</div><div class="p${p.s<0?' neg':''}">${p.s} ${L().pts}</div></div>`).join('')}
+function render(){const l=L();clearInterval(tmr);document.body.classList.toggle('tv',!!(S&&S.tv&&amHost));
+ if(S.ph==='lobby'){
+  const pl=`<h2 style="margin-top:6px">${l.players} (${S.pl.length})</h2><div class="plist">${S.pl.map((p,i)=>`<span class="pc"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}${i===0&&!S.tv?` <small style="color:var(--mut)">· ${l.host}</small>`:''}</span>`).join('')}</div>`;
+  let h;
+  if(amHost){const url=location.origin+location.pathname+'?k='+S.code;
+   h=`<div class="logo" style="font-size:26px">QUIZ<b>ZY</b></div><div><div class="rnd">${l.codeT}</div><div class="bigcode">${S.code}</div></div><div class="qr" id="qr"></div><p class="wait">${l.scan}</p><div class="row" style="display:flex;gap:8px"><button class="btn gh" id="bCopy" type="button" style="flex:1">🔗 ${l.copyL}</button>${navigator.share?`<button class="btn gh" id="bShare" type="button" style="flex:1">📤 ${l.shareL}</button>`:''}</div><p class="small" style="word-break:break-all;color:var(--mut)">${esc(url)}</p>${pl}<button class="btn" id="bStart" type="button" ${S.pl.length<2?'disabled':''}>${l.startG}</button>${S.pl.length<2?`<p class="wait">${l.need2}</p>`:''}`;
+   $('lobby').innerHTML=h;try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').hidden=true}
+   $('bStart').onclick=()=>act({t:'start'});
+   $('bCopy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(x){}}$('bCopy').textContent=ok?'✓ '+l.copied:url};
+   const sh=$('bShare');if(sh)sh.onclick=()=>{navigator.share({title:'Quizzy',text:l.shareTxt,url}).catch(()=>{})};
+  }else{$('lobby').innerHTML=`<div class="logo" style="font-size:26px">QUIZ<b>ZY</b></div><div><div class="rnd">${l.youIn}</div><div class="bigcode">${esc(S.code)}</div></div>${pl}<p class="wait">${l.waitHost}</p>`}
+  return show('sLobby')}
+ if(S.ph==='board'){
+  scores('scores');const my=S.pl[S.turn]&&S.pl[S.turn].id===myId,B=S.cats[S.round];
+  $('rnd').textContent=l.round+' '+(S.round+1)+' / 2';$('tag').textContent=S.solo?'':l.code+' '+S.code;$('vb1').innerHTML=vBtn();
+  $('hint').innerHTML=(my?`<b style="color:var(--or2)">${l.youPick}</b>`:`${l.picks} <b>${esc(S.pl[S.turn].n)}</b>`)+` · ${l.left} ${30-S.used.length}`;
+  const intro=lastRound!==S.round;lastRound=S.round;const SP=.5;
+  let h=B.map((n,i)=>`<div class="ch" style="--d:${i*SP}s">${esc(n[li()])}</div>`).join('');
+  for(let r=0;r<5;r++)for(let c=0;c<6;c++){const id=c*5+r,u=S.used.includes(id);h+=`<button class="cell${u?' used':''}" type="button" data-c="${c}" data-r="${r}" style="--d:${c*SP+.2+r*.06}s" ${u||!my?'disabled':''}>${VALS[S.round][r]}<small>${l.pts}</small></button>`}
+  const bd=$('board');bd.innerHTML=h;bd.classList.toggle('intro',intro);if(intro)setTimeout(()=>bd.classList.remove('intro'),3800);
+  bd.onclick=e=>{const b=e.target.closest('.cell');if(!b||b.disabled)return;bd.querySelectorAll('.cell').forEach(x=>x.disabled=true);act({t:'pick',c:+b.dataset.c,r:+b.dataset.r})};
+  return show('sBoard')}
+ if(S.ph==='bet'){scores('scores2');const q=S.q,mine=q.who===myId,w=S.pl.find(p=>p.id===q.who),st=VALS[S.round][0];
+  let h=`<div class="timer rd"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em></em></div><div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div><div class="dd" style="margin:10px 0">🎯 ${l.dd}</div>`;
+  if(mine){if(betV===null||betV>q.max)betV=Math.min(q.max,VALS[S.round][q.r]);h+=`<p class="who">${l.betMe}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" value="${betV}" readonly><button type="button" id="wP">+</button></div><p class="small">${st}–${q.max} ${l.pts}</p><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.betGo}</button></div>`}
+  else h+=`<p class="who">${fm(l.betOther,w?esc(w.n):'?')}</p>`;
+  $('qv').innerHTML=h;
+  if(mine){const upd=d=>{betV=Math.max(st,Math.min(q.max,betV+d));$('wV').value=betV};$('wM').onclick=()=>upd(-st);$('wP').onclick=()=>upd(st);$('wGo').onclick=()=>{$('wGo').disabled=true;act({t:'bet',v:betV});betV=null}}
+  const tot=q.dur/1000,tk=()=>{const left=Math.max(0,(deadline-Date.now())/1000),el=$('tN'),bar=$('tB');if(!el)return;el.textContent=Math.ceil(left);bar.style.transform=`scaleX(${left/tot})`;if(left<=0)clearInterval(tmr)};tk();tmr=setInterval(tk,200);
+  return show('sQ')}
+ if(S.ph==='read'||S.ph==='q'||S.ph==='rev'){
+  scores('scores2');const q=S.q,rv=S.rev,out=q.out.includes(myId)||(q.dd&&q.who!==myId)||!S.pl.some(p=>p.id===myId),nm=id=>{const p=S.pl.find(x=>x.id===id);return p?`<b style="color:${p.c}">${esc(p.n)}</b>`:'?'};
+  let h=(S.ph==='q'?`<div class="timer"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em></em>${vBtn()}</div>`:S.ph==='read'?`<div class="timer rd" style="justify-content:flex-end">${vBtn()}</div>`:'')+`<div class="qcat">${esc(S.cats[S.round][q.c][li()])}</div>${q.dd?`<div class="dd" style="margin:4px 0 0">🎯 ${l.dd}</div>`:''}<div class="qval">${q.dd?l.stake+' ':''}${q.pts} ${l.pts}</div><p class="qtext">${esc(q.t[li()])}</p>`;
+  if(S.ph==='read')h+=`<p class="wait">${l.readQ}</p>`;
+  else{
+   h+=`<div class="opts">${q.o.map((o,i)=>{const bad=q.bad.includes(i);let c='';if(rv){if(i===rv.k)c='g';else if(bad)c='r'}else if(bad)c='r';else if(i===myAns)c='sel';return`<button class="op ${c}" type="button" data-i="${i}" ${rv||out||myAns!==null||bad?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(tx(o))}</span></button>`}).join('')}</div>`;
+   if(!rv){if(q.last)h+=`<p class="fb r">✗ ${nm(q.last.pid)} −${q.pts} ${l.pts} · ${l.others}</p>`;h+=`<p class="wait">${q.dd?(q.who===myId?l.onlyYou:fm(l.onlyWho,nm(q.who))):!S.pl.some(p=>p.id===myId)?l.watchT:out?l.youOut:myAns!==null?l.sent2:l.tapFast}</p>`}
+   else{h+=rv.win?`<p class="fb g">🏆 ${nm(rv.win)} ${l.wonQ} +${q.pts} ${l.pts}</p>`:`<p class="fb r">${l.nobody}</p>`;
+    if(q.hist.length)h+=`<div class="res">${q.hist.map(x=>`<div class="rl">${nm(x.pid)}<span class="v ${x.d>0?'g':'r'}">${x.d>0?'✓ +'+x.d:'✗ '+x.d} ${l.pts}</span></div>`).join('')}</div>`;
+    h+=`<p class="wait">${l.nextSoon}</p>`}}
+  $('qv').innerHTML=h;
+  $('qv').querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(myAns!==null||S.ph!=='q'||out)return;myAns=+b.dataset.i;act({t:'ans',i:myAns,att:S.q.att,ms:Math.round(performance.now()-qStart)});beep(440,.08);render()});
+  if(S.ph!=='rev'){let lastS=0;const tot=q.dur/1000;const tk=()=>{const left=Math.max(0,(deadline-Date.now())/1000),el=$('tN'),bar=$('tB');if(!el)return;el.textContent=Math.ceil(left);el.parentNode.classList.toggle('low',S.ph==='q'&&left<=5);bar.style.transform=`scaleX(${left/tot})`;const s=Math.ceil(left);if(S.ph==='q'&&s!==lastS&&s<=3&&s>0&&myAns===null&&!out){lastS=s;beep(880,.06)}if(left<=0){clearInterval(tmr);if(S.ph==='q'&&myAns===null){$('qv').querySelectorAll('.op').forEach(b=>b.disabled=true);const em=el.parentNode.querySelector('em');if(em)em.textContent=l.timeUp}}};tk();tmr=setInterval(tk,150)}
+  return show('sQ')}
+ if(S.f&&['fbet','fread','fq','frev'].includes(S.ph)){scores('scores2');const f=S.f,me=S.pl.find(p=>p.id===myId),nm=p=>`<b style="color:${p.c}">${esc(p.n)}</b>`;
+  let h=(S.ph==='fbet'||S.ph==='fq'?`<div class="timer${S.ph==='fq'?'':' rd'}"><span id="tN"></span><div class="tb"><div id="tB"></div></div><em>${S.ph==='fread'?l.readT:''}</em></div>`:'')+`<div class="qcat">${l.fin}</div><div class="qval">${esc(f.c[li()])}</div>`;
+  if(S.ph==='fbet'){
+   if(!me)h+=`<p class="wait">${l.finStart}<br>${l.finOthers}</p>`;
+   else if(myId in f.bets)h+=`<p class="wait">${me.s<=0?l.finNo:fm(l.finWait,f.bets[myId])}</p>`;
+   else{if(fBetV===null||fBetV>me.s)fBetV=Math.round(me.s/2);const st=me.s>=100?10:5;h+=`<p class="who">${l.finStart}</p><p class="who">${l.finBet}</p><div class="wager"><button type="button" id="wM">−</button><input id="wV" value="${fBetV}" readonly><button type="button" id="wP">+</button></div><p class="small">0 – ${me.s} ${l.pts}</p><div class="row" style="max-width:420px;width:100%;margin:0 auto 10px"><button class="btn gh" type="button" id="w0">0</button><button class="btn gh" type="button" id="wA">${me.s}</button></div><div class="acts" style="max-width:420px;width:100%"><button class="btn" type="button" id="wGo">${l.finConf}</button></div>`;
+    $('qv').innerHTML=h;const set=v=>{fBetV=Math.max(0,Math.min(me.s,v));$('wV').value=fBetV};$('wM').onclick=()=>set(fBetV-st);$('wP').onclick=()=>set(fBetV+st);$('w0').onclick=()=>set(0);$('wA').onclick=()=>set(me.s);$('wGo').onclick=()=>{$('wGo').disabled=true;act({t:'fbet',v:fBetV});fBetV=null};h=null}
+  }else{
+   h+=`<p class="qtext">${esc(f.t[li()])}</p>`;
+   if(S.ph==='fread')h+=`<p class="wait">${l.readQ}</p>`;
+   else{const my=f.ans[myId],mine=myAns!==null?myAns:(my!==undefined?my:null),done=S.ph==='frev'||!me||mine!==null;
+    h+=`<div class="opts">${f.o.map((o,i)=>{let c='';if(S.ph==='frev'){if(i===f.k)c='g';else if(i===mine)c='r'}else if(i===mine)c='sel';return`<button class="op ${c}" type="button" data-i="${i}" ${done?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(tx(o))}</span></button>`}).join('')}</div>`;
+    if(S.ph==='fq')h+=`<p class="wait">${!me?l.watchT:mine!==null?l.sent2:l.finTap}</p>`;
+    else{if(me&&f.res){const d=f.res[myId];h+=d>0?`<p class="fb g">✓ +${d} ${l.pts}</p>`:d<0?`<p class="fb r">✗ −${-d} ${l.pts}</p>`:''}
+     h+=`<h2 style="margin:6px 0;font-size:16px">${l.finRes}</h2><div class="res">${S.pl.map(p=>{const a=f.ans[p.id],d=f.res[p.id]||0;return`<div class="rl">${nm(p)}<span class="small">${l.finBetL} ${f.bets[p.id]||0} · ${a===undefined?l.finNoA:'ABCD'[a]}</span><span class="v ${d>0?'g':d<0?'r':''}">${d>0?'✓ +'+d:d<0?'✗ '+d:'0'} ${l.pts}</span></div>`}).join('')}</div><p class="wait">${l.nextSoon}</p>`}}
+  }
+  if(h!==null)$('qv').innerHTML=h;
+  $('qv').querySelectorAll('.op:not(:disabled)').forEach(b=>b.onclick=()=>{if(myAns!==null||S.ph!=='fq')return;myAns=+b.dataset.i;act({t:'fans',i:myAns});beep(440,.08);render()});
+  if(S.ph!=='frev'){const tot=f.dur/1000;const tk=()=>{const left=Math.max(0,(deadline-Date.now())/1000),el=$('tN'),bar=$('tB');if(!el)return;el.textContent=Math.ceil(left);el.parentNode.classList.toggle('low',S.ph==='fq'&&left<=5);bar.style.transform=`scaleX(${Math.min(1,left/tot)})`;if(left<=0)clearInterval(tmr)};tk();tmr=setInterval(tk,150)}
+  return show('sQ')}
+ if(S.ph==='end'){
+  const rk=S.pl.slice().sort((a,b)=>b.s-a.s),tie=rk.length>1&&rk[0].s===rk[1].s;
+  $('win').innerHTML=`<div class="trophy">🏆</div><h2>${S.solo?rk[0].s+' €':tie?l.tie:esc(rk[0].n)+' '+l.wins}</h2>${S.champRes&&S.champRes.t&&S.champRes.t!=='none'?QChamp.msg(S.champRes,li()):''}<div class="rank">${rk.map((p,i)=>`<div class="rk"><span>${i+1}.</span><span class="dot" style="background:${p.c}"></span>${esc(p.n)}<span class="p">${p.s} ${l.pts}</span></div>`).join('')}</div><h2 style="margin:18px 0 8px;font-size:18px">📋 ${l.tabB}</h2><div style="max-width:560px;margin:0 auto 14px">${tabHtml()}</div>`+
+   (amHost?`<div class="go" style="max-width:520px;margin:0 auto"><button class="btn" id="bAgain" type="button" ${S.pl.length<(S.solo?1:2)?'disabled':''}>${l.again}</button><a class="btn gh" href="./" style="text-decoration:none">${l.newRoom}</a></div>`:`<p class="wait">${l.waitAgain}</p><div class="go" style="max-width:520px;margin:10px auto 0"><a class="btn gh" href="./" style="text-decoration:none">${l.home}</a></div>`);
+  if(amHost)$('bAgain').onclick=()=>act({t:'start'});
+  if(!prevEnd){prevEnd=true;confetti()}
+  return show('sEnd')}
+}
+let prevEnd=false,betV=null,spoken=0,curF='',fBetV=null,annQ=0,annN=0;
+const TTS='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
+const MALE=/lukas|lukáš|filip|antonin|antonín|jakub|ryan|guy|thomas|daniel|george|arthur|oliver|brian|christopher|eric|male|muž|\bman\b/i;
+const ttsOn=()=>{const v=localStorage.getItem('kvizzoOnTts2');return TTS&&v!=='0'}; // hlas číta na každom zariadení (dá sa vypnúť 🔇)
+if(TTS){const un=()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}document.removeEventListener('click',un,true)};document.addEventListener('click',un,true)} // iPhone: odomkne hlas pri prvom ťuknutí
+function say(t,done){if(!ttsOn())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),lg=['sk-SK','cs-CZ','en-GB'][li()];u.lang=lg;const vs=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(lg.slice(0,2))),ch=vs.find(x=>x.name===pref.voice),m=vs.find(x=>MALE.test(x.name)),v=ch||m||vs[0];if(v)u.voice=v;u.pitch=(ch||m)?1:.75;u.rate=.95;if(done)u.onend=()=>setTimeout(done,150);speechSynthesis.speak(u)}catch(e){}}
+const vBtn=()=>TTS?`<button class="ib" type="button" data-tts="1" style="height:32px;padding:0 10px">${ttsOn()?'🔊':'🔇'}</button>`:'';
+let ttsUnl=false;document.addEventListener('click',()=>{if(ttsUnl||!TTS)return;ttsUnl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},true); // iPhone pustí hlas až po prvom ťuknutí
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tts]');if(!b)return;localStorage.setItem('kvizzoOnTts2',ttsOn()?'0':'1');if(!ttsOn())try{speechSynthesis.cancel()}catch(x){}else if(S&&S.ph==='read')say(S.q.t[li()]);document.querySelectorAll('[data-tts]').forEach(x=>x.textContent=ttsOn()?'🔊':'🔇')});
+/* tabuľka hráčov (na tomto zariadení, zo všetkých online hier) */
+const TAB='kvizzoOnTab';const tabGet=()=>{try{return JSON.parse(localStorage.getItem(TAB))||{}}catch(e){return{}}};
+function tabAdd(){if(localStorage.getItem('kvizzoOnLast')===String(S.gid))return;localStorage.setItem('kvizzoOnLast',String(S.gid));
+ const t=tabGet(),top=Math.max(...S.pl.map(p=>p.s));S.pl.forEach(p=>{const k=p.n.trim().toLowerCase();const r=t[k]||{n:p.n,best:null,wins:0,total:0,games:0};r.n=p.n;r.games++;r.total+=p.s;if(r.best===null||p.s>r.best)r.best=p.s;if(S.pl.length>1&&p.s===top)r.wins++;t[k]=r});
+ try{localStorage.setItem(TAB,JSON.stringify(t))}catch(e){}}
+function tabHtml(){const l=L(),rows=Object.values(tabGet()).sort((a,b)=>b.wins-a.wins||b.total-a.total||b.best-a.best);
+ return rows.length?`<div class="tabw"><table class="tab"><thead><tr><th>#</th><th>${l.tName}</th><th>${l.tWins}</th><th>${l.tTotal}</th><th>${l.tBest}</th><th>${l.tGames}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i===0?' class="top"':''}><td>${i===0?'👑':i+1}</td><td class="nm">${esc(r.n)}</td><td><b>${r.wins}</b></td><td class="${r.total<0?'neg':''}">${r.total} €</td><td>${r.best} €</td><td>${r.games}</td></tr>`).join('')}</tbody></table></div>`:`<p class="who">${l.tEmpty}</p>`}
+function tabShow(){const l=L();$('sh').innerHTML=`<h2>📋 ${l.tabB}</h2><p class="small" style="margin-bottom:12px">${l.tInfo}</p>${tabHtml()}`+(Object.keys(tabGet()).length?`<button class="btn gh" type="button" id="tClr" style="margin:8px 0">${l.tClr}</button>`:'')+`<button class="btn gh" type="button" id="xC">${l.close}</button>`;$('ov').hidden=false;
+ $('xC').onclick=()=>$('ov').hidden=true;const c=$('tClr');if(c)c.onclick=()=>{if(c.dataset.s){localStorage.removeItem(TAB);tabShow()}else{c.dataset.s=1;c.textContent=l.tClr2}}}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').hidden=true});$('bTab').onclick=tabShow;const fm=(t,n)=>t.replace('{n}',n);
+function confetti(){const c=$('conf');if(!c)return;c.innerHTML='';const cols=['#ff7a1a','#ffb347','#58e08a','#4fc3f7','#ff6fb1'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s`;c.appendChild(e)}setTimeout(()=>c.innerHTML='',4500)}
+const _r=render;render=function(){if(S&&S.ph!=='end')prevEnd=false;_r()};
+i18n();show('sHome');
+if(qs.get('k')&&$('code').value.length===4){$('bJoin').classList.remove('gh');$('bCreate').classList.add('gh');if($('nm').value.trim())setTimeout(()=>$('bJoin').click(),300);else $('nm').focus()} // odkaz na hru: pripojí rovno
+window.__on={get S(){return S},get k(){return H&&H.cur?H.cur.k:-1},get fk(){return H&&H.fin?H.fin.k:-1},fin(){S.round=1;S.pl.forEach((p,i)=>p.s=[300,0,120][i]);startFinal()},setDD(a){H.dd=[a,a]},mb(){return makeBoards()}};
 }
 </script>
 </body>
